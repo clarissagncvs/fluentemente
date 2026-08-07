@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memória Fonológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#FFFBEB;min-height:100vh;color:#1A1A2E;}
+.pg{display:none;flex-direction:column;min-height:100vh;}
+.pg.on{display:flex;}
+.topo{background:#1E3A5F;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:2px solid #F59E0B;}
+.topo a{color:rgba(255,255,255,.7);font-size:.78rem;font-weight:700;text-decoration:none;}
+.topo-tit{font-family:'Fredoka',cursive;font-size:.9rem;font-weight:700;color:white;flex:1;text-align:center;}
+.body{flex:1;overflow-y:auto;padding:14px 14px 60px;}
+.card{background:white;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(245,158,11,.12);}
+label{display:block;font-size:.72rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+select{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #FDE68A;font-size:.88rem;background:white;color:#1A1A2E;outline:none;margin-bottom:12px;}
+.btn{width:100%;padding:13px;border-radius:20px;border:none;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;}
+.btn-y{background:#F59E0B;color:white;box-shadow:0 4px 0 #D97706;}
+.btn-y:active{transform:translateY(3px);box-shadow:0 1px 0 #D97706;}
+.btn-ghost{background:white;border:2px solid #D1D5DB;color:#6B7280;box-shadow:none;margin-top:8px;}
+.prog{height:8px;background:#FDE68A;border-radius:20px;margin:0 0 14px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:20px;background:#F59E0B;transition:width .4s;}
+.jhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.jbk{background:#FEF3C7;border:2px solid #FDE68A;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.seq-display{background:white;border-radius:20px;padding:24px;text-align:center;margin-bottom:16px;box-shadow:0 2px 12px rgba(245,158,11,.15);min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #FDE68A;}
+.seq-inst{font-size:.82rem;color:#9CA3AF;margin-bottom:12px;}
+.seq-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.seq-item{background:#F59E0B;color:white;border-radius:12px;padding:10px 16px;font-family:'Fredoka',cursive;font-size:1.2rem;font-weight:700;animation:pop .3s ease;}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.ops{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+.op{background:white;border:3px solid #E5E7EB;border-radius:14px;padding:14px;cursor:pointer;text-align:center;font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;color:#1A1A2E;box-shadow:0 3px 0 #E0E0E0;}
+.op:active{transform:translateY(2px);box-shadow:0 1px 0 #E0E0E0;}
+.op.certa{border-color:#4ADE80;background:#F0FDF4;color:#166534;box-shadow:0 3px 0 #4ADE80;}
+.op.errada{border-color:#F87171;background:#FFF1F2;color:#991B1B;box-shadow:0 3px 0 #F87171;}
+.res{text-align:center;padding:20px 0;}
+.res-ic{font-size:3.5rem;margin-bottom:8px;}
+.res-tit{font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+.res-sub{font-size:.8rem;color:#9CA3AF;margin-bottom:14px;}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.stat{background:#FEF3C7;border-radius:12px;padding:10px;text-align:center;}
+.stat-n{font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#F59E0B;}
+.stat-l{font-size:.6rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;margin-top:2px;}
+.ia{background:#FEF3C7;border-radius:12px;padding:12px;font-size:.82rem;color:#92400E;font-weight:600;line-height:1.6;margin-bottom:12px;text-align:left;}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<div class="pg on" id="pg-cfg">
+  <div class="topo">
+    <a href="index.html">← Menu</a>
+    <div class="topo-tit">🔢 Memória Fonológica</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <label>Idade</label>
+      <select id="cfg-idade" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #FDE68A;font-size:.88rem;background:white;color:#1A1A2E;outline:none;margin-bottom:12px">
+        <option value="5">5 anos</option>
+        <option value="6">6 anos / Pré-escola</option>
+        <option value="7" selected>7 anos / 1º ano</option>
+        <option value="8">8 anos / 2º ano</option>
+        <option value="9">9 anos / 3º ano</option>
+        <option value="10">10 anos / 4º ano</option>
+        <option value="11">11 anos / 5º ano</option>
+      </select>
+      <label>Tipo de estímulo</label>
+      <select id="cfg-tipo">
+        <option value="letras">🔤 Letras</option>
+        <option value="numeros">🔢 Números</option>
+        <option value="palavras">📝 Palavras</option>
+      </select>
+      <label>Rodadas</label>
+      <select id="cfg-rod">
+        <option value="4">4 rodadas</option>
+        <option value="6" selected>6 rodadas</option>
+        <option value="8">8 rodadas</option>
+      </select>
+      <button class="btn btn-y" onclick="iniciar()">🔢 Iniciar!</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button class="jbk" onclick="pg('pg-cfg')" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white">←</button>
+    <div style="text-align:center;flex:1">
+      <div style="font-size:.62rem;color:rgba(255,255,255,.7);font-weight:700;text-transform:uppercase">Rodada <span id="j-rod">1</span>/<span id="j-tot">6</span></div>
+      <div style="font-size:.72rem;font-weight:700;color:white" id="j-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div style="background:rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700;color:white">Span: <span id="j-span">2</span></div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="j-prog" style="width:0%"></div></div>
+  <div class="body">
+    <div class="seq-display">
+      <div class="seq-inst" id="j-inst">Memorize a sequência</div>
+      <div class="seq-itens" id="j-itens"></div>
+    </div>
+    <div id="j-ops"></div>
+    <button class="btn btn-y" id="j-btn-ver" onclick="mostrarSeq()">👁 Ver sequência</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="index.html">← Menu</a>
+    <div class="topo-tit">Resultado</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic" id="r-ic">🏆</div>
+      <div class="res-tit" id="r-tit">Parabéns!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n" id="r-ac">0</div><div class="stat-l">Acertos</div></div>
+        <div class="stat"><div class="stat-n" id="r-er">0</div><div class="stat-l">Erros</div></div>
+        <div class="stat"><div class="stat-n" id="r-span">2</div><div class="stat-l">Span máx</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <button class="btn btn-y" onclick="pg('pg-cfg')" style="margin-bottom:8px">🔢 Novo Jogo</button>
+      <button class="btn btn-ghost" onclick="window.location.href='index.html'">← Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var BANCO = {
+  letras:  ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','R','S','T','V'],
+  numeros: ['1','2','3','4','5','6','7','8','9'],
+  palavras:['casa','bola','gato','mesa','fada','pato','lobo','cama','fogo','nuvem','peixe','leão']
+};
+
+var S = {rod:0,maxRod:6,ac:0,er:0,span:2,seq:[],opcoes:[],correta:'',tipo:'letras'};
+
+function pg(id) {
+  var pgs = document.querySelectorAll('.pg');
+  for (var i = 0; i < pgs.length; i++) pgs[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function iniciar() {
+  S = {rod:0, maxRod:parseInt(document.getElementById('cfg-rod').value),
+    ac:0, er:0, span:2, seq:[], opcoes:[], correta:'',
+    tipo:document.getElementById('cfg-tipo').value};
+  document.getElementById('j-tot').textContent = S.maxRod;
+  pg('pg-jogo');
+  novaRodada();
+}
+
+function novaRodada() {
+  S.seq = []; S.opcoes = []; S.correta = '';
+  document.getElementById('j-rod').textContent = S.rod + 1;
+  document.getElementById('j-plac').textContent = '✅ ' + S.ac + ' · ❌ ' + S.er;
+  document.getElementById('j-span').textContent = S.span;
+  document.getElementById('j-prog').style.width = Math.round(S.rod / S.maxRod * 100) + '%';
+  document.getElementById('j-inst').textContent = 'Memorize a sequência';
+  document.getElementById('j-itens').innerHTML = '';
+  document.getElementById('j-ops').innerHTML = '';
+  var btn = document.getElementById('j-btn-ver');
+  btn.style.display = 'block';
+  btn.textContent = '👁 Ver sequência';
+  btn.onclick = mostrarSeq;
+}
+
+function mostrarSeq() {
+  var banco = BANCO[S.tipo];
+  var seq = [];
+  for (var i = 0; i < S.span; i++) {
+    seq.push(banco[Math.floor(Math.random() * banco.length)]);
+  }
+  S.seq = seq;
+  var html = '';
+  for (var i = 0; i < seq.length; i++) {
+    html += '<div class="seq-item">' + seq[i] + '</div>';
+  }
+  document.getElementById('j-itens').innerHTML = html;
+  document.getElementById('j-inst').textContent = 'Lembre esta sequência!';
+  var btn = document.getElementById('j-btn-ver');
+  btn.textContent = '✅ Memoriei! Responder';
+  btn.onclick = pedirResposta;
+}
+
+function pedirResposta() {
+  S.correta = S.seq.join(' · ');
+  document.getElementById('j-itens').innerHTML = '';
+  document.getElementById('j-inst').textContent = 'Qual era a sequência?';
+  document.getElementById('j-btn-ver').style.display = 'none';
+  var banco = BANCO[S.tipo];
+  var tam = S.seq.length;
+  var opcoes = [S.correta];
+  var t = 0;
+  while (opcoes.length < 4 && t < 40) {
+    t++;
+    var dist = [];
+    for (var i = 0; i < tam; i++) dist.push(banco[Math.floor(Math.random() * banco.length)]);
+    var d = dist.join(' · ');
+    if (d !== S.correta && opcoes.indexOf(d) < 0) opcoes.push(d);
+  }
+  S.opcoes = opcoes.sort(function() { return Math.random() - 0.5; });
+  var html = '';
+  for (var i = 0; i < S.opcoes.length; i++) {
+    html += '<div class="op" data-idx="' + i + '" onclick="resp(this)">' + S.opcoes[i] + '</div>';
+  }
+  document.getElementById('j-ops').innerHTML = html;
+}
+
+function resp(el) {
+  var all = document.querySelectorAll('#j-ops .op');
+  for (var i = 0; i < all.length; i++) all[i].onclick = null;
+  var idx = parseInt(el.getAttribute('data-idx'));
+  var ok = S.opcoes[idx] === S.correta;
+  el.classList.add(ok ? 'certa' : 'errada');
+  if (!ok) {
+    for (var i = 0; i < all.length; i++) {
+      if (S.opcoes[parseInt(all[i].getAttribute('data-idx'))] === S.correta) {
+        all[i].classList.add('certa');
+      }
+    }
+    S.er++;
+  } else {
+    S.ac++;
+    if (S.rod % 2 === 1) S.span++;
+  }
+  document.getElementById('j-plac').textContent = '✅ ' + S.ac + ' · ❌ ' + S.er;
+  document.getElementById('j-span').textContent = S.span;
+  S.rod++;
+  setTimeout(function() {
+    if (S.rod >= S.maxRod) { finalizar(); }
+    else { novaRodada(); }
+  }, ok ? 1200 : 1800);
+}
+
+function finalizar() {
+  pg('pg-res');
+  var pct = Math.round(S.ac / S.maxRod * 100);
+  document.getElementById('r-ic').textContent = pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '💪';
+  document.getElementById('r-tit').textContent = pct >= 80 ? 'Excelente!' : pct >= 60 ? 'Muito Bem!' : 'Continue Praticando!';
+  document.getElementById('r-sub').textContent = S.maxRod + ' rodadas · ' + pct + '% · Span máx: ' + S.span;
+  document.getElementById('r-ac').textContent = S.ac;
+  document.getElementById('r-er').textContent = S.er;
+  document.getElementById('r-span').textContent = S.span;
+  // Benchmarks de span fonológico por idade (Gathercole et al.)
+  var idadeEl = document.getElementById('cfg-idade');
+  var idade = idadeEl ? parseInt(idadeEl.value) : 7;
+  var benchSpan = {5:2, 6:3, 7:4, 8:4, 9:5, 10:5, 11:6};
+  var spanEsperado = benchSpan[idade] || 4;
+  var perfil, intervencao, bnccRel;
+
+  if (S.span >= spanEsperado + 1) {
+    perfil = 'Memória fonológica acima do esperado';
+    intervencao = 'Excelente capacidade de armazenamento fonológico. Favorece aquisição de vocabulário e leitura.';
+  } else if (S.span >= spanEsperado) {
+    perfil = 'Memória fonológica adequada para ' + idade + ' anos';
+    intervencao = 'Span dentro do esperado (Gathercole et al.). Monitorar semestralmente.';
+  } else if (S.span >= spanEsperado - 1) {
+    perfil = 'Memória fonológica abaixo do esperado';
+    intervencao = 'Span menor que o esperado para ' + idade + ' anos. Investigar com avaliação complementar de memória de trabalho verbal.';
+  } else {
+    perfil = 'Memória fonológica significativamente reduzida';
+    intervencao = 'Span muito abaixo do esperado. Possível déficit de memória de trabalho — alto impacto na aprendizagem da leitura e escrita. Encaminhamento para avaliação neuropsicológica recomendado.';
+  }
+
+  bnccRel = 'EF01LP01 / EF01LP02 — consciência fonológica e retenção de sequências sonoras';
+
+  var ia = '🤖 <strong>Span fonológico: ' + S.span + ' itens</strong><br>' +
+    '📊 Esperado para ' + idade + ' anos: <strong>' + spanEsperado + ' itens</strong> (Gathercole et al.)<br>' +
+    '🎯 Perfil: <strong>' + perfil + '</strong><br>' +
+    '📋 BNCC: ' + bnccRel + '<br>' +
+    '💡 ' + intervencao;
+  document.getElementById('r-ia').innerHTML = ia;
+}
+</script>
+</body>
+</html>

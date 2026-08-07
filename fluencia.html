@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluência Leitora | FluenteMente</title>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/opendyslexic">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Paleta FluenteMente · Azul Marinho + Dourado ── */
+  --terracota: #2D5F9E;
+  --terracota-dark: #1E3A5F;
+  --terracota-light: #4A7FC0;
+  --beige: #F0F4F8;
+  --beige-dark: #D8E4F0;
+  --white: #FFFFFF;
+  --green: #166534;
+  --green-light: #DCFCE7;
+  --yellow-light: #FEF9E7;
+  --red-light: #FEE2E2;
+  --text-dark: #0F1B2D;
+  --text-mid: #374151;
+  --text-light: #6B7280;
+  --bncc-blue: #1E3A5F;
+  --bncc-blue-light: #DBEAFE;
+  /* Dourado — cor de destaque */
+  --accent: #E8A020;
+  --accent-dark: #B87A10;
+  --accent-light: #FEF3C7;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--beige);color:var(--text-dark);min-height:100vh;}
+
+header{background:var(--terracota-dark);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(44,24,16,.25);}
+.header-left h1{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--beige);}
+.header-left span{font-size:.65rem;color:var(--terracota-light);text-transform:uppercase;letter-spacing:.14em;font-weight:300;}
+.hbtn{background:rgba(255,255,255,.13);border:none;border-radius:8px;padding:7px 13px;color:var(--beige);font-size:.75rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .2s;}
+.hbtn:hover{background:rgba(255,255,255,.22);}
+.header-btns{display:flex;gap:7px;}
+
+.tabs{display:flex;background:var(--white);border-bottom:2px solid var(--beige-dark);overflow-x:auto;}
+.tab-btn{flex:1;min-width:72px;padding:12px 5px;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:400;color:var(--text-light);text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;}
+.tab-btn.active{color:var(--terracota);border-bottom-color:var(--terracota);font-weight:600;}
+
+main{padding:18px 15px 80px;max-width:680px;margin:0 auto;}
+.section{display:none;animation:fadeIn .3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+
+.card{background:var(--white);border-radius:13px;padding:18px;margin-bottom:13px;box-shadow:0 1px 7px rgba(44,24,16,.07);}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;color:var(--terracota-dark);margin-bottom:2px;}
+.card-sub{font-size:.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:15px;}
+
+label{display:block;font-size:.73rem;font-weight:500;color:var(--text-mid);margin-bottom:4px;text-transform:uppercase;letter-spacing:.07em;}
+input,select,textarea{width:100%;padding:9px 13px;border:1.5px solid var(--beige-dark);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.86rem;color:var(--text-dark);background:var(--beige);margin-bottom:13px;transition:border-color .2s;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terracota);background:var(--white);}
+textarea{resize:vertical;min-height:68px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+
+/* BNCC TAG */
+.bncc-tag{display:inline-flex;align-items:center;gap:5px;background:var(--bncc-blue-light);border:1px solid #b8d5f0;border-radius:6px;padding:3px 9px;font-size:.65rem;font-weight:600;color:var(--bncc-blue);text-transform:uppercase;letter-spacing:.05em;}
+.bncc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+
+/* TEXTO CARDS */
+.filter-row{display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;}
+.filter-chip{padding:5px 12px;border-radius:20px;border:1.5px solid var(--beige-dark);background:var(--beige);font-size:.71rem;cursor:pointer;color:var(--text-mid);font-family:'DM Sans',sans-serif;transition:all .18s;white-space:nowrap;}
+.filter-chip.active{background:var(--terracota);border-color:var(--terracota);color:white;}
+
+.texto-card{border:1.5px solid var(--beige-dark);border-radius:10px;padding:12px 13px;cursor:pointer;background:var(--beige);transition:all .18s;margin-bottom:9px;}
+.texto-card:hover{border-color:var(--terracota-light);background:#fdf6f2;}
+.texto-card.selecionado{border-color:var(--terracota);background:#fdf0eb;}
+.texto-card-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:3px;}
+.texto-card-title{font-size:.88rem;font-weight:500;color:var(--text-dark);}
+.texto-card-meta{font-size:.67rem;color:var(--text-light);margin-bottom:5px;}
+.texto-card-preview{font-size:.77rem;color:var(--text-mid);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+.chip-s{display:inline-block;padding:2px 7px;border-radius:20px;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;}
+.chip-1{background:#DBEAFE;color:#1E3A5F;}
+.chip-2{background:#D1FAE5;color:#065F46;}
+.chip-3{background:var(--yellow-light);color:#9a7020;}
+.chip-45{background:#f3e8ff;color:#7c4a9c;}
+
+/* TEXTO DISPLAY */
+.texto-disp{background:#fffaf6;border:1.5px solid var(--terracota-light);border-radius:12px;padding:15px;margin-bottom:13px;}
+.texto-corpo{font-family:Georgia,serif;font-size:.93rem;line-height:1.9;color:var(--text-dark);}
+.texto-corpo .pw{cursor:pointer;border-radius:3px;padding:0 1px;transition:background .1s;}
+.texto-corpo .pw:hover{background:#ffe4d0;}
+.texto-corpo .pw.erro{background:#ffd0d0;text-decoration:line-through;color:#c0392b;}
+.pw-count{font-size:.67rem;color:var(--text-light);margin-top:7px;text-align:right;}
+
+/* CRONÔMETRO */
+.crono{background:linear-gradient(135deg,var(--terracota-dark),var(--terracota));border-radius:18px;padding:22px 16px;text-align:center;margin-bottom:13px;position:relative;overflow:hidden;}
+.crono::before{content:'';position:absolute;top:-28px;right:-28px;width:100px;height:100px;background:rgba(255,255,255,.06);border-radius:50%;}
+.crono-time{font-family:'Cormorant Garamond',serif;font-size:3.6rem;font-weight:300;color:white;letter-spacing:.05em;line-height:1;margin-bottom:3px;font-variant-numeric:tabular-nums;}
+.crono-lbl{font-size:.66rem;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.14em;margin-bottom:16px;}
+.crono-btns{display:flex;gap:8px;justify-content:center;}
+.crono-btn{padding:9px 20px;border-radius:9px;border:none;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .18s;letter-spacing:.04em;}
+.cb-start{background:white;color:var(--terracota-dark);}
+.cb-start:hover{background:var(--beige);transform:scale(1.03);}
+.cb-stop{background:rgba(255,255,255,.18);color:white;border:1.5px solid rgba(255,255,255,.35);}
+.cb-reset{background:rgba(0,0,0,.18);color:rgba(255,255,255,.8);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.crono-running .crono-time{animation:pulse 1s infinite;}
+
+/* CONTADORES */
+.contadores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:9px;}
+.cnt-card{background:var(--white);border-radius:11px;padding:13px 8px;text-align:center;box-shadow:0 1px 5px rgba(44,24,16,.07);border:2px solid var(--beige-dark);}
+.cnt-num{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:300;line-height:1;color:var(--terracota-dark);margin-bottom:3px;}
+.cnt-num.err{color:#c0392b;}
+.cnt-lbl{font-size:.63rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;}
+.cnt-btns{display:flex;gap:4px;justify-content:center;}
+.cbtn{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--beige-dark);background:var(--beige);font-size:1rem;cursor:pointer;transition:all .14s;display:flex;align-items:center;justify-content:center;color:var(--text-mid);font-weight:600;}
+.cbtn:active{transform:scale(.9);}
+.cbtn.plus{border-color:var(--terracota);color:var(--terracota);background:#fdf0eb;}
+.cbtn.plus-e{border-color:#c0392b;color:#c0392b;background:#fdecea;}
+
+/* RESULTADO */
+.res-panel{background:var(--white);border-radius:13px;overflow:hidden;margin-bottom:13px;box-shadow:0 1px 7px rgba(44,24,16,.08);}
+.res-header{background:linear-gradient(135deg,var(--terracota-dark),var(--terracota));padding:18px;text-align:center;color:white;}
+.res-pcm-big{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;}
+.res-pcm-lbl{font-size:.67rem;opacity:.8;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px;}
+.nivel-pill{display:inline-block;padding:4px 15px;border-radius:20px;font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;}
+.nivel-pill.abaixo{background:rgba(255,255,255,.18);color:white;}
+.nivel-pill.adequado{background:rgba(196,154,60,.28);color:#ffe99a;}
+.nivel-pill.acima{background:rgba(74,124,89,.28);color:#a8efc1;}
+.res-body{padding:15px 17px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;}
+.res-item{text-align:center;}
+.res-val{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400;color:var(--terracota-dark);line-height:1;}
+.res-desc{font-size:.64rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.07em;}
+.bench-ref{background:var(--beige);border-radius:10px;padding:11px 13px;margin-bottom:11px;}
+.bench-ref-title{font-size:.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.bench-bar-wrap{position:relative;height:11px;background:var(--beige-dark);border-radius:6px;overflow:visible;margin-bottom:5px;}
+.bench-zone{position:absolute;height:100%;border-radius:6px;}
+.zone-ab{background:#fbc4b5;left:0;}
+.zone-adeq{background:#ffe4a0;}
+.zone-ac{background:#b8e6c9;right:0;}
+.bench-ind{position:absolute;top:-4px;width:19px;height:19px;background:var(--accent);border-radius:50%;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateX(-50%);transition:left .6s cubic-bezier(.4,0,.2,1);}
+.bench-lbls{display:flex;justify-content:space-between;font-size:.61rem;color:var(--text-light);}
+.interp-box{background:var(--beige);border-radius:10px;padding:11px 13px;margin-bottom:12px;}
+.interp-title{font-size:.67rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.interp-text{font-size:.84rem;color:var(--text-mid);line-height:1.55;}
+
+/* BNCC ALINHAMENTO RESULTADO */
+.bncc-result-box{background:var(--bncc-blue-light);border:1px solid #b8d5f0;border-radius:10px;padding:12px 13px;margin-bottom:12px;}
+.bncc-result-title{font-size:.68rem;color:var(--bncc-blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;font-weight:600;}
+.bncc-habilidades{display:flex;flex-wrap:wrap;gap:5px;}
+.bncc-hab{background:white;border:1px solid #b8d5f0;border-radius:6px;padding:4px 9px;font-size:.68rem;color:var(--bncc-blue);font-weight:500;}
+
+/* BOTÕES */
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:500;cursor:pointer;border:none;transition:all .2s;letter-spacing:.04em;width:100%;}
+.btn-primary{background:var(--terracota);color:white;}
+.btn-primary:hover{background:var(--terracota-dark);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1.5px solid var(--terracota);color:var(--terracota);}
+.btn-outline:hover{background:var(--terracota);color:white;}
+.btn-green{background:var(--green);color:white;}
+.btn-green:hover{background:#3a6347;}
+.btn-sm{padding:7px 13px;font-size:.75rem;width:auto;}
+.btn-danger{border:1.5px solid #dc3545;color:#dc3545;background:transparent;}
+.btn-row{display:flex;gap:8px;}
+
+/* HISTÓRICO */
+.reg-item{background:var(--white);border-radius:11px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 5px rgba(44,24,16,.06);cursor:pointer;transition:box-shadow .2s;}
+.reg-item:hover{box-shadow:0 3px 13px rgba(44,24,16,.12);}
+.reg-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:white;flex-shrink:0;}
+.reg-info{flex:1;}
+.reg-nome{font-size:.88rem;font-weight:500;color:var(--text-dark);}
+.reg-meta{font-size:.7rem;color:var(--text-light);margin-top:2px;}
+.reg-nivel{font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:20px;flex-shrink:0;}
+
+/* DASHBOARD */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:13px;}
+.stat-box{background:var(--white);border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 1px 5px rgba(44,24,16,.06);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--terracota);font-weight:300;line-height:1;margin-bottom:3px;}
+.stat-l{font-size:.63rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;}
+.prog-chart{background:var(--white);border-radius:13px;padding:16px;margin-bottom:13px;box-shadow:0 1px 5px rgba(44,24,16,.06);}
+.chart-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);margin-bottom:12px;}
+.bars-wrap{display:flex;align-items:flex-end;gap:5px;height:85px;}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;}
+.bar-fill{width:100%;border-radius:5px 5px 0 0;min-height:4px;}
+.bar-lbl{font-size:.59rem;color:var(--text-light);text-align:center;}
+.bar-val{font-size:.65rem;font-weight:600;color:var(--terracota);}
+
+/* BNCC TABLE */
+.bncc-table{width:100%;border-collapse:collapse;font-size:.77rem;}
+.bncc-table th{background:var(--bncc-blue);color:white;padding:7px 9px;text-align:left;font-weight:500;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;}
+.bncc-table td{padding:7px 9px;border-bottom:1px solid var(--beige-dark);color:var(--text-mid);vertical-align:top;}
+.bncc-table tr:nth-child(even) td{background:var(--beige);}
+.bncc-table tr:last-child td{border-bottom:none;}
+
+.bench-table{width:100%;border-collapse:collapse;font-size:.77rem;}
+.bench-table th{background:var(--terracota-dark);color:var(--beige);padding:7px 9px;text-align:left;font-weight:500;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;}
+.bench-table td{padding:7px 9px;border-bottom:1px solid var(--beige-dark);color:var(--text-mid);}
+.bench-table tr:nth-child(even) td{background:var(--beige);}
+.bench-table tr:last-child td{border-bottom:none;}
+.nivel-badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.nivel-ab{background:var(--red-light);color:var(--terracota);}
+.nivel-ad{background:var(--yellow-light);color:#9a7020;}
+.nivel-ac{background:var(--green-light);color:var(--green);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(44,24,16,.5);display:flex;align-items:flex-end;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:22px 18px 34px;width:100%;max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-width:680px;margin:0 auto;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-handle{width:38px;height:4px;background:var(--beige-dark);border-radius:2px;margin:0 auto 16px;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.22rem;color:var(--terracota-dark);margin-bottom:2px;}
+.modal-sub{font-size:.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:13px;}
+
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--terracota-dark);color:white;padding:9px 20px;border-radius:20px;font-size:.79rem;z-index:300;opacity:0;transition:all .3s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.search-wrap{position:relative;margin-bottom:13px;}
+.search-wrap input{padding-left:34px;margin-bottom:0;}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:.85rem;}
+.empty{text-align:center;padding:32px 18px;color:var(--text-light);}
+.empty-icon{font-size:2.2rem;margin-bottom:9px;}
+.empty-text{font-size:.85rem;line-height:1.5;}
+.divider{height:1px;background:var(--beige-dark);margin:13px 0;}
+
+/* ===== PDF PRINT ===== */
+@media print {
+  body{background:white !important;}
+  header,.tabs,.toast,.modal-overlay,#btn-calcular-wrap,.crono,.contadores,#nota-pcm,.btn,.hbtn,#textoSeletorInline,.pdf-no-print,.filter-row{display:none !important;}
+  main{padding:0 !important;max-width:100% !important;}
+  .section{display:none !important;}
+  #tab-registro{display:block !important;}
+  .card{box-shadow:none !important;border:1px solid #ddd !important;break-inside:avoid;margin-bottom:10px !important;}
+  #resultado-panel,#textoSelecionadoDisplay,#form-paciente-card{display:block !important;}
+  .pdf-header-print{display:flex !important;align-items:center;justify-content:space-between;border-bottom:2px solid #8B3E22;padding-bottom:10px;margin-bottom:16px;}
+  .res-header{background:#8B3E22 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .zone-ab{background:#fbc4b5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .zone-adeq{background:#ffe4a0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .zone-ac{background:#b8e6c9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .bench-ind{background:#8B3E22 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .bncc-result-box{background:#e3f0ff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .texto-corpo .pw.erro{background:#ffd0d0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+.pdf-header-print{display:none;}
+
+/* ── MODO DISLEXIA ── */
+body.dislexia-on .texto-corpo,
+body.dislexia-on .texto-interativo,
+body.dislexia-on .card p,
+body.dislexia-on .texto-display {
+  font-family: 'OpenDyslexic', 'Arial', sans-serif !important;
+  line-height: 2.2 !important;
+  letter-spacing: .08em !important;
+  word-spacing: .2em !important;
+  background: #FDFAF0 !important;
+  color: #1A1A1A !important;
+  border-radius: 10px;
+  padding: 16px !important;
+}
+body.dislexia-on .crono-display { display: none !important; }
+body.dislexia-on #crono-wrap { visibility: hidden !important; }
+.btn-dislexia {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 20px;
+  border: 2px solid #6C63FF; background: white;
+  font-size: .78rem; font-weight: 700; color: #6C63FF;
+  cursor: pointer; transition: all .2s;
+}
+.btn-dislexia.on {
+  background: #6C63FF; color: white;
+}
+.dislexia-badge {
+  display: none;
+  background: #EDE9FE; color: #4B44CC;
+  border-radius: 20px; padding: 4px 12px;
+  font-size: .72rem; font-weight: 700;
+  margin-left: 8px;
+}
+body.dislexia-on .dislexia-badge { display: inline-block; }
+body.dislexia-on .texto-corpo,
+body.dislexia-on .texto-interativo {
+  font-size: 1.15rem !important;
+  max-width: 680px;
+  margin: 0 auto;
+}
+/* Régua de leitura — linha guia ao passar o mouse */
+body.dislexia-on .texto-corpo p:hover,
+body.dislexia-on .texto-interativo span:hover {
+  background: #FFFBCC !important;
+  border-radius: 4px;
+}
+
+/* ── MODO TDAH ── */
+.btn-tdah {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 20px;
+  border: 2px solid #F59E0B; background: white;
+  font-size: .78rem; font-weight: 700; color: #F59E0B;
+  cursor: pointer; transition: all .2s;
+}
+.btn-tdah.on { background: #F59E0B; color: white; }
+.tdah-badge {
+  display: none;
+  background: #FEF3C7; color: #92400E;
+  border-radius: 20px; padding: 4px 12px;
+  font-size: .72rem; font-weight: 700;
+  margin-left: 4px;
+}
+body.tdah-on .tdah-badge { display: inline-block; }
+
+/* Reforço visual por parágrafo */
+@keyframes paragrafo-ok {
+  0%   { background: #DCFCE7; transform: scale(1.01); }
+  100% { background: transparent; transform: scale(1); }
+}
+body.tdah-on .paragrafo-lido {
+  animation: paragrafo-ok .6s ease forwards;
+  border-radius: 8px;
+  cursor: pointer;
+}
+body.tdah-on .paragrafo-lido.concluido {
+  border-left: 3px solid #22C55E;
+  padding-left: 8px;
+  opacity: .7;
+}
+
+/* Barra de progresso de bloco */
+.tdah-barra-wrap {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: white; border-top: 2px solid #FDE68A;
+  padding: 8px 16px; z-index: 200;
+  flex-direction: column; gap: 4px;
+}
+body.tdah-on .tdah-barra-wrap { display: flex; }
+.tdah-barra {
+  height: 8px; background: #FDE68A;
+  border-radius: 20px; overflow: hidden;
+}
+.tdah-barra-fill {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(90deg, #F59E0B, #FCD34D);
+  transition: width .3s;
+  width: 0%;
+}
+.tdah-info {
+  display: flex; justify-content: space-between;
+  font-size: .7rem; font-weight: 700; color: #92400E;
+}
+
+/* Pausa TDAH */
+.tdah-pausa-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(245,158,11,.95);
+  flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px;
+  text-align: center; padding: 32px;
+}
+.tdah-pausa-overlay.show { display: flex; }
+.tdah-pausa-ic { font-size: 4rem; animation: bounce 1s ease-in-out infinite; }
+@keyframes bounce {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)}
+}
+.tdah-pausa-tit {
+  font-family: 'Fredoka', cursive;
+  font-size: 2rem; font-weight: 700; color: white;
+}
+.tdah-pausa-sub { font-size: 1rem; color: rgba(255,255,255,.85); }
+.tdah-pausa-timer {
+  font-family: 'Fredoka', cursive;
+  font-size: 3rem; font-weight: 700; color: white;
+}
+.btn-tdah-continuar {
+  padding: 14px 32px; border-radius: 20px;
+  border: none; background: white; color: #D97706;
+  font-family: 'Fredoka', cursive;
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+}
+
+/* Estrela de reforço */
+@keyframes estrela-pop {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+.reforco-estrela {
+  position: fixed; z-index: 500;
+  font-size: 3rem; pointer-events: none;
+  animation: estrela-pop .5s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:white;border-bottom:1px solid #E5E7EB;flex-wrap:wrap;">
+  <span style="font-size:.72rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.1em">Modo de leitura:</span>
+  <button class="btn-tdah" id="btn-tdah" onclick="toggleTDAH()" title="Ativa modo TDAH — blocos curtos e reforço frequente">
+    ⚡ TDAH
+  </button>
+  <span class="tdah-badge">✓ Blocos 5min · Reforço visual · Pausa programada</span>
+  <button class="btn-dislexia" id="btn-dislexia" onclick="toggleDislexia()" title="Ativa fonte e espaçamento para dislexia">
+    📖 Dislexia
+  </button>
+  <span class="dislexia-badge">✓ Fonte OpenDyslexic · Espaçamento ampliado · Cronômetro oculto</span>
+</div>
+
+<div style="background:#6C63FF;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100"><a href="index.html" style="color:rgba(255,255,255,.7);font-size:.8rem;font-weight:700;text-decoration:none">← FluenteMente</a><div style="font-family:'Fredoka',cursive;font-size:.9rem;font-weight:700;color:white;flex:1;text-align:center">📊 Avaliação de Fluência</div><div style="width:80px"></div></div>
+
+
+<header>
+  <div class="header-left">
+    <h1>Fluência Leitora</h1>
+    <span>Ivete Barra · Psicopedagogia · BNCC</span>
+  </div>
+  <div class="header-btns">
+    <button class="hbtn" onclick="exportarPDF()">🖨 PDF</button>
+    <button class="hbtn" onclick="exportarJSON()">⬇ JSON</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('registro')">📖 Registro</button>
+  <button class="tab-btn" onclick="switchTab('textos')">📚 Textos</button>
+  <button class="tab-btn" onclick="switchTab('historico')">📋 Histórico</button>
+  <button class="tab-btn" onclick="switchTab('painel')">📊 Painel</button>
+  <button class="tab-btn" onclick="switchTab('bncc')">🎯 BNCC</button>
+  <button class="tab-btn" onclick="switchTab('referencias')">📏 Referências</button>
+</div>
+
+<main>
+
+<!-- ===== REGISTRO ===== -->
+<div id="tab-registro" class="section active">
+
+  <!-- Print header -->
+  <div class="pdf-header-print">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#8B3E22;font-weight:600">Relatório de Avaliação de Fluência Leitora</div>
+      <div style="font-size:.74rem;color:#9C7B6E">Ivete Barra · Psicopedagogia Clínica · Alinhado à BNCC</div>
+    </div>
+    <div style="font-size:.74rem;color:#9C7B6E" id="pdf-data-print"></div>
+  </div>
+
+  <div class="card" id="form-paciente-card">
+    <div class="card-title">Nova Avaliação</div>
+    <div class="card-sub">Dados da criança</div>
+    <label>Nome do paciente</label>
+    <input type="text" id="r-nome" placeholder="Nome completo" list="lista-pacientes">
+    <datalist id="lista-pacientes"></datalist>
+    <div class="form-row">
+      <div>
+        <label>Idade</label>
+        <select id="r-idade">
+          <option value="">Selecione...</option>
+          <option value="6">6 anos</option><option value="7">7 anos</option>
+          <option value="8">8 anos</option><option value="9">9 anos</option>
+          <option value="10">10 anos</option><option value="11">11 anos</option>
+          <option value="12">12 anos</option>
+        </select>
+      </div>
+      <div>
+        <label>Ano escolar</label>
+        <select id="r-serie" onchange="atualizarBnccPreview()">
+          <option value="">Selecione...</option>
+          <option value="1ano">1º ano EF</option><option value="2ano">2º ano EF</option>
+          <option value="3ano">3º ano EF</option><option value="4ano">4º ano EF</option>
+          <option value="5ano">5º ano EF</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div><label>Data</label><input type="date" id="r-data"></div>
+      <div>
+        <label>Tipo de texto</label>
+        <select id="r-tipo">
+          <option value="narrativo">Narrativo</option>
+          <option value="informativo">Informativo/Expositivo</option>
+          <option value="instrucional">Instrucional</option>
+          <option value="poetico">Poético</option>
+        </select>
+      </div>
+    </div>
+    <!-- BNCC preview por série -->
+    <div id="bncc-preview-reg" style="display:none">
+      <div style="background:var(--bncc-blue-light);border:1px solid #b8d5f0;border-radius:9px;padding:10px 12px;">
+        <div style="font-size:.66rem;color:var(--bncc-blue);text-transform:uppercase;letter-spacing:.09em;font-weight:600;margin-bottom:5px;">🎯 Habilidades BNCC desta série</div>
+        <div id="bncc-preview-habs" class="bncc-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Texto selecionado -->
+  <div id="textoSelecionadoDisplay" style="display:none">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+        <div class="card-title" id="texto-sel-titulo"></div>
+        <button class="btn btn-sm btn-outline pdf-no-print" onclick="trocarTexto()" style="width:auto">Trocar</button>
+      </div>
+      <div class="card-sub" id="texto-sel-meta"></div>
+      <div class="bncc-tags" id="texto-sel-bncc" style="margin-bottom:10px"></div>
+      <div class="texto-corpo" id="texto-corpo-interativo"></div>
+      <div class="pw-count" id="texto-pw-count"></div>
+      <p class="pdf-no-print" style="font-size:.67rem;color:var(--text-light);margin-top:6px">💡 Toque em uma palavra para marcar como erro</p>
+    </div>
+  </div>
+
+  <!-- Seletor inline de texto -->
+  <div id="textoSeletorInline" class="card">
+    <div class="card-title">Texto para leitura</div>
+    <div class="card-sub">Escolha um texto compatível com o ano escolar</div>
+    <div class="filter-row" id="filter-inline">
+      <button class="filter-chip active" onclick="filtrarInline('todos',this)">Todos</button>
+      <button class="filter-chip" onclick="filtrarInline('1',this)">1º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('2',this)">2º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('3',this)">3º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('4-5',this)">4º-5º</button>
+    </div>
+    <div id="textos-inline-list"></div>
+  </div>
+
+  <!-- Cronômetro -->
+  <div class="crono" id="crono-display">
+    <div class="crono-lbl">Tempo de leitura · 1 minuto</div>
+    <div class="crono-time" id="crono-time">01:00</div>
+    <div class="crono-btns">
+      <button class="crono-btn cb-start" id="btn-start" onclick="startCrono()">▶ Iniciar</button>
+      <button class="crono-btn cb-stop" id="btn-pause" onclick="pauseCrono()" style="display:none">⏸ Pausar</button>
+      <button class="crono-btn cb-reset" onclick="resetCrono()">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- Contadores -->
+  <div class="contadores">
+    <div class="cnt-card">
+      <div class="cnt-lbl">Palavras lidas</div>
+      <div class="cnt-num" id="cnt-lidas">0</div>
+      <div class="cnt-btns">
+        <button class="cbtn" onclick="ajustar('l',-1)">−</button>
+        <button class="cbtn plus" onclick="ajustar('l',1)">+</button>
+      </div>
+    </div>
+    <div class="cnt-card">
+      <div class="cnt-lbl">Erros</div>
+      <div class="cnt-num err" id="cnt-erros">0</div>
+      <div class="cnt-btns">
+        <button class="cbtn" onclick="ajustar('e',-1)">−</button>
+        <button class="cbtn plus-e" onclick="ajustar('e',1)">+</button>
+      </div>
+    </div>
+    <div class="cnt-card">
+      <div class="cnt-lbl">PCM correta</div>
+      <div class="cnt-num" id="cnt-pcm" style="color:var(--terracota)">0</div>
+      <div style="font-size:.59rem;color:var(--text-light);margin-top:4px">auto</div>
+    </div>
+  </div>
+  <p id="nota-pcm" style="font-size:.64rem;color:var(--text-light);text-align:center;margin-bottom:12px">PCM = palavras lidas − erros · Você também pode tocar nas palavras do texto para marcar erros</p>
+
+  <!-- RESULTADO -->
+  <div id="resultado-panel" style="display:none">
+    <div class="res-panel">
+      <div class="res-header">
+        <div class="res-pcm-lbl">Palavras Corretas por Minuto</div>
+        <div class="res-pcm-big" id="res-pcm-val">—</div>
+        <div class="nivel-pill" id="res-nivel-pill"></div>
+      </div>
+      <div class="res-body">
+        <div class="res-grid">
+          <div class="res-item"><div class="res-val" id="res-lidas">—</div><div class="res-desc">Lidas</div></div>
+          <div class="res-item"><div class="res-val" id="res-erros" style="color:#c0392b">—</div><div class="res-desc">Erros</div></div>
+          <div class="res-item"><div class="res-val" id="res-precisao">—</div><div class="res-desc">Precisão</div></div>
+        </div>
+        <div class="bench-ref">
+          <div class="bench-ref-title" id="bench-ref-title">Referência para a faixa etária</div>
+          <div class="bench-bar-wrap">
+            <div class="bench-zone zone-ab" id="zone-ab"></div>
+            <div class="bench-zone zone-adeq" id="zone-adeq"></div>
+            <div class="bench-zone zone-ac" id="zone-ac"></div>
+            <div class="bench-ind" id="bench-ind"></div>
+          </div>
+          <div class="bench-lbls"><span id="bench-min">0</span><span>Adequado</span><span id="bench-max">+</span></div>
+        </div>
+        <div class="interp-box">
+          <div class="interp-title">Interpretação clínica</div>
+          <div class="interp-text" id="res-interp"></div>
+        </div>
+        <!-- BNCC no resultado -->
+        <div class="bncc-result-box">
+          <div class="bncc-result-title">🎯 Habilidades BNCC relacionadas</div>
+          <div class="bncc-habilidades" id="res-bncc-habs"></div>
+          <div id="res-bncc-obs" style="font-size:.78rem;color:var(--bncc-blue);margin-top:8px;line-height:1.5;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>📊 Tipos de erro observados</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" id="tipos-erro-wrap">
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-subst" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Substituição</div><div style="font-size:.68rem;color:#9CA3AF">troca uma palavra por outra</div></div>
+        </label>
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-omiss" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Omissão</div><div style="font-size:.68rem;color:#9CA3AF">pula palavra ou sílaba</div></div>
+        </label>
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-hesit" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Hesitação</div><div style="font-size:.68rem;color:#9CA3AF">pausa &gt;3s antes de ler</div></div>
+        </label>
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-repet" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Repetição</div><div style="font-size:.68rem;color:#9CA3AF">relê palavra/trecho</div></div>
+        </label>
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-inver" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Inversão</div><div style="font-size:.68rem;color:#9CA3AF">inverte letras/sílabas</div></div>
+        </label>
+        <label class="erro-item" style="display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer">
+          <input type="checkbox" id="erro-sil" style="width:16px;height:16px;accent-color:#6C63FF">
+          <div><div style="font-weight:700;font-size:.82rem">Silabação</div><div style="font-size:.68rem;color:#9CA3AF">leitura sílaba por sílaba</div></div>
+        </label>
+      </div>
+
+      <label>Perfil de leitura</label>
+      <select id="r-perfil-obs" style="width:100%;padding:8px 12px;border-radius:12px;border:2px solid #E5E7EB;font-size:.85rem;background:white;margin-bottom:10px">
+        <option value="">Selecione...</option>
+        <option value="Leitura fluente e expressiva">Leitura fluente e expressiva</option>
+        <option value="Leitura adequada com prosódia">Leitura adequada com prosódia</option>
+        <option value="Leitura decodificadora — sem prosódia">Leitura decodificadora — sem prosódia</option>
+        <option value="Leitura silabada">Leitura silabada</option>
+        <option value="Leitura com muitas hesitações">Leitura com muitas hesitações</option>
+        <option value="Não reconhece palavras frequentes">Não reconhece palavras frequentes</option>
+      </select>
+
+      <label>Observações qualitativas</label>
+      <textarea id="r-obs" placeholder="Postura, entonação, autocorreções, motivação, comportamento durante a leitura..."></textarea>
+      <label>Encaminhamentos e objetivos BNCC</label>
+      <textarea id="r-encam" placeholder="Estratégias para próxima sessão alinhadas às habilidades BNCC..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="exportarPDF()">🖨 Exportar PDF</button>
+        <button class="btn btn-primary" onclick="salvarRegistro()">💾 Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="btn-calcular-wrap">
+    <button class="btn btn-outline" onclick="calcularResultado()">📊 Calcular Resultado</button>
+  </div>
+</div>
+
+<!-- ===== TEXTOS ===== -->
+<div id="tab-textos" class="section">
+  <div class="card" style="padding-bottom:10px;">
+    <div class="card-title">Textos para Avaliação</div>
+    <div class="card-sub">Selecionados com base nos gêneros textuais da BNCC</div>
+    <div class="filter-row" id="filter-main">
+      <button class="filter-chip active" onclick="filtrarMain('todos',this)">Todos</button>
+      <button class="filter-chip" onclick="filtrarMain('1',this)">1º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('2',this)">2º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('3',this)">3º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('4-5',this)">4º–5º ano</button>
+    </div>
+  </div>
+  <div id="textos-main-list"></div>
+</div>
+
+<!-- Modal texto completo -->
+<div class="modal-overlay" id="modal-texto" onclick="fecharModalTexto(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="mt-titulo"></div>
+    <div class="modal-sub" id="mt-meta"></div>
+    <div class="bncc-tags" id="mt-bncc" style="margin-bottom:12px"></div>
+    <div id="mt-corpo" style="font-family:Georgia,serif;font-size:.92rem;line-height:1.9;color:var(--text-dark);margin-bottom:16px;"></div>
+    <div style="background:var(--bncc-blue-light);border-radius:9px;padding:10px 12px;margin-bottom:14px;" id="mt-bncc-obs"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="usarTextoModal()">📖 Usar nesta avaliação</button>
+      <button class="btn btn-outline" onclick="document.getElementById('modal-texto').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTÓRICO ===== -->
+<div id="tab-historico" class="section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Buscar paciente..." oninput="filtrarHist(this.value)">
+  </div>
+  <div id="hist-list"><div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhuma avaliação ainda.</div></div></div>
+</div>
+
+<!-- Modal histórico -->
+<div class="modal-overlay" id="modal-hist" onclick="fecharModalHist(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="mh-titulo"></div>
+    <div class="modal-sub" id="mh-sub"></div>
+    <div id="mh-body"></div>
+    <div class="divider"></div>
+    <button class="btn btn-danger btn-sm" onclick="deletarReg()">🗑 Excluir</button>
+  </div>
+</div>
+
+<!-- ===== PAINEL ===== -->
+<div id="tab-painel" class="section">
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n" id="st-total">0</div><div class="stat-l">Avaliações</div></div>
+    <div class="stat-box"><div class="stat-n" id="st-pac">0</div><div class="stat-l">Pacientes</div></div>
+    <div class="stat-box"><div class="stat-n" id="st-media">—</div><div class="stat-l">PCM Médio</div></div>
+  </div>
+  <div class="prog-chart">
+    <div class="chart-title">📈 PCM por avaliação (últimas 10)</div>
+    <div class="bars-wrap" id="dash-bars"><div class="empty" style="width:100%;padding:8px"><div class="empty-text" style="font-size:.76rem">Sem dados</div></div></div>
+  </div>
+  <div class="card"><div class="card-sub">Distribuição por nível</div><div id="dist-niveis"></div></div>
+  <div class="card"><div class="card-sub">Pacientes</div><div id="lista-pac-painel"></div></div>
+</div>
+
+<!-- ===== BNCC ===== -->
+<div id="tab-bncc" class="section">
+  <div class="card">
+    <div class="card-title">Fluência Leitora e a BNCC</div>
+    <div class="card-sub">Habilidades por ano escolar · Componente Língua Portuguesa</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;margin-bottom:13px;">
+      A BNCC organiza as habilidades de leitura no eixo <strong>Leitura/Escuta</strong>. A fluência leitora é condição para que o aluno avance da decodificação à compreensão. As habilidades abaixo dialogam diretamente com o que é avaliado neste protocolo.
+    </div>
+    <table class="bncc-table" id="bncc-table-main"></table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Gêneros textuais BNCC</div>
+    <div class="card-sub">Referência para seleção dos textos de avaliação</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;margin-bottom:10px;">A BNCC orienta que os textos trabalhados em sala pertençam a <strong>campos de atuação social</strong> diversos. Os textos deste app foram selecionados para refletir essa diversidade:</div>
+    <div id="generos-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dimensões da Fluência (BNCC)</div>
+    <div class="card-sub">O que observar além da velocidade</div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:.83rem;color:var(--text-mid);line-height:1.6;">
+      <div><strong style="color:var(--terracota-dark)">Precisão</strong> — Decodificação correta das palavras. Relaciona-se com EF01LP02, EF02LP03, EF03LP02.</div>
+      <div><strong style="color:var(--terracota-dark)">Automaticidade</strong> — Velocidade sem esforço consciente. Libera recursos cognitivos para a compreensão.</div>
+      <div><strong style="color:var(--terracota-dark)">Prosódia</strong> — Expressividade, entonação, pausas e ritmo. Relaciona-se com EF02LP04, EF35LP04, EF67LP07.</div>
+      <div><strong style="color:var(--terracota-dark)">Compreensão</strong> — Construção de sentido. Relaciona-se com EF01LP16, EF35LP02, EF67LP28.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REFERÊNCIAS ===== -->
+<div id="tab-referencias" class="section">
+  <div class="card">
+    <div class="card-title">Benchmarks de Fluência</div>
+    <div class="card-sub">PCM · Hasbrouck & Tindal + adaptações brasileiras</div>
+    <table class="bench-table"><thead><tr><th>Série</th><th>Abaixo</th><th>Adequado</th><th>Avançado</th></tr></thead><tbody id="bench-tbody"></tbody></table>
+  </div>
+  <div class="card">
+    <div class="card-title">Como interpretar</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;">
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">PCM</strong> = palavras lidas − erros em 1 minuto. Principal métrica de fluência.</p>
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">Precisão</strong>: &gt;95% = independente · 90–94% = instrucional · &lt;90% = frustrante.</p>
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">Erros a observar</strong>: substituições, omissões, inversões, adições, hesitações &gt;3s, autocorreções.</p>
+      <p><strong style="color:var(--terracota-dark)">Além da velocidade</strong>: prosódia, entonação, pausas, compreensão pós-leitura.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Estratégias por nível</div>
+    <div style="margin-bottom:12px"><div class="nivel-badge nivel-ab" style="margin-bottom:5px">Abaixo</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Leitura com modelo (eco), textos instrucionais, método fônico sistemático, leitura repetida cronometrada, consciência fonológica (BNCC EF01LP02, EF02LP03).</div></div>
+    <div class="divider"></div>
+    <div style="margin-bottom:12px"><div class="nivel-badge nivel-ad" style="margin-bottom:5px">Adequado</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Leitura em pares, textos progressivos, ampliação de vocabulário, leitura extensiva (BNCC EF35LP02, EF35LP04).</div></div>
+    <div class="divider"></div>
+    <div><div class="nivel-badge nivel-ac" style="margin-bottom:5px">Acima</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Foco em compreensão, inferência, leitura crítica, projetos de leitura autônoma (BNCC EF67LP07, EF67LP28).</div></div>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== BNCC DATA ====================
+const BNCC = {
+  '1ano': {
+    serie: '1º ano',
+    habilidades: [
+      { cod: 'EF01LP01', desc: 'Reconhecer que palavras são sequências fixas de letras que se separam com espaços na escrita' },
+      { cod: 'EF01LP02', desc: 'Segmentar palavras em sílabas e fonemas; manipular sons da fala (consciência fonológica)' },
+      { cod: 'EF01LP10', desc: 'Ler palavras, frases e pequenos textos com autonomia crescente' },
+      { cod: 'EF01LP16', desc: 'Reconhecer finalidade e função de textos simples do cotidiano' },
+    ],
+    obs: 'No 1º ano, a BNCC prioriza a consolidação da base alfabética e a consciência fonológica. A fluência ainda não é o objetivo central, mas a leitura com precisão é fundamental.'
+  },
+  '2ano': {
+    serie: '2º ano',
+    habilidades: [
+      { cod: 'EF02LP02', desc: 'Ler textos de diferentes gêneros com precisão crescente e fluência elementar' },
+      { cod: 'EF02LP03', desc: 'Decodificar palavras com correspondências grafofônicas regulares e irregulares' },
+      { cod: 'EF02LP04', desc: 'Ler em voz alta, com progressiva autonomia, textos curtos com marcas de entonação' },
+      { cod: 'EF12LP05', desc: 'Identificar e reproduzir, em fala e escrita, a sílaba tônica de palavras' },
+    ],
+    obs: 'No 2º ano, a BNCC espera que a criança consolide a decodificação e inicie a leitura fluente com entonação adequada. O PCM começa a ser relevante como indicador de progresso.'
+  },
+  '3ano': {
+    serie: '3º ano',
+    habilidades: [
+      { cod: 'EF03LP02', desc: 'Ler textos com fluência — precisão, automaticidade e prosódia — em voz alta' },
+      { cod: 'EF03LP04', desc: 'Identificar o tema e a finalidade de textos de diferentes gêneros' },
+      { cod: 'EF35LP02', desc: 'Selecionar informações implícitas e explícitas em textos, realizando inferências' },
+      { cod: 'EF35LP04', desc: 'Inferir o sentido de palavras ou expressões desconhecidas pelo contexto' },
+    ],
+    obs: 'O 3º ano marca a transição entre "aprender a ler" e "ler para aprender". A BNCC exige fluência com prosódia e início sólido de compreensão inferencial.'
+  },
+  '4ano': {
+    serie: '4º ano',
+    habilidades: [
+      { cod: 'EF35LP02', desc: 'Localizar e relacionar informações explícitas e implícitas em textos' },
+      { cod: 'EF35LP04', desc: 'Inferir sentidos de palavras, expressões e enunciados no texto' },
+      { cod: 'EF35LP05', desc: 'Interpretar textos com auxílio de linguagem verbal e não-verbal' },
+      { cod: 'EF04LP01', desc: 'Ler e compreender textos de maior extensão e complexidade vocabular' },
+    ],
+    obs: 'No 4º ano, a ênfase recai sobre a compreensão leitora. A fluência deve estar automatizada; falhas nela comprometem o acesso ao currículo em todas as disciplinas.'
+  },
+  '5ano': {
+    serie: '5º ano',
+    habilidades: [
+      { cod: 'EF35LP02', desc: 'Localizar, selecionar e relacionar informações em textos de maior complexidade' },
+      { cod: 'EF35LP17', desc: 'Apreciar esteticamente textos literários, percebendo efeitos de sentido' },
+      { cod: 'EF05LP01', desc: 'Ler e compreender textos de diferentes gêneros e finalidades com autonomia' },
+      { cod: 'EF05LP14', desc: 'Identificar e inferir os efeitos de sentido de figuras de linguagem em textos' },
+    ],
+    obs: 'No 5º ano, o aluno deve ler com total autonomia e explorar textos literários e informativos com compreensão profunda.'
+  },
+  '6ano': {
+    serie: '6º ano',
+    habilidades: [
+      { cod: 'EF67LP07', desc: 'Ler em voz alta textos com clareza, fluência e prosódia, adequando entonação ao gênero' },
+      { cod: 'EF67LP28', desc: 'Reconhecer a importância do patrimônio cultural imaterial por meio de textos literários' },
+      { cod: 'EF06LP01', desc: 'Compreender textos multissemióticos de diferentes gêneros do campo jornalístico e midiático' },
+      { cod: 'EF67LP02', desc: 'Analisar a organização e a progressão temática de textos' },
+    ],
+    obs: 'No 6º ano, a fluência é pressuposta. O foco está em leitura crítica, multimodalidade e compreensão de gêneros jornalísticos, midiáticos e literários.'
+  },
+  '7ano': {
+    serie: '7º ano',
+    habilidades: [
+      { cod: 'EF67LP07', desc: 'Ler em voz alta textos com clareza, fluência e prosódia adequadas ao gênero' },
+      { cod: 'EF07LP01', desc: 'Identificar e compreender a intertextualidade e a polifonia em textos argumentativos' },
+      { cod: 'EF67LP34', desc: 'Identificar e discutir posições do enunciador em textos argumentativos e expositivos' },
+      { cod: 'EF67LP02', desc: 'Analisar a organização e a progressão temática de textos, incluindo gêneros digitais' },
+    ],
+    obs: 'No 7º ano, a BNCC espera plena autonomia leitora e habilidades de leitura crítica, argumentação e intertextualidade.'
+  }
+};
+
+const BENCH_IDADE = {'6':'1ano','7':'2ano','8':'3ano','9':'4ano','10':'5ano','11':'5ano','12':'5ano'};
+const BENCHMARKS = {
+  // Benchmarks calibrados conforme CNCA 2024 e CAEd/UFJF
+  // Precisão mínima esperada: 95% (1º), 97% (2º), 98% (3º-5º)
+  '1ano':{
+    serie:'1º ano',
+    abaixo:[0,29],
+    adequado:[30,44],
+    acima:[45,999],
+    label:'30–44 PCM',
+    fluente:'45+ PCM',
+    precisaoMin:95,
+    meta:'Leitor iniciante — decodificação em consolidação'
+  },
+  '2ano':{
+    serie:'2º ano',
+    abaixo:[0,29],
+    adequado:[30,44],
+    acima:[45,999],
+    label:'30–44 PCM',
+    fluente:'45–60 PCM',
+    precisaoMin:97,
+    meta:'Leitor fluente a partir de 45 PCM com 97% de precisão (CAEd/CNCA)'
+  },
+  '3ano':{
+    serie:'3º ano',
+    abaixo:[0,54],
+    adequado:[55,79],
+    acima:[80,999],
+    label:'55–79 PCM',
+    fluente:'80+ PCM',
+    precisaoMin:97,
+    meta:'Automatização da decodificação — BNCC EF03LP01 a EF03LP05'
+  },
+  '4ano':{
+    serie:'4º ano',
+    abaixo:[0,74],
+    adequado:[75,99],
+    acima:[100,999],
+    label:'75–99 PCM',
+    fluente:'100+ PCM',
+    precisaoMin:98,
+    meta:'Fluência expressiva e prosódia — BNCC EF04LP01 a EF04LP06'
+  },
+  '5ano':{
+    serie:'5º ano',
+    abaixo:[0,89],
+    adequado:[90,109],
+    acima:[110,999],
+    label:'90–109 PCM',
+    fluente:'110+ PCM',
+    precisaoMin:98,
+    meta:'Leitura autônoma e fluente — BNCC EF05LP01 a EF05LP06'
+  },
+  '6ano':{
+    serie:'6º ano',
+    abaixo:[0,109],
+    adequado:[110,129],
+    acima:[130,999],
+    label:'110–129 PCM',
+    fluente:'130+ PCM',
+    precisaoMin:98,
+    meta:'Leitura proficiente com compreensão inferencial'
+  },
+  '7ano':{
+    serie:'7º ano',
+    abaixo:[0,119],
+    adequado:[120,139],
+    acima:[140,999],
+    label:'120–139 PCM',
+    fluente:'140+ PCM',
+    precisaoMin:99,
+    meta:'Leitura fluente e compreensão de textos complexos'
+  },
+};
+
+// ==================== TEXTOS ====================
+const TEXTOS = [
+  {id:'t01',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:50,
+   bncc:['EF01LP10','EF01LP16'],genero:'Conto infantil',
+   titulo:'O gato e o rato',
+   corpo:`O gato viu o rato. O rato correu. O gato correu também. O rato entrou no buraco. O gato ficou parado. O rato saiu devagar. O gato pulou. O rato correu de novo. O gato não pegou o rato. O rato foi embora feliz.`},
+
+  {id:'t02',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:46,
+   bncc:['EF01LP10','EF01LP02'],genero:'Texto do cotidiano',
+   titulo:'A chuva',
+   corpo:`Veio a chuva. A chuva molhou o chão. A flor bebeu água. A árvore ficou verde. O sapo pulou na poça. O menino olhou pela janela. A mamãe disse: fique em casa. O menino obedeceu. A chuva parou. O sol voltou a brilhar.`},
+
+  {id:'t03',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:52,
+   bncc:['EF01LP10','EF01LP16'],genero:'Narrativa pessoal',
+   titulo:'Meu cachorro Bolinha',
+   corpo:`Meu cachorro se chama Bolinha. Ele é marrom e branco. Bolinha gosta de brincar. De manhã, ele corre no quintal. À tarde, dorme no tapete. Quando chego da escola, ele me lambe. Eu rio muito. Toda noite, dou comida para ele. Bolinha é meu melhor amigo.`},
+
+  {id:'t04',nivel:'2',serie:'2º ano',tipo:'narrativo',palavras:74,
+   bncc:['EF02LP04','EF12LP05'],genero:'Fábula',
+   titulo:'A tartaruga e a lebre',
+   corpo:`A lebre era muito rápida e gostava de se gabar. A tartaruga era devagar, mas nunca desistia. Um dia, a lebre desafiou a tartaruga para uma corrida. Todos os animais foram ver. A lebre saiu correndo e logo ficou na frente. Como achava que ia ganhar fácil, parou para descansar e dormiu. A tartaruga foi andando sem parar. Quando a lebre acordou, a tartaruga já tinha cruzado a linha de chegada. A tartaruga ganhou!`},
+
+  {id:'t05',nivel:'2',serie:'2º ano',tipo:'informativo',palavras:67,
+   bncc:['EF02LP02','EF02LP03'],genero:'Texto expositivo',
+   titulo:'As borboletas',
+   corpo:`As borboletas são insetos muito bonitos. Elas têm quatro asas coloridas e cobertas de escamas pequeninas. As borboletas começam a vida como ovos, depois viram lagartas e, por fim, formam a crisálida. De dentro da crisálida sai a borboleta adulta. Elas se alimentam do néctar das flores e ajudam as plantas a se reproduzir. Isso se chama polinização. As borboletas vivem em jardins, campos e florestas.`},
+
+  {id:'t06',nivel:'2',serie:'2º ano',tipo:'narrativo',palavras:70,
+   bncc:['EF02LP04','EF02LP02'],genero:'Conto do cotidiano',
+   titulo:'O passeio no parque',
+   corpo:`No sábado, a família foi ao parque. O pai levou uma bola. A mãe trouxe um lanche. As crianças correram pelo gramado. Lucas subiu no balanço e pediu para a irmã empurrar. Ana empurrou e ficaram rindo. Depois do lanche, jogaram bola juntos. O sol estava quente, mas havia uma brisa agradável. Quando anoiteceu, voltaram para casa cansados e felizes. Foi um dia muito especial.`},
+
+  {id:'t07',nivel:'3',serie:'3º ano',tipo:'narrativo',palavras:90,
+   bncc:['EF03LP02','EF35LP02'],genero:'Conto',
+   titulo:'O menino e o rio',
+   corpo:`Pedro morava perto de um rio largo e calmo. Todo dia, ao voltar da escola, ele parava na margem para observar a água. Certa tarde, viu um peixe preso entre as pedras. O peixe tentava se soltar, mas não conseguia. Pedro tirou o sapato, entrou na água até o joelho e afastou as pedras com cuidado. O peixe nadou em círculos e mergulhou fundo. Pedro sorriu. Na manhã seguinte, voltou ao rio. Bem perto da margem, o peixe pulou na água como se estivesse dizendo obrigado.`},
+
+  {id:'t08',nivel:'3',serie:'3º ano',tipo:'informativo',palavras:92,
+   bncc:['EF03LP04','EF35LP04'],genero:'Texto científico adaptado',
+   titulo:'O ciclo da água',
+   corpo:`A água está sempre em movimento na natureza, num processo chamado ciclo hidrológico. O sol aquece a água dos rios, lagos e mares. Parte dessa água se transforma em vapor e sobe para o céu. No alto, o vapor esfria e forma as nuvens. Quando as gotinhas de água nas nuvens ficam pesadas demais, elas caem como chuva ou neve. A água que cai vai para os rios, lagos e lençóis freáticos. Depois, o processo começa de novo. Graças ao ciclo da água, todos os seres vivos têm acesso à água doce.`},
+
+  {id:'t09',nivel:'3',serie:'3º ano',tipo:'narrativo',palavras:88,
+   bncc:['EF03LP02','EF35LP17'],genero:'Conto literário',
+   titulo:'A biblioteca mágica',
+   corpo:`Marina entrou na biblioteca pela primeira vez e ficou parada na porta, de boca aberta. As prateleiras iam até o teto e estavam cheias de livros de todas as cores. Uma senhora de óculos se aproximou e perguntou o que ela gostava. Marina pensou um pouco e disse que gostava de aventuras com animais. A senhora sorriu e foi direto a uma prateleira. Voltou com três livros. Marina escolheu o da capa azul. Sentou perto da janela e começou a ler. Quando levantou os olhos, já tinha escurecido lá fora.`},
+
+  {id:'t10',nivel:'4-5',serie:'4º-5º ano',tipo:'narrativo',palavras:118,
+   bncc:['EF35LP02','EF35LP05','EF04LP01'],genero:'Conto',
+   titulo:'O segredo da vovó',
+   corpo:`Todos os anos, no mês de julho, a família inteira se reunia na casa da vovó Dalva. Era uma casa antiga, de madeira, cheia de fotografias nas paredes e cheiro de bolo saindo da cozinha. Este ano, porém, algo diferente chamou a atenção de Felipe. No corredor, havia uma porta que ele nunca tinha visto antes. Ele perguntou à vovó, que sorriu misteriosamente e disse que era uma surpresa para depois do almoço. Felipe mal conseguiu comer de tanta curiosidade. Quando os pratos foram recolhidos, a vovó pegou uma chave antiga da bolsa e caminhou até a porta misteriosa. A família inteira a seguiu em silêncio. A porta se abriu com um rangido. Lá dentro havia um quarto repleto de livros, brinquedos antigos e cartas amareladas. "Este era o quarto do meu pai", disse a vovó, com os olhos brilhando.`},
+
+  {id:'t11',nivel:'4-5',serie:'4º-5º ano',tipo:'informativo',palavras:113,
+   bncc:['EF05LP01','EF35LP04','EF35LP02'],genero:'Texto expositivo / Enciclopédico',
+   titulo:'A Floresta Amazônica',
+   corpo:`A Floresta Amazônica é a maior floresta tropical do mundo. Ela ocupa cerca de 60% do território brasileiro e se estende por outros oito países da América do Sul. Com mais de cinco milhões de quilômetros quadrados, a Amazônia abriga uma biodiversidade impressionante: estima-se que existam ali mais de 40 mil espécies de plantas, 1.300 espécies de aves e milhares de espécies de insetos, peixes e mamíferos. Além de ser o lar de centenas de povos indígenas, a floresta tem papel fundamental no clima do planeta. Ela produz chuvas, regula a temperatura e absorve grande quantidade de gás carbônico. Por isso, proteger a Amazônia é uma responsabilidade de todos nós.`},
+
+  {id:'t12',nivel:'4-5',serie:'4º-5º ano',tipo:'narrativo',palavras:110,
+   bncc:['EF35LP17','EF05LP14','EF35LP02'],genero:'Conto literário',
+   titulo:'A viagem de trem',
+   corpo:`Era a primeira vez que Camila viajava sozinha de trem. Sua mochila estava bem apertada nas costas enquanto ela procurava o assento número 14. O vagão cheirava a café e havia um ruído constante das rodas deslizando sobre os trilhos. Ao lado dela, uma senhora mais velha bordava um pano colorido sem levantar os olhos. Do outro lado da janela, a paisagem mudava rapidamente: primeiro os prédios da cidade, depois campos verdes e colinas suaves. Camila tirou um livro da mochila, mas acabou não conseguindo ler. Ficou apenas olhando pela janela, pensando que o mundo era muito maior do que o bairro onde morava.`},
+
+  // ── Novos textos 1º ano ──────────────────────────────────
+  {id:'t16',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:58,
+   bncc:['EF01LP10','EF01LP16'],genero:'Conto do cotidiano',
+   titulo:'O pão quentinho',
+   corpo:`De manhã cedo, a avó foi à padaria. Ela voltou com um saco cheio de pão quentinho. O cheiro espalhou pela casa. O menino acordou correndo. A avó cortou o pão ao meio e passou manteiga. O menino soprou para esfriar. Deu uma mordida enorme. Estava muito gostoso. Ele comeu três pães. Depois agradeceu à avó com um abraço. A avó sorriu e disse que o café da manhã era a melhor refeição do dia.`},
+
+  {id:'t17',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:55,
+   bncc:['EF01LP10','EF01LP02'],genero:'Texto do cotidiano',
+   titulo:'O dia de plantar',
+   corpo:`A professora trouxe sementes para a sala. Cada criança recebeu um copinho de terra. Elas fizeram um buraquinho com o dedo. Colocaram a semente dentro. Tamparam com a terra e regaram com pouco de água. A professora disse que em dias a semente iria brotar. As crianças colocaram os copos na janela para pegar sol. Todo dia elas foram olhar. Na quinta-feira, um broto verde e pequeno apareceu.`},
+
+  {id:'t18',nivel:'1',serie:'1º ano',tipo:'informativo',palavras:54,
+   bncc:['EF01LP16','EF01LP10'],genero:'Texto expositivo simples',
+   titulo:'Os pássaros',
+   corpo:`Os pássaros são animais que têm penas, asas e bico. Eles nascem de ovos. A maioria dos pássaros sabe voar. O canário canta muito bem. O pinguim não voa, mas nada rápido. A coruja dorme de dia e acorda à noite. Os pássaros comem sementes, frutas e insetos. Muitos fazem ninhos nas árvores para colocar os ovos. Os filhotes ficam no ninho até crescerem.`},
+
+  {id:'t19',nivel:'1',serie:'1º ano',tipo:'narrativo',palavras:60,
+   bncc:['EF01LP10','EF01LP16'],genero:'Narrativa pessoal',
+   titulo:'Meu dia favorito',
+   corpo:`Meu dia favorito é o sábado. Não preciso acordar cedo. Fico na cama um pouco mais. Depois como pão com mel no café. De manhã, brinco com meu irmão no quintal. Jogamos bola e esconde-esconde. Na hora do almoço, a minha mãe faz arroz com feijão. De tarde, meu pai liga a televisão e assistimos a um filme juntos. Antes de dormir, minha mãe conta uma história. O sábado é o melhor dia da semana.`},
+
+  // ── Novos textos 2º ano ──────────────────────────────────
+  {id:'t20',nivel:'2',serie:'2º ano',tipo:'narrativo',palavras:80,
+   bncc:['EF02LP04','EF12LP05'],genero:'Fábula',
+   titulo:'O corvo e o queijo',
+   corpo:`Um corvo encontrou um pedaço de queijo e pousou num galho para comê-lo. Uma raposa passou por ali e, ao ver o queijo, ficou com vontade. Ela parou embaixo da árvore e disse: — Que penas lindas você tem! E que olhos brilhantes! Com certeza sua voz também deve ser maravilhosa. O corvo ficou tão orgulhoso que abriu o bico para cantar. O queijo caiu direto na boca da raposa. — Obrigada! — disse ela, rindo. — Quem se deixa levar pela vaidade perde mais do que um queijo. O corvo ficou envergonhado e aprendeu a lição.`},
+
+  {id:'t21',nivel:'2',serie:'2º ano',tipo:'informativo',palavras:75,
+   bncc:['EF02LP02','EF02LP03'],genero:'Texto expositivo',
+   titulo:'O mel das abelhas',
+   corpo:`As abelhas são insetos que vivem em grupo, dentro de colmeias. Cada colmeia tem uma rainha, muitas operárias e alguns zangões. As abelhas operárias são as que trabalham mais. Elas voam de flor em flor coletando néctar. Dentro da colmeia, transformam o néctar em mel. O mel é um alimento rico e muito saboroso. As abelhas também ajudam as flores a se reproduzir, carregando o pólen de uma para outra. Por isso, as abelhas são muito importantes para a natureza e para os seres humanos.`},
+
+  {id:'t22',nivel:'2',serie:'2º ano',tipo:'narrativo',palavras:78,
+   bncc:['EF02LP04','EF02LP02'],genero:'Conto do cotidiano',
+   titulo:'A festa surpresa',
+   corpo:`Era o aniversário da avó Tereza, mas ela não sabia da festa. Os netos combinaram tudo em segredo. Julia enfeitou a sala com balões coloridos. Pedro ajudou a fazer o bolo de chocolate. Quando a avó chegou do mercado e abriu a porta, todos gritaram: — Surpresa! A avó levou um susto e logo começou a rir. Ela olhou para a mesa enfeitada, para o bolo e para os netos sorrindo. Seus olhos ficaram marejados. — Que presente mais lindo — ela disse. — Ter vocês aqui é tudo que eu quero.`},
+
+  {id:'t23',nivel:'2',serie:'2º ano',tipo:'informativo',palavras:72,
+   bncc:['EF02LP02','EF02LP04'],genero:'Texto científico adaptado',
+   titulo:'Como nascem as estrelas',
+   corpo:`O céu à noite está cheio de estrelas. Mas você sabe como elas nascem? As estrelas se formam a partir de grandes nuvens de gás e poeira que existem no espaço. Com o tempo, a gravidade junta esse material e ele começa a girar e esquentar. Quando fica muito quente, começa a brilhar, e nasce uma estrela. O sol é a estrela mais perto da Terra. Ele parece maior do que as outras porque está bem mais próximo. As estrelas vivem por milhões de anos antes de se apagarem.`},
+
+  // ── Novos textos 3º ano ──────────────────────────────────
+  {id:'t24',nivel:'3',serie:'3º ano',tipo:'narrativo',palavras:100,
+   bncc:['EF03LP02','EF35LP02'],genero:'Conto',
+   titulo:'O cachorro perdido',
+   corpo:`Na tarde de uma quinta-feira, Sofia encontrou um cachorro sentado na calçada, olhando para todos os lados. Ele era pequeno, marrom e tinha uma coleira azul sem plaquinha. Sofia ficou parada na frente dele por um momento. O cachorro abanou o rabo. Ela olhou ao redor, mas não havia ninguém por perto. Pegou o cachorro no colo e levou para casa. A mãe não ficou muito contente, mas deixou ele ficar por um dia. Sofia fez cartazes com uma foto e colou pelos postes do bairro. No dia seguinte, uma menina chamada Lia ligou na campainha. Seus olhos estavam vermelhos de tanto chorar. Quando viu o cachorro, abraçou com tanta força que ele latiu de felicidade. — Esse é o Pipoca — ela disse. — Fugiu há dois dias. Sofia sentiu uma mistura de alegria e saudade ao mesmo tempo.`},
+
+  {id:'t25',nivel:'3',serie:'3º ano',tipo:'informativo',palavras:98,
+   bncc:['EF03LP04','EF35LP04'],genero:'Texto científico adaptado',
+   titulo:'Os vulcões',
+   corpo:`Os vulcões são aberturas na superfície da Terra por onde saem rochas derretidas, gases e cinzas vindas do interior do planeta. Quando um vulcão entra em erupção, a rocha líquida, chamada magma, sobe e escorre pela encosta. Ao sair do vulcão, ela passa a ser chamada de lava. A lava pode alcançar temperaturas altíssimas e destruir tudo no caminho. Mas os vulcões também trazem benefícios: a lava resfriada forma solos muito férteis, excelentes para a agricultura. Existem vulcões ativos, que podem entrar em erupção a qualquer momento, e vulcões extintos, que não entram em erupção há muitos anos. O Brasil não tem vulcões ativos, mas em outros países eles fazem parte do dia a dia da população.`},
+
+  {id:'t26',nivel:'3',serie:'3º ano',tipo:'narrativo',palavras:96,
+   bncc:['EF03LP02','EF35LP17'],genero:'Conto literário',
+   titulo:'A carta para o futuro',
+   corpo:`Na última aula do ano, a professora Rejane pediu que cada aluno escrevesse uma carta para si mesmo. A carta seria guardada por ela e entregue quando eles chegassem ao quinto ano. Lucas não sabia o que escrever. Ficou olhando para o papel em branco por um tempo. Então lembrou das coisas que mais tinha gostado naquele ano: aprender a dividir, a excursão ao museu e o dia em que leu seu primeiro livro inteiro. Escreveu tudo isso. No final, acrescentou: "Espero que você ainda goste de ler. Os livros são amigos que nunca vão embora." Fechou o envelope com cuidado e escreveu seu próprio nome por fora. Dois anos depois, quando recebeu a carta, Lucas a leu duas vezes e sorriu.`},
+
+  {id:'t27',nivel:'3',serie:'3º ano',tipo:'informativo',palavras:102,
+   bncc:['EF03LP04','EF35LP02'],genero:'Texto expositivo',
+   titulo:'Os oceanos do mundo',
+   corpo:`Os oceanos cobrem mais de setenta por cento da superfície da Terra. São grandes massas de água salgada que separam os continentes. O mundo tem cinco oceanos: Pacífico, Atlântico, Índico, Ártico e Antártico. O Pacífico é o maior de todos — ele é tão grande que cabe um continente inteiro dentro dele. Os oceanos são cheios de vida: baleias, golfinhos, tubarões, polvos, corais e milhares de espécies de peixes vivem nessas águas. Além disso, os oceanos têm um papel fundamental no clima da Terra, pois absorvem o calor do sol e ajudam a regular a temperatura do planeta. Infelizmente, o lixo jogado nos mares ameaça toda essa riqueza. Cuidar dos oceanos é responsabilidade de todos.`},
+
+];
+
+// ==================== STATE ====================
+let db = JSON.parse(localStorage.getItem('fluencia_bncc_v1') || '{"registros":[]}');
+let textoSel = null, filtroAtual = 'todos', modalTextoId = null, modalHistId = null;
+let contLidas = 0, contErros = 0, palavrasErro = new Set();
+let cronoInterval = null, cronoSeg = 60, cronoRunning = false;
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('r-data').value = new Date().toISOString().split('T')[0];
+  atualizarDatalist();
+  renderTextosInline('todos');
+  renderTextosMain('todos');
+  renderBnccTable();
+  renderGenerosList();
+  renderBenchTable();
+});
+
+// ==================== TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab==='historico') renderHist();
+  if (tab==='painel') renderPainel();
+}
+
+// ==================== BNCC PREVIEW ====================
+function atualizarBnccPreview() {
+  const serie = document.getElementById('r-serie').value;
+  const bnccEl = document.getElementById('bncc-preview-reg');
+  const habsEl = document.getElementById('bncc-preview-habs');
+  if (!serie || !BNCC[serie]) { bnccEl.style.display='none'; return; }
+  bnccEl.style.display = 'block';
+  habsEl.innerHTML = BNCC[serie].habilidades.map(h =>
+    `<div class="bncc-tag" title="${h.desc}">${h.cod}</div>`
+  ).join('');
+}
+
+// ==================== TEXTOS ====================
+function chipClass(n) { return {1:'chip-1',2:'chip-2',3:'chip-3','4-5':'chip-45'}[n]||'chip-1'; }
+function textosFiltrados(f) { return f==='todos' ? TEXTOS : TEXTOS.filter(t => t.nivel===f); }
+
+function renderTextosInline(f) {
+  document.getElementById('textos-inline-list').innerHTML = textosFiltrados(f).map(t =>
+    `<div class="texto-card ${textoSel?.id===t.id?'selecionado':''}" onclick="selecionarTexto('${t.id}')">
+      <div class="texto-card-row">
+        <div class="texto-card-title">${t.titulo}</div>
+        <span class="chip-s ${chipClass(t.nivel)}">${t.serie}</span>
+      </div>
+      <div class="texto-card-meta">${t.palavras} palavras · ${t.tipo} · ${t.genero}</div>
+      <div class="bncc-tags" style="margin-bottom:5px">${t.bncc.map(c=>`<div class="bncc-tag">${c}</div>`).join('')}</div>
+      <div class="texto-card-preview">${t.corpo}</div>
+    </div>`).join('');
+}
+
+function renderTextosMain(f) {
+  document.getElementById('textos-main-list').innerHTML = textosFiltrados(f).map(t =>
+    `<div class="card" style="cursor:pointer" onclick="abrirModalTexto('${t.id}')">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <div class="card-title" style="font-size:1rem">${t.titulo}</div>
+        <span class="chip-s ${chipClass(t.nivel)}" style="flex-shrink:0">${t.serie}</span>
+      </div>
+      <div style="font-size:.69rem;color:var(--text-light);margin-bottom:6px">${t.palavras} palavras · ${t.tipo} · ${t.genero}</div>
+      <div class="bncc-tags" style="margin-bottom:7px">${t.bncc.map(c=>`<div class="bncc-tag">${c}</div>`).join('')}</div>
+      <div style="font-size:.8rem;color:var(--text-mid);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${t.corpo}</div>
+      <div style="margin-top:9px;font-size:.72rem;color:var(--terracota);font-weight:500">Toque para ver completo →</div>
+    </div>`).join('');
+}
+
+function filtrarInline(f, btn) {
+  filtroAtual = f;
+  document.getElementById('filter-inline').querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderTextosInline(f);
+}
+
+function filtrarMain(f, btn) {
+  document.getElementById('filter-main').querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderTextosMain(f);
+}
+
+function selecionarTexto(id) {
+  textoSel = TEXTOS.find(t => t.id===id);
+  palavrasErro.clear();
+  contErros = 0;
+  contLidas = textoSel.palavras;
+  document.getElementById('cnt-lidas').textContent = contLidas;
+  document.getElementById('cnt-erros').textContent = 0;
+  document.getElementById('cnt-pcm').textContent = contLidas;
+  renderTextoInterativo();
+  document.getElementById('textoSelecionadoDisplay').style.display = 'block';
+  document.getElementById('textoSeletorInline').style.display = 'none';
+  showToast('✅ ' + textoSel.titulo);
+}
+
+function trocarTexto() {
+  textoSel = null;
+  palavrasErro.clear();
+  document.getElementById('textoSelecionadoDisplay').style.display = 'none';
+  document.getElementById('textoSeletorInline').style.display = 'block';
+  renderTextosInline(filtroAtual);
+}
+
+function renderTextoInterativo() {
+  if (!textoSel) return;
+  document.getElementById('texto-sel-titulo').textContent = textoSel.titulo;
+  document.getElementById('texto-sel-meta').textContent = `${textoSel.serie} · ${textoSel.palavras} palavras · ${textoSel.tipo} · ${textoSel.genero}`;
+  document.getElementById('texto-sel-bncc').innerHTML = textoSel.bncc.map(c => `<div class="bncc-tag">${c}</div>`).join('');
+  const palavras = textoSel.corpo.split(/\s+/);
+  document.getElementById('texto-corpo-interativo').innerHTML =
+    palavras.map((p,i) => `<span class="pw ${palavrasErro.has(i)?'erro':''}" onclick="toggleErro(${i})" data-idx="${i}">${p} </span>`).join('');
+  document.getElementById('texto-pw-count').textContent = `Total: ${palavras.length} palavras`;
+}
+
+function toggleErro(idx) {
+  palavrasErro.has(idx) ? (palavrasErro.delete(idx), contErros=Math.max(0,contErros-1)) : (palavrasErro.add(idx), contErros++);
+  document.getElementById('cnt-erros').textContent = contErros;
+  document.getElementById('cnt-pcm').textContent = Math.max(0, contLidas-contErros);
+  const el = document.querySelector(`.pw[data-idx="${idx}"]`);
+  if (el) el.classList.toggle('erro', palavrasErro.has(idx));
+}
+
+function abrirModalTexto(id) {
+  const t = TEXTOS.find(x => x.id===id);
+  if (!t) return;
+  modalTextoId = id;
+  document.getElementById('mt-titulo').textContent = t.titulo;
+  document.getElementById('mt-meta').textContent = `${t.serie} · ${t.palavras} palavras · ${t.tipo} · ${t.genero}`;
+  document.getElementById('mt-bncc').innerHTML = t.bncc.map(c => `<div class="bncc-tag">${c}</div>`).join('');
+  document.getElementById('mt-corpo').textContent = t.corpo;
+  const serieKey = Object.keys(BNCC).find(k => BNCC[k].serie === t.serie.split('-')[0].trim()+'ano'.replace('º ','')) || '3ano';
+  const bnccData = Object.values(BNCC).find(b => t.bncc.some(c => b.habilidades.find(h => h.cod===c)));
+  document.getElementById('mt-bncc-obs').innerHTML = bnccData
+    ? `<div style="font-size:.68rem;color:var(--bncc-blue);font-weight:600;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px">🎯 Habilidades BNCC relacionadas</div><div style="font-size:.78rem;color:var(--bncc-blue);line-height:1.5">${t.bncc.map(c => { const h = Object.values(BNCC).flatMap(b=>b.habilidades).find(x=>x.cod===c); return h ? `<strong>${c}:</strong> ${h.desc}` : c; }).join('<br>')}</div>`
+    : '';
+  document.getElementById('modal-texto').classList.add('open');
+}
+
+function fecharModalTexto(e) { if (e.target===document.getElementById('modal-texto')) document.getElementById('modal-texto').classList.remove('open'); }
+
+function usarTextoModal() {
+  selecionarTexto(modalTextoId);
+  document.getElementById('modal-texto').classList.remove('open');
+  document.querySelectorAll('.tab-btn').forEach((b,i) => i===0 ? b.classList.add('active') : b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach((s,i) => i===0 ? s.classList.add('active') : s.classList.remove('active'));
+}
+
+// ==================== CRONO ====================
+function updateCronoDisplay() {
+  const m = Math.floor(cronoSeg/60), s = cronoSeg%60;
+  document.getElementById('crono-time').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function startCrono() {
+  if (cronoRunning) return;
+  cronoRunning = true;
+  document.getElementById('crono-display').classList.add('crono-running');
+  document.getElementById('btn-start').style.display = 'none';
+  document.getElementById('btn-pause').style.display = 'inline-block';
+  cronoInterval = setInterval(() => {
+    cronoSeg--;
+    updateCronoDisplay();
+    if (cronoSeg<=0) {
+      clearInterval(cronoInterval); cronoRunning = false;
+      document.getElementById('crono-display').classList.remove('crono-running');
+      document.getElementById('crono-time').textContent = '00:00';
+      document.getElementById('btn-pause').style.display = 'none';
+      document.getElementById('btn-start').style.display = 'inline-block';
+      document.getElementById('btn-start').textContent = '✓ Concluído';
+      document.getElementById('btn-start').style.opacity = '.6';
+      document.getElementById('btn-start').onclick = null;
+      showToast('⏱ Tempo! Calcule o resultado.');
+    }
+  }, 1000);
+}
+function pauseCrono() {
+  clearInterval(cronoInterval); cronoRunning = false;
+  document.getElementById('crono-display').classList.remove('crono-running');
+  document.getElementById('btn-pause').style.display = 'none';
+  document.getElementById('btn-start').style.display = 'inline-block';
+  document.getElementById('btn-start').textContent = '▶ Continuar';
+}
+function resetCrono() {
+  clearInterval(cronoInterval); cronoRunning = false; cronoSeg = 60;
+  updateCronoDisplay();
+  document.getElementById('crono-display').classList.remove('crono-running');
+  document.getElementById('btn-start').style.display = 'inline-block';
+  document.getElementById('btn-start').textContent = '▶ Iniciar';
+  document.getElementById('btn-start').onclick = startCrono;
+  document.getElementById('btn-start').style.opacity = '1';
+  document.getElementById('btn-pause').style.display = 'none';
+}
+
+// ==================== CONTADORES ====================
+function ajustar(campo, delta) {
+  if (campo==='l') { contLidas=Math.max(0,contLidas+delta); document.getElementById('cnt-lidas').textContent=contLidas; }
+  else { contErros=Math.max(0,contErros+delta); document.getElementById('cnt-erros').textContent=contErros; }
+  document.getElementById('cnt-pcm').textContent = Math.max(0,contLidas-contErros);
+}
+
+// ==================== CALCULAR ====================
+function calcularResultado() {
+  const serie = document.getElementById('r-serie').value;
+  const idade = document.getElementById('r-idade').value;
+  const lidas = contLidas, erros = contErros;
+  const pcm = Math.max(0, lidas-erros);
+  const precisao = lidas>0 ? Math.round((pcm/lidas)*100) : 0;
+  const bk = BENCHMARKS[serie||BENCH_IDADE[idade]||'3ano'];
+  const bnccKey = serie || BENCH_IDADE[idade] || '3ano';
+  const bnccData = BNCC[bnccKey];
+
+  var modoAtivo = (dislexiaOn ? ' [Modo Dislexia]' : '') + (tdahOn ? ' [Modo TDAH]' : '');
+
+  // Perfil de leitor (CAEd/CNCA)
+  var perfilLeitor;
+  if (pcm < 20) {
+    perfilLeitor = 'Pré-Leitor';
+  } else if (pcm <= bk.abaixo[1]) {
+    perfilLeitor = 'Leitor Iniciante';
+  } else if (pcm <= bk.adequado[1]) {
+    perfilLeitor = 'Leitor em Desenvolvimento';
+  } else {
+    perfilLeitor = 'Leitor Fluente';
+  }
+
+  // Recomendação por perfil
+  var recomendacao;
+  if (perfilLeitor === 'Pré-Leitor') {
+    recomendacao = 'Intervenção intensiva: método fônico estruturado, consciência fonológica nível silábico e fonêmico, leitura de palavras canônicas (CV). Avaliar CONFIAS e RAN. Investigar dislexia se sem resposta após 3 meses.';
+  } else if (perfilLeitor === 'Leitor Iniciante') {
+    recomendacao = 'Intervenção dirigida: leitura repetida com textos calibrados, trabalho com padrões ortográficos não canônicos, fluência de palavras isoladas. Fortalecer automatização grafema-fonema.';
+  } else if (perfilLeitor === 'Leitor em Desenvolvimento') {
+    recomendacao = 'Estimulação progressiva: textos em nível instrucional com prosódia, ampliar vocabulário visual, introduzir estratégias de compreensão. Monitorar precisão ≥'+bk.precisaoMin+'%.';
+  } else {
+    recomendacao = 'Manutenção e expansão: textos independentes com maior complexidade, foco em compreensão leitora, inferência e leitura crítica. Ampliar gêneros textuais conforme BNCC.';
+  }
+
+  var nivel, interp;
+  if (pcm<=bk.abaixo[1]) {
+    nivel='abaixo';
+    interp='PCM de '+pcm+' — Perfil: <strong>'+perfilLeitor+'</strong>'+modoAtivo+'<br>Referência '+bk.serie+': adequado '+bk.label+' | fluente '+bk.fluente+'<br>Precisão: '+precisao+'% (mínimo esperado: '+bk.precisaoMin+'%)<br><br><strong>Recomendação:</strong> '+recomendacao;
+  } else if (pcm<=bk.adequado[1]) {
+    nivel='adequado';
+    interp='PCM de '+pcm+' — Perfil: <strong>'+perfilLeitor+'</strong>'+modoAtivo+'<br>Referência '+bk.serie+': adequado '+bk.label+' | fluente '+bk.fluente+'<br>Precisão: '+precisao+'% (mínimo esperado: '+bk.precisaoMin+'%)<br><br><strong>Recomendação:</strong> '+recomendacao;
+  } else {
+    nivel='acima';
+    interp='PCM de '+pcm+' — Perfil: <strong>'+perfilLeitor+'</strong>'+modoAtivo+'<br>Referência '+bk.serie+': '+bk.fluente+'<br>Precisão: '+precisao+'%<br><br><strong>Recomendação:</strong> '+recomendacao;
+  }
+
+  // Exibir perfil no painel
+  var elPerfil = document.getElementById('res-perfil-leitor');
+  if (elPerfil) {
+    var cores = {'Pré-Leitor':'#EF4444','Leitor Iniciante':'#F59E0B','Leitor em Desenvolvimento':'#3B82F6','Leitor Fluente':'#22C55E'};
+    elPerfil.innerHTML = '<span style="background:'+cores[perfilLeitor]+';color:white;padding:4px 14px;border-radius:20px;font-weight:700;font-size:.85rem">'+perfilLeitor+'</span>';
+  }
+
+  document.getElementById('resultado-panel').style.display = 'block';
+  document.getElementById('btn-calcular-wrap').style.display = 'none';
+  document.getElementById('res-pcm-val').textContent = pcm;
+  document.getElementById('res-lidas').textContent = lidas;
+  document.getElementById('res-erros').textContent = erros;
+  document.getElementById('res-precisao').textContent = precisao+'%';
+  document.getElementById('res-interp').innerHTML = interp;
+
+  const pill = document.getElementById('res-nivel-pill');
+  pill.textContent = nivel==='abaixo'?'⚠ Abaixo do esperado':nivel==='adequado'?'✓ Nível adequado':'★ Acima do esperado';
+  pill.className = 'nivel-pill '+nivel;
+
+  const maxBar = bk.acima[0]+Math.round(bk.acima[0]*.4);
+  const pctAb = (bk.abaixo[1]/maxBar)*100;
+  const pctAd = ((bk.adequado[1]-bk.adequado[0])/maxBar)*100;
+  document.getElementById('zone-ab').style.width = pctAb+'%';
+  document.getElementById('zone-adeq').style.left = pctAb+'%';
+  document.getElementById('zone-adeq').style.width = pctAd+'%';
+  document.getElementById('zone-ac').style.width = (100-pctAb-pctAd)+'%';
+  document.getElementById('bench-ind').style.left = Math.min(98,Math.max(2,(pcm/maxBar)*100))+'%';
+  document.getElementById('bench-min').textContent = '0 PCM';
+  document.getElementById('bench-max').textContent = maxBar+'+ PCM';
+  document.getElementById('bench-ref-title').textContent = `Referência: ${bk.serie} (${bk.label} PCM adequado)`;
+
+  // BNCC no resultado
+  if (bnccData) {
+    document.getElementById('res-bncc-habs').innerHTML = bnccData.habilidades.map(h =>
+      `<div class="bncc-hab" title="${h.desc}">${h.cod}</div>`).join('');
+    document.getElementById('res-bncc-obs').textContent = bnccData.obs;
+  }
+
+  document.getElementById('resultado-panel').scrollIntoView({behavior:'smooth'});
+}
+
+// ==================== SALVAR ====================
+function salvarRegistro() {
+  const nome = document.getElementById('r-nome').value.trim();
+  if (!nome) { showToast('Informe o nome!'); return; }
+  const serie = document.getElementById('r-serie').value;
+  const idade = document.getElementById('r-idade').value;
+  if (!serie && !idade) { showToast('Informe a série ou idade!'); return; }
+  const pcm = Math.max(0, contLidas-contErros);
+  const precisao = contLidas>0 ? Math.round((pcm/contLidas)*100) : 0;
+  const bk = BENCHMARKS[serie||BENCH_IDADE[idade]||'3ano'];
+  const nivel = pcm<=bk.abaixo[1]?'abaixo':pcm<=bk.adequado[1]?'adequado':'acima';
+  const reg = {
+    id: Date.now(), nome, idade, serie,
+    data: document.getElementById('r-data').value || new Date().toISOString().split('T')[0],
+    tipo: document.getElementById('r-tipo').value,
+    textoId: textoSel?.id||null, textoTitulo: textoSel?.titulo||null,
+    textoBncc: textoSel?.bncc||[],
+    lidas: contLidas, erros: contErros, errosIdx: [...palavrasErro],
+    pcm, precisao, nivel,
+    obs: document.getElementById('r-obs').value,
+    encam: document.getElementById('r-encam').value,
+    perfilObs: document.getElementById('r-perfil-obs') ? document.getElementById('r-perfil-obs').value : '',
+    tiposErro: {
+      substituicao: document.getElementById('erro-subst') ? document.getElementById('erro-subst').checked : false,
+      omissao: document.getElementById('erro-omiss') ? document.getElementById('erro-omiss').checked : false,
+      hesitacao: document.getElementById('erro-hesit') ? document.getElementById('erro-hesit').checked : false,
+      repeticao: document.getElementById('erro-repet') ? document.getElementById('erro-repet').checked : false,
+      inversao: document.getElementById('erro-inver') ? document.getElementById('erro-inver').checked : false,
+      silabacao: document.getElementById('erro-sil') ? document.getElementById('erro-sil').checked : false,
+    },
+    modosDislexiaTDAH: (window.dislexiaOn ? 'Dislexia ' : '') + (window.tdahOn ? 'TDAH' : ''),
+    perfilLeitor: typeof perfilLeitor !== 'undefined' ? perfilLeitor : '',
+    recomendacao: typeof recomendacao !== 'undefined' ? recomendacao : '',
+    criadoEm: new Date().toISOString()
+  };
+  db.registros.unshift(reg);
+  saveDB();
+  atualizarDatalist();
+  showToast('✅ Avaliação salva!');
+  limparForm();
+}
+
+function limparForm() {
+  ['r-nome','r-obs','r-encam'].forEach(id => document.getElementById(id).value='');
+  ['r-idade','r-serie'].forEach(id => document.getElementById(id).value='');
+  contLidas=0; contErros=0; palavrasErro.clear();
+  ['cnt-lidas','cnt-erros','cnt-pcm'].forEach(id => document.getElementById(id).textContent='0');
+  resetCrono();
+  document.getElementById('resultado-panel').style.display='none';
+  document.getElementById('btn-calcular-wrap').style.display='block';
+  document.getElementById('bncc-preview-reg').style.display='none';
+  textoSel=null;
+  document.getElementById('textoSelecionadoDisplay').style.display='none';
+  document.getElementById('textoSeletorInline').style.display='block';
+  renderTextosInline(filtroAtual);
+}
+
+// ==================== PDF ====================
+function exportarPDF() {
+  var nome = (document.getElementById('r-nome')||{}).value||'Paciente';
+  var data = (document.getElementById('r-data')||{}).value||new Date().toISOString().split('T')[0];
+  var serie = (document.getElementById('r-serie')||{}).value||'';
+  var bk = BENCHMARKS[serie||'3ano'];
+
+  // Preencher campos do PDF
+  var elData = document.getElementById('pdf-data-print');
+  if (elData) elData.textContent = new Date(data+'T12:00:00').toLocaleDateString('pt-BR');
+
+  // Adicionar bloco de perfil clínico no PDF se não existir
+  var pdfExtra = document.getElementById('pdf-bloco-extra');
+  if (!pdfExtra) {
+    pdfExtra = document.createElement('div');
+    pdfExtra.id = 'pdf-bloco-extra';
+    pdfExtra.style.cssText = 'margin-top:16px;padding:12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.82rem;line-height:1.7;display:none';
+    var panel = document.getElementById('resultado-panel');
+    if (panel) panel.appendChild(pdfExtra);
+  }
+
+  // Coletar dados atuais
+  var pcmVal = (document.getElementById('res-pcm-val')||{}).textContent||'—';
+  var precisaoVal = (document.getElementById('res-precisao')||{}).textContent||'—';
+  var nivelPill = (document.getElementById('res-nivel-pill')||{}).textContent||'—';
+  var perfilEl = document.getElementById('res-perfil-leitor');
+  var perfilTxt = perfilEl ? perfilEl.textContent : '';
+  var interpTxt = (document.getElementById('res-interp')||{}).innerHTML||'';
+
+  // Tipos de erro marcados
+  var erroNomes = {
+    'erro-subst':'Substituição','erro-omiss':'Omissão',
+    'erro-hesit':'Hesitação','erro-repet':'Repetição',
+    'erro-inver':'Inversão','erro-sil':'Silabação'
+  };
+  var errosMarcados = [];
+  for (var id in erroNomes) {
+    var el = document.getElementById(id);
+    if (el && el.checked) errosMarcados.push(erroNomes[id]);
+  }
+  var perfilObs = (document.getElementById('r-perfil-obs')||{}).value||'';
+  var modos = (window.dislexiaOn ? '📖 Modo Dislexia ativo  ' : '') + (window.tdahOn ? '⚡ Modo TDAH ativo' : '');
+
+  // Montar bloco extra para impressão
+  var html = '<div style="font-weight:700;font-size:.88rem;color:#374151;margin-bottom:8px;border-bottom:1px solid #E5E7EB;padding-bottom:6px">📋 Relatório Clínico — FluenteMente</div>';
+  html += '<table style="width:100%;border-collapse:collapse;font-size:.8rem">';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280;width:40%">Paciente</td><td style="padding:3px 8px;font-weight:600">'+nome+'</td></tr>';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280">Data</td><td style="padding:3px 8px;font-weight:600">'+new Date(data+'T12:00:00').toLocaleDateString('pt-BR')+'</td></tr>';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280">Ano escolar</td><td style="padding:3px 8px;font-weight:600">'+(bk?bk.serie:'—')+'</td></tr>';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280">PCM</td><td style="padding:3px 8px;font-weight:700;color:#1D4ED8">'+pcmVal+'</td></tr>';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280">Perfil de Leitor</td><td style="padding:3px 8px;font-weight:700">'+perfilTxt+'</td></tr>';
+  if (bk) html += '<tr><td style="padding:3px 8px;color:#6B7280">Referência ('+bk.serie+')</td><td style="padding:3px 8px">Adequado: '+bk.label+' | Fluente: '+bk.fluente+'</td></tr>';
+  html += '<tr><td style="padding:3px 8px;color:#6B7280">Precisão</td><td style="padding:3px 8px">'+precisaoVal+' (mínimo esperado: '+(bk?bk.precisaoMin+'%':'—')+')</td></tr>';
+  if (perfilObs) html += '<tr><td style="padding:3px 8px;color:#6B7280">Perfil observado</td><td style="padding:3px 8px">'+perfilObs+'</td></tr>';
+  if (errosMarcados.length) html += '<tr><td style="padding:3px 8px;color:#6B7280">Tipos de erro</td><td style="padding:3px 8px">'+errosMarcados.join(' · ')+'</td></tr>';
+  if (modos) html += '<tr><td style="padding:3px 8px;color:#6B7280">Modo de avaliação</td><td style="padding:3px 8px">'+modos+'</td></tr>';
+  html += '</table>';
+  if (interpTxt) html += '<div style="margin-top:10px;padding:8px;background:#F0F9FF;border-radius:6px;font-size:.78rem">'+interpTxt+'</div>';
+  pdfExtra.innerHTML = html;
+
+  // Mostrar bloco apenas na impressão
+  pdfExtra.style.display = 'block';
+  document.title = 'Fluencia_'+nome.replace(/\s/g,'_')+'_'+data;
+  window.print();
+  setTimeout(function() {
+    document.title = 'Fluência Leitora | FluenteMente';
+    pdfExtra.style.display = 'none';
+  }, 2000);
+}
+
+// ==================== HISTÓRICO ====================
+function renderHist(filtro='') {
+  const list = document.getElementById('hist-list');
+  const regs = filtro ? db.registros.filter(r=>r.nome.toLowerCase().includes(filtro.toLowerCase())) : db.registros;
+  if (!regs.length) { list.innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhuma avaliação ainda.</div></div>'; return; }
+  const cores={abaixo:'#c0392b',adequado:'#C49A3C',acima:'#4A7C59'};
+  const bg={abaixo:'var(--red-light)',adequado:'var(--yellow-light)',acima:'var(--green-light)'};
+  const lbl={abaixo:'Abaixo',adequado:'Adequado',acima:'Acima'};
+  list.innerHTML = regs.map(r => {
+    const dataFmt = new Date(r.data+'T12:00:00').toLocaleDateString('pt-BR');
+    const serieLabel = r.serie ? BENCHMARKS[r.serie]?.serie : `${r.idade} anos`;
+    return `<div class="reg-item" onclick="abrirModalHist(${r.id})">
+      <div class="reg-circle" style="background:${cores[r.nivel]||'#888'}">${r.pcm}</div>
+      <div class="reg-info">
+        <div class="reg-nome">${r.nome}</div>
+        <div class="reg-meta">${dataFmt} · ${serieLabel||''} · ${r.precisao}% precisão${r.textoTitulo?' · "'+r.textoTitulo+'"':''}</div>
+      </div>
+      <div class="reg-nivel" style="background:${bg[r.nivel]};color:${cores[r.nivel]}">${lbl[r.nivel]}</div>
+    </div>`;
+  }).join('');
+}
+function filtrarHist(v) { renderHist(v); }
+
+function abrirModalHist(id) {
+  const r = db.registros.find(x=>x.id===id);
+  if (!r) return;
+  modalHistId = id;
+  const dataFmt = new Date(r.data+'T12:00:00').toLocaleDateString('pt-BR');
+  const serieLabel = r.serie ? BENCHMARKS[r.serie]?.serie : `${r.idade} anos`;
+  const cores={abaixo:'#c0392b',adequado:'#C49A3C',acima:'#4A7C59'};
+  const nivelTxt={abaixo:'⚠ Abaixo',adequado:'✓ Adequado',acima:'★ Acima'};
+  document.getElementById('mh-titulo').textContent = r.nome;
+  document.getElementById('mh-sub').textContent = `${dataFmt} · ${serieLabel}`;
+  document.getElementById('mh-body').innerHTML = `
+    <div style="background:${cores[r.nivel]};border-radius:11px;padding:14px;text-align:center;color:white;margin-bottom:12px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;line-height:1">${r.pcm}</div>
+      <div style="font-size:.65rem;opacity:.85;text-transform:uppercase;letter-spacing:.12em">PCM · ${nivelTxt[r.nivel]} do esperado</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px;text-align:center">
+      <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--terracota-dark)">${r.lidas}</div><div style="font-size:.63rem;color:var(--text-light);text-transform:uppercase">Lidas</div></div>
+      <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#c0392b">${r.erros}</div><div style="font-size:.63rem;color:var(--text-light);text-transform:uppercase">Erros</div></div>
+      <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--terracota-dark)">${r.precisao}%</div><div style="font-size:.63rem;color:var(--text-light);text-transform:uppercase">Precisão</div></div>
+    </div>
+    ${r.textoTitulo?`<div style="font-size:.79rem;color:var(--text-mid);margin-bottom:7px"><strong>Texto:</strong> ${r.textoTitulo}</div>`:''}
+    ${r.textoBncc?.length?`<div class="bncc-tags" style="margin-bottom:8px">${r.textoBncc.map(c=>`<div class="bncc-tag">${c}</div>`).join('')}</div>`:''}
+    ${r.obs?`<div style="font-size:.79rem;color:var(--text-mid);margin-bottom:7px"><strong>Obs:</strong> ${r.obs}</div>`:''}
+    ${r.encam?`<div style="font-size:.79rem;color:var(--text-mid)"><strong>Encam.:</strong> ${r.encam}</div>`:''}`;
+  document.getElementById('modal-hist').classList.add('open');
+}
+function fecharModalHist(e) { if (e.target===document.getElementById('modal-hist')) document.getElementById('modal-hist').classList.remove('open'); }
+function deletarReg() {
+  if (!modalHistId||!confirm('Excluir esta avaliação?')) return;
+  db.registros = db.registros.filter(r=>r.id!==modalHistId);
+  saveDB();
+  document.getElementById('modal-hist').classList.remove('open');
+  renderHist(); renderPainel();
+  showToast('Excluído.');
+}
+
+// ==================== PAINEL ====================
+function renderPainel() {
+  const regs = db.registros;
+  const pacs = [...new Set(regs.map(r=>r.nome))];
+  const media = regs.length ? Math.round(regs.reduce((a,b)=>a+b.pcm,0)/regs.length) : null;
+  document.getElementById('st-total').textContent = regs.length;
+  document.getElementById('st-pac').textContent = pacs.length;
+  document.getElementById('st-media').textContent = media!==null?media:'—';
+  const ultimas = [...regs].reverse().slice(-10);
+  const cores={abaixo:'#fbc4b5',adequado:'#ffe4a0',acima:'#b8e6c9'};
+  const barsEl = document.getElementById('dash-bars');
+  if (!ultimas.length) { barsEl.innerHTML='<div class="empty" style="width:100%;padding:8px"><div class="empty-text" style="font-size:.74rem">Sem dados</div></div>'; }
+  else {
+    const maxPcm = Math.max(...ultimas.map(r=>r.pcm),1);
+    barsEl.innerHTML = ultimas.map(r => {
+      const h = Math.max(5,(r.pcm/(maxPcm*1.15))*78);
+      return `<div class="bar-item"><div class="bar-val">${r.pcm}</div><div class="bar-fill" style="height:${h}px;background:${cores[r.nivel]||'#ddd'}"></div><div class="bar-lbl">${r.nome.split(' ')[0].slice(0,5)}</div></div>`;
+    }).join('');
+  }
+  const dist={abaixo:0,adequado:0,acima:0};
+  regs.forEach(r=>{ if(dist[r.nivel]!==undefined) dist[r.nivel]++; });
+  const tot = regs.length||1;
+  const coresD={abaixo:'#c0392b',adequado:'#C49A3C',acima:'#4A7C59'};
+  const lblD={abaixo:'Abaixo',adequado:'Adequado',acima:'Acima'};
+  document.getElementById('dist-niveis').innerHTML = Object.entries(dist).map(([k,v])=>
+    `<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+      <div style="font-size:.74rem;width:74px;color:var(--text-mid)">${lblD[k]}</div>
+      <div style="flex:1;height:9px;background:var(--beige-dark);border-radius:5px;overflow:hidden"><div style="height:100%;width:${v/tot*100}%;background:${coresD[k]};border-radius:5px"></div></div>
+      <div style="font-size:.74rem;font-weight:600;color:${coresD[k]};width:20px;text-align:right">${v}</div>
+    </div>`).join('');
+  const contPac={}, pcmPac={};
+  regs.forEach(r=>{ contPac[r.nome]=(contPac[r.nome]||0)+1; if(!pcmPac[r.nome]) pcmPac[r.nome]=[]; pcmPac[r.nome].push(r.pcm); });
+  const topPac = Object.entries(contPac).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById('lista-pac-painel').innerHTML = !topPac.length
+    ? '<div style="color:var(--text-light);font-size:.83rem;text-align:center;padding:9px">Sem dados</div>'
+    : topPac.map(([n,cnt])=>{
+      const m = Math.round(pcmPac[n].reduce((a,b)=>a+b,0)/pcmPac[n].length);
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--beige-dark)">
+        <span style="font-size:.85rem;color:var(--text-dark)">${n}</span>
+        <div style="text-align:right"><div style="font-size:.74rem;font-weight:600;color:var(--terracota)">${m} PCM médio</div><div style="font-size:.63rem;color:var(--text-light)">${cnt} avaliação${cnt>1?'ões':''}</div></div>
+      </div>`;}).join('');
+}
+
+// ==================== BNCC TABLE ====================
+function renderBnccTable() {
+  document.getElementById('bncc-table-main').innerHTML =
+    `<thead><tr><th>Código</th><th>Habilidade</th><th>Série</th></tr></thead><tbody>` +
+    Object.values(BNCC).flatMap(b =>
+      b.habilidades.map(h =>
+        `<tr><td><strong style="color:var(--bncc-blue)">${h.cod}</strong></td><td>${h.desc}</td><td style="white-space:nowrap">${b.serie}</td></tr>`
+      )
+    ).join('') + '</tbody>';
+}
+
+function renderGenerosList() {
+  const generos = [
+    { campo:'Campo da vida cotidiana', generos:'Conto, fábula, narrativa pessoal, texto do cotidiano', anos:'1º–3º' },
+    { campo:'Campo das práticas de estudo e pesquisa', generos:'Texto expositivo, enciclopédico, científico adaptado', anos:'2º–7º' },
+    { campo:'Campo artístico-literário', generos:'Conto literário, poema, crônica, texto dramático', anos:'1º–7º' },
+    { campo:'Campo jornalístico-midiático', generos:'Notícia, reportagem, texto de divulgação científica', anos:'4º–7º' },
+    { campo:'Campo da atuação na vida pública', generos:'Texto argumentativo-expositivo, carta, manifesto', anos:'6º–7º' },
+  ];
+  document.getElementById('generos-list').innerHTML = generos.map(g =>
+    `<div style="padding:10px 0;border-bottom:1px solid var(--beige-dark)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+        <div style="font-size:.83rem;font-weight:500;color:var(--text-dark)">${g.campo}</div>
+        <span class="chip-s chip-3">${g.anos}</span>
+      </div>
+      <div style="font-size:.77rem;color:var(--text-mid)">${g.generos}</div>
+    </div>`).join('');
+}
+
+// ==================== BENCH TABLE ====================
+function renderBenchTable() {
+  document.getElementById('bench-tbody').innerHTML = Object.values(BENCHMARKS).map(b =>
+    `<tr><td>${b.serie}</td><td><span class="nivel-badge nivel-ab">até ${b.abaixo[1]} PCM</span></td><td><span class="nivel-badge nivel-ad">${b.label} PCM</span></td><td><span class="nivel-badge nivel-ac">${b.acima[0]}+ PCM</span></td></tr>`
+  ).join('');
+}
+
+// ==================== UTILS ====================
+function saveDB() { localStorage.setItem('fluencia_bncc_v1', JSON.stringify(db)); }
+function atualizarDatalist() {
+  document.getElementById('lista-pacientes').innerHTML =
+    [...new Set(db.registros.map(r=>r.nome))].map(n=>`<option value="${n}">`).join('');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function exportarJSON() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
+  a.download = `fluencia_bncc_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  showToast('📥 JSON exportado!');
+}
+
+// ── MODO DISLEXIA ──────────────────────────────────
+var dislexiaOn = false;
+
+function toggleDislexia() {
+  dislexiaOn = !dislexiaOn;
+  var btn = document.getElementById('btn-dislexia');
+  if (dislexiaOn) {
+    document.body.classList.add('dislexia-on');
+    if (btn) { btn.classList.add('on'); btn.textContent = '📖 Dislexia ON'; }
+    // Ajustar benchmarks — foco em precisão, não velocidade
+    dislexiaBenchmarkMode(true);
+  } else {
+    document.body.classList.remove('dislexia-on');
+    if (btn) { btn.classList.remove('on'); btn.textContent = '📖 Dislexia'; }
+    dislexiaBenchmarkMode(false);
+  }
+}
+
+function dislexiaBenchmarkMode(on) {
+  // No modo dislexia: reduz expectativa de PCM em 30-40%
+  // e aumenta peso da precisão no relatório
+  if (on) {
+    for (var k in BENCHMARKS) {
+      var bk = BENCHMARKS[k];
+      bk._pcmOriginal = bk.pcmOriginal || {
+        abaixo: bk.abaixo.slice(),
+        adequado: bk.adequado.slice(),
+        acima: bk.acima.slice(),
+        label: bk.label,
+        fluente: bk.fluente
+      };
+      // Reduzir expectativa de velocidade em 35%
+      bk.abaixo = [0, Math.round(bk.abaixo[1] * 0.65)];
+      bk.adequado = [Math.round(bk.adequado[0] * 0.65), Math.round(bk.adequado[1] * 0.65)];
+      bk.acima = [Math.round(bk.acima[0] * 0.65), 999];
+      bk.label = bk.label + ' (ajustado para dislexia)';
+      bk.fluente = bk.fluente + ' (foco: precisão ≥' + bk.precisaoMin + '%)';
+    }
+  } else {
+    // Restaurar valores originais
+    for (var k in BENCHMARKS) {
+      var bk = BENCHMARKS[k];
+      if (bk._pcmOriginal) {
+        bk.abaixo = bk._pcmOriginal.abaixo;
+        bk.adequado = bk._pcmOriginal.adequado;
+        bk.acima = bk._pcmOriginal.acima;
+        bk.label = bk._pcmOriginal.label;
+        bk.fluente = bk._pcmOriginal.fluente;
+      }
+    }
+  }
+}
+// ───────────────────────────────────────────────────
+
+
+// ── MODO TDAH ──────────────────────────────────────
+var tdahOn = false;
+var tdahBlocoTimer = null;
+var tdahPausaTimer = null;
+var tdahBlocoSeg = 0;
+var tdahBlocoMax = 300; // 5 minutos em segundos
+var tdahBloco = 1;
+var tdahBlocoTotal = 3;
+var tdahPausaSeg = 30;
+
+function toggleTDAH() {
+  tdahOn = !tdahOn;
+  var btn = document.getElementById('btn-tdah');
+  if (tdahOn) {
+    document.body.classList.add('tdah-on');
+    if (btn) { btn.classList.add('on'); btn.textContent = '⚡ TDAH ON'; }
+    tdahIniciarBloco();
+  } else {
+    document.body.classList.remove('tdah-on');
+    if (btn) { btn.classList.remove('on'); btn.textContent = '⚡ TDAH'; }
+    tdahPararTimers();
+  }
+}
+
+function tdahIniciarBloco() {
+  tdahPararTimers();
+  tdahBlocoSeg = 0;
+  var info = document.getElementById('tdah-bloco-info');
+  if (info) info.textContent = 'Bloco ' + tdahBloco + ' de ' + tdahBlocoTotal + ' · 5 min';
+  tdahBlocoTimer = setInterval(function() {
+    if (!tdahOn) { clearInterval(tdahBlocoTimer); return; }
+    tdahBlocoSeg++;
+    // Atualizar barra
+    var pct = Math.round(tdahBlocoSeg / tdahBlocoMax * 100);
+    var fill = document.getElementById('tdah-fill');
+    if (fill) fill.style.width = pct + '%';
+    // Atualizar tempo
+    var resto = tdahBlocoMax - tdahBlocoSeg;
+    var min = Math.floor(resto / 60);
+    var seg = resto % 60;
+    var info2 = document.getElementById('tdah-tempo-info');
+    if (info2) info2.textContent = min + ':' + (seg < 10 ? '0' : '') + seg;
+    // Fim do bloco
+    if (tdahBlocoSeg >= tdahBlocoMax) {
+      clearInterval(tdahBlocoTimer);
+      tdahMostrarPausa();
+    }
+  }, 1000);
+}
+
+function tdahMostrarPausa() {
+  var overlay = document.getElementById('tdah-pausa');
+  if (overlay) overlay.classList.add('show');
+  // Tocar som de parabéns
+  tdahSomEstrela();
+  // Mostrar estrela animada
+  tdahMostrarEstrela();
+  // Iniciar contagem regressiva da pausa
+  var pausaSeg = tdahPausaSeg;
+  var timerEl = document.getElementById('tdah-pausa-timer');
+  tdahPausaTimer = setInterval(function() {
+    pausaSeg--;
+    if (timerEl) {
+      var m = Math.floor(pausaSeg / 60);
+      var s = pausaSeg % 60;
+      timerEl.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    if (pausaSeg <= 0) {
+      clearInterval(tdahPausaTimer);
+      tdahContinuar();
+    }
+  }, 1000);
+}
+
+function tdahContinuar() {
+  var overlay = document.getElementById('tdah-pausa');
+  if (overlay) overlay.classList.remove('show');
+  clearInterval(tdahPausaTimer);
+  tdahBloco++;
+  if (tdahBloco > tdahBlocoTotal) tdahBloco = 1;
+  tdahIniciarBloco();
+}
+
+function tdahPararTimers() {
+  clearInterval(tdahBlocoTimer);
+  clearInterval(tdahPausaTimer);
+}
+
+function tdahMostrarEstrela() {
+  var estrela = document.createElement('div');
+  estrela.className = 'reforco-estrela';
+  estrela.textContent = '⭐';
+  estrela.style.top = '40%';
+  estrela.style.left = '45%';
+  document.body.appendChild(estrela);
+  setTimeout(function() { estrela.remove(); }, 1500);
+}
+
+function tdahSomEstrela() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var notas = [523, 659, 784, 1047]; // Dó Mi Sol Dó — acorde positivo
+    notas.forEach(function(freq, i) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
+      osc.start(ctx.currentTime + i * 0.12);
+      osc.stop(ctx.currentTime + i * 0.12 + 0.4);
+    });
+  } catch(e) {}
+}
+
+// Reforço visual ao tocar em parágrafos do texto
+document.addEventListener('click', function(e) {
+  if (!tdahOn) return;
+  var p = e.target.closest('p, .paragrafo-lido, span[data-p]');
+  if (p && p.closest('.texto-corpo, .texto-interativo')) {
+    p.classList.add('paragrafo-lido');
+    setTimeout(function() { p.classList.add('concluido'); }, 600);
+    // Micro-feedback sonoro
+    try {
+      var c2 = new (window.AudioContext || window.webkitAudioContext)();
+      var o = c2.createOscillator();
+      var g = c2.createGain();
+      o.connect(g); g.connect(c2.destination);
+      o.frequency.value = 880; o.type = 'sine';
+      g.gain.setValueAtTime(0.08, c2.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c2.currentTime + 0.2);
+      o.start(c2.currentTime); o.stop(c2.currentTime + 0.2);
+    } catch(e) {}
+  }
+});
+// ───────────────────────────────────────────────────
+
+</script>
+
+<!-- BARRA DE BLOCO TDAH -->
+<div class="tdah-barra-wrap" id="tdah-barra-wrap">
+  <div class="tdah-info">
+    <span id="tdah-bloco-info">Bloco 1 de 3 · 5 min</span>
+    <span id="tdah-tempo-info">5:00</span>
+  </div>
+  <div class="tdah-barra"><div class="tdah-barra-fill" id="tdah-fill"></div></div>
+</div>
+
+<!-- PAUSA TDAH -->
+<div class="tdah-pausa-overlay" id="tdah-pausa">
+  <div class="tdah-pausa-ic">⭐</div>
+  <div class="tdah-pausa-tit">Muito bem! Hora de respirar.</div>
+  <div class="tdah-pausa-sub">Você leu por 5 minutos seguidos!<br>Descanse um pouquinho antes de continuar.</div>
+  <div class="tdah-pausa-timer" id="tdah-pausa-timer">0:30</div>
+  <button class="btn-tdah-continuar" onclick="tdahContinuar()">Continuar leitura →</button>
+</div>
+
+</body>
+</html>

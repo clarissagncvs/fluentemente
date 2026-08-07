@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAN — Nomeação Rápida</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F0FDF4;min-height:100vh;color:#1A1A2E;}
+.pg{display:none;flex-direction:column;min-height:100vh;}
+.pg.on{display:flex;}
+.topo{background:#1E3A5F;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:2px solid #06D6A0;}
+.topo a{color:rgba(255,255,255,.7);font-size:.78rem;font-weight:700;text-decoration:none;}
+.topo-tit{font-family:'Fredoka',cursive;font-size:.9rem;font-weight:700;color:white;flex:1;text-align:center;}
+.body{flex:1;overflow-y:auto;padding:14px 14px 60px;}
+.card{background:white;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(6,214,160,.12);}
+label{display:block;font-size:.72rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+select{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #D1FAE5;font-size:.88rem;background:white;color:#1A1A2E;outline:none;margin-bottom:12px;}
+.btn{width:100%;padding:13px;border-radius:20px;border:none;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;}
+.btn-g{background:#06D6A0;color:white;box-shadow:0 4px 0 #05A87E;}
+.btn-g:active{transform:translateY(3px);box-shadow:0 1px 0 #05A87E;}
+.btn-r{background:#EF4444;color:white;box-shadow:0 4px 0 #B91C1C;}
+.btn-ghost{background:white;border:2px solid #D1D5DB;color:#6B7280;box-shadow:none;margin-top:8px;}
+.timer{font-family:'Fredoka',cursive;font-size:3rem;font-weight:700;color:#06D6A0;text-align:center;padding:14px 0 8px;}
+.timer-inst{font-size:.78rem;color:#9CA3AF;text-align:center;margin-bottom:16px;}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+.item{background:white;border-radius:14px;padding:12px 4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);border:2px solid #E5E7EB;cursor:pointer;transition:all .15s;}
+.item.atual{border-color:#06D6A0;background:#F0FDF4;transform:scale(1.05);}
+.item.lido{border-color:#D1D5DB;background:#F9FAFB;opacity:.5;}
+.item-em{font-size:1.8rem;display:block;margin-bottom:4px;}
+.item-nm{font-size:.6rem;font-weight:700;color:#6B7280;}
+.res{text-align:center;padding:20px 0;}
+.res-ic{font-size:3.5rem;margin-bottom:8px;}
+.res-tit{font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+.res-sub{font-size:.8rem;color:#9CA3AF;margin-bottom:14px;}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.stat{background:#F0FDF4;border-radius:12px;padding:10px;text-align:center;}
+.stat-n{font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#06D6A0;}
+.stat-l{font-size:.6rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;margin-top:2px;}
+.ia{background:#D1FAE5;border-radius:12px;padding:12px;font-size:.82rem;color:#065F46;font-weight:600;line-height:1.6;margin-bottom:12px;text-align:left;}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<div class="pg on" id="pg-cfg">
+  <div class="topo">
+    <a href="index.html">← Menu</a>
+    <div class="topo-tit">⚡ Jogo RAN</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <label>Idade / Ano</label>
+      <select id="cfg-idade" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #D1FAE5;font-size:.88rem;background:white;color:#1A1A2E;outline:none;margin-bottom:12px">
+        <option value="6">6 anos / Pré-escola</option>
+        <option value="7" selected>7 anos / 1º ano</option>
+        <option value="8">8 anos / 2º ano</option>
+        <option value="9">9 anos / 3º ano</option>
+        <option value="10">10 anos / 4º ano</option>
+        <option value="11">11 anos / 5º ano</option>
+      </select>
+      <label>Tema</label>
+      <select id="cfg-tema">
+        <option value="cores">🎨 Cores</option>
+        <option value="animais">🐾 Animais</option>
+        <option value="numeros">🔢 Números</option>
+        <option value="letras">🔤 Letras</option>
+        <option value="dinos">🦕 Dinossauros</option>
+        <option value="herois">🦸 Super-Heróis</option>
+        <option value="frutas">🍎 Frutas</option>
+        <option value="natureza">🌳 Natureza</option>
+      </select>
+      <label>Repetições</label>
+      <select id="cfg-rep">
+        <option value="3">3 × (15 itens)</option>
+        <option value="4" selected>4 × (20 itens)</option>
+        <option value="6">6 × (30 itens)</option>
+      </select>
+      <button class="btn btn-g" onclick="iniciar()">⚡ Iniciar!</button>
+    </div>
+    <div class="card" style="border-left:4px solid #06D6A0;background:#F0FDF4">
+      <div style="font-family:'Fredoka',cursive;font-size:.85rem;font-weight:700;color:#065F46;margin-bottom:4px">Como funciona</div>
+      <div style="font-size:.75rem;color:#059669;line-height:1.6">Toque em cada item na ordem, da esquerda para a direita. O cronômetro mede o tempo total. Ao final, veja a velocidade de nomeação (itens/minuto).</div>
+    </div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button onclick="parar()" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50%;width:36px;height:36px;color:white;font-size:1rem;cursor:pointer">←</button>
+    <div style="flex:1;text-align:center">
+      <div class="timer" style="padding:4px 0;font-size:1.5rem" id="j-timer">0.0s</div>
+    </div>
+    <button onclick="finalizar()" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:6px 12px;color:white;font-family:'Fredoka',cursive;font-size:.82rem;font-weight:700;cursor:pointer">Encerrar</button>
+  </div>
+  <div class="body">
+    <div class="timer-inst">Toque nos itens em ordem →</div>
+    <div class="grid" id="j-grid"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="index.html">← Menu</a>
+    <div class="topo-tit">Resultado RAN</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic">⚡</div>
+      <div class="res-tit">RAN Concluído!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n" id="r-tempo">0s</div><div class="stat-l">Tempo</div></div>
+        <div class="stat"><div class="stat-n" id="r-itens">0</div><div class="stat-l">Itens</div></div>
+        <div class="stat"><div class="stat-n" id="r-vel">0</div><div class="stat-l">It/min</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <button class="btn btn-g" onclick="pg('pg-cfg')" style="margin-bottom:8px">⚡ Novo RAN</button>
+      <button class="btn btn-ghost" onclick="window.location.href='index.html'">← Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var TEMAS = {
+  cores:    [{e:'🔴',n:'vermelho'},{e:'🔵',n:'azul'},{e:'🟡',n:'amarelo'},{e:'🟢',n:'verde'},{e:'🟠',n:'laranja'}],
+  animais:  [{e:'🐱',n:'gato'},{e:'🐶',n:'cachorro'},{e:'🐟',n:'peixe'},{e:'🌸',n:'flor'},{e:'🏠',n:'casa'}],
+  numeros:  [{e:'1',n:'um'},{e:'2',n:'dois'},{e:'3',n:'três'},{e:'4',n:'quatro'},{e:'5',n:'cinco'}],
+  letras:   [{e:'A',n:'a'},{e:'B',n:'bê'},{e:'C',n:'cê'},{e:'D',n:'dê'},{e:'E',n:'ê'}],
+  dinos:    [{e:'🦕',n:'dino'},{e:'🦖',n:'T-Rex'},{e:'🐊',n:'croc'},{e:'🦎',n:'lagarto'},{e:'🐢',n:'tartaruga'}],
+  herois:   [{e:'🦸',n:'herói'},{e:'🦹',n:'vilão'},{e:'🧙',n:'mago'},{e:'🥷',n:'ninja'},{e:'🤖',n:'robô'}],
+  frutas:   [{e:'🍎',n:'maçã'},{e:'🍌',n:'banana'},{e:'🍇',n:'uva'},{e:'🍓',n:'morango'},{e:'🍊',n:'laranja'}],
+  natureza: [{e:'🌳',n:'árvore'},{e:'🦋',n:'borboleta'},{e:'🌊',n:'onda'},{e:'⭐',n:'estrela'},{e:'🌺',n:'flor'}]
+};
+
+var S = {seq:[], idx:0, timer:null, inicio:0, tempo:0};
+
+function pg(id) {
+  var pgs = document.querySelectorAll('.pg');
+  for (var i = 0; i < pgs.length; i++) pgs[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function iniciar() {
+  var tema = document.getElementById('cfg-tema').value;
+  var rep = parseInt(document.getElementById('cfg-rep').value);
+  var base = TEMAS[tema];
+  var seq = [];
+  for (var r = 0; r < rep; r++) {
+    var emb = base.slice().sort(function() { return Math.random() - 0.5; });
+    for (var i = 0; i < emb.length; i++) seq.push(emb[i]);
+  }
+  S = {seq:seq, idx:0, timer:null, inicio:Date.now(), tempo:0};
+  pg('pg-jogo');
+  renderGrid();
+  S.timer = setInterval(function() {
+    S.tempo = (Date.now() - S.inicio) / 1000;
+    document.getElementById('j-timer').textContent = S.tempo.toFixed(1) + 's';
+  }, 100);
+}
+
+function renderGrid() {
+  var html = '';
+  for (var i = 0; i < S.seq.length; i++) {
+    var item = S.seq[i];
+    var cls = 'item' + (i === S.idx ? ' atual' : i < S.idx ? ' lido' : '');
+    html += '<div class="' + cls + '" onclick="tocar(' + i + ')">' +
+      '<span class="item-em">' + item.e + '</span>' +
+      '<span class="item-nm">' + item.n + '</span>' +
+      '</div>';
+  }
+  document.getElementById('j-grid').innerHTML = html;
+}
+
+function tocar(i) {
+  if (i !== S.idx) return;
+  S.idx++;
+  if (S.idx >= S.seq.length) { finalizar(); return; }
+  renderGrid();
+}
+
+function parar() {
+  if (S.timer) clearInterval(S.timer);
+  pg('pg-cfg');
+}
+
+function finalizar() {
+  if (S.timer) clearInterval(S.timer);
+  var tempo = S.tempo || (Date.now() - S.inicio) / 1000;
+  var itens = S.idx;
+  var velMin = itens > 0 ? Math.round(itens / tempo * 60) : 0;
+  pg('pg-res');
+  document.getElementById('r-sub').textContent = itens + ' itens em ' + tempo.toFixed(1) + 's';
+  document.getElementById('r-tempo').textContent = tempo.toFixed(1) + 's';
+  document.getElementById('r-itens').textContent = itens;
+  document.getElementById('r-vel').textContent = velMin;
+  // Benchmarks por idade (Wolf & Bowers, estudos brasileiros)
+  var idadeEl = document.getElementById('cfg-idade');
+  var idade = idadeEl ? parseInt(idadeEl.value) : 7;
+  var benchRAN = {6:28, 7:38, 8:48, 9:58, 10:65, 11:72};
+  var esperado = benchRAN[idade] || 48;
+  var perfil, intervencao;
+
+  if (velMin >= esperado * 1.2) {
+    perfil = 'Nomeação rápida fluente — acima do esperado';
+    intervencao = 'Excelente automatização lexical. Baixo risco de dislexia por via RAN.';
+  } else if (velMin >= esperado * 0.85) {
+    perfil = 'Nomeação rápida adequada para a idade';
+    intervencao = 'Velocidade dentro do esperado. Monitorar evolução semestral.';
+  } else if (velMin >= esperado * 0.6) {
+    perfil = 'Nomeação lenta — abaixo do esperado';
+    intervencao = 'Possível impacto na fluência leitora. Investigar outros indicadores de dislexia (CF, memória fonológica, fluência).';
+  } else {
+    perfil = 'Nomeação muito lenta — significativamente abaixo';
+    intervencao = 'Sinal de alerta para dislexia. Avaliar com bateria completa. RAN lento + CF deficitária = alto risco.';
+  }
+
+  var ia = '🤖 <strong>RAN: ' + velMin + ' itens/min</strong><br>' +
+    '📊 Esperado para ' + idade + ' anos: <strong>' + esperado + '+ it/min</strong><br>' +
+    '🎯 Perfil: <strong>' + perfil + '</strong><br>' +
+    '📋 BNCC relacionada: EF01LP03 / EF02LP03 (fluência leitora)<br>' +
+    '💡 ' + intervencao;
+  document.getElementById('r-ia').innerHTML = ia;
+}
+</script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from apps.alunos.models import Aluno
@@ -12,3 +13,17 @@ class Avaliacao(models.Model):
 
     def __str__(self):
         return f"{self.nome} - {self.aluno}"
+
+    def clean(self):
+        super().clean()
+        if self.nota is not None and not 0 <= self.nota <= 10:
+            raise ValidationError({"nota": "A nota deve estar entre 0 e 10."})
+
+    def situacao(self):
+        if self.nota >= 6:
+            return "aprovado"
+        return "reprovado"
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)

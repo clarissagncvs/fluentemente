@@ -11,3 +11,6 @@ class Relatorio(models.Model):
 
     def __str__(self):
         return self.titulo
+
+    def resumo(self):
+        return self.conteudo[:80] + ("..." if len(self.conteudo) > 80 else "")

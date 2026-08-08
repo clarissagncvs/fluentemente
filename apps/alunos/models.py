@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -10,3 +11,15 @@ class Aluno(models.Model):
 
     def __str__(self):
         return self.nome
+
+    def clean(self):
+        super().clean()
+        if self.idade is not None and not 5 <= self.idade <= 12:
+            raise ValidationError({"idade": "A idade deve estar entre 5 e 12 anos para esse contexto escolar."})
+
+    def esta_em_idade_escolar(self):
+        return self.idade is not None and 5 <= self.idade <= 12
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)

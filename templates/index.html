@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,31 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FluenteMente</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{
-  min-height:100vh;
-  background:linear-gradient(160deg,#2D1654 0%,#1A1035 55%,#120D28 100%);
-  font-family:'DM Sans',sans-serif;
-  display:flex;flex-direction:column;align-items:center;
-  padding:36px 20px 48px;
-}
-.robo{font-size:5rem;margin-bottom:14px;animation:bob 3s ease-in-out infinite;}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-h1{font-family:'Fredoka',cursive;font-size:3rem;font-weight:700;line-height:.88;text-align:center;margin-bottom:6px;}
-h1 span.f{background:linear-gradient(135deg,#F5F0E8,#E8C07A,#C17F3F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
-h1 span.m{color:rgba(245,240,232,.4);font-style:italic;font-weight:300;font-size:2.6rem;display:block;}
-.sub{font-size:.78rem;color:rgba(255,255,255,.3);margin-bottom:36px;font-style:italic;text-align:center;}
-.secao{font-size:.65rem;font-weight:700;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.18em;width:100%;max-width:360px;margin:16px 0 8px 2px;}
-.cards{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-decoration:none;border-left:3px solid;}
-.card:active{background:rgba(255,255,255,.12);}
-.card-ic{font-size:1.8rem;flex-shrink:0;}
-.card-nome{font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;color:#F5F0E8;}
-.card-desc{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:2px;line-height:1.4;}
-.card-arr{font-size:1.1rem;color:rgba(255,255,255,.2);margin-left:auto;flex-shrink:0;}
-.rodape{margin-top:32px;font-size:.65rem;color:rgba(255,255,255,.15);font-style:italic;text-align:center;line-height:1.7;}
-</style>
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
 </head>
 <body>
 
@@ -42,31 +19,31 @@ h1 span.m{color:rgba(245,240,232,.4);font-style:italic;font-weight:300;font-size
 
 <div class="secao">Avaliação</div>
 <div class="cards">
-  <a class="card" href="fluencia.html" style="border-color:#F59E0B">
+  <a class="card" href="{% url 'page' 'fluencia' %}" style="border-color:#F59E0B">
     <span class="card-ic">📊</span>
     <div><div class="card-nome">Fluência Leitora</div>
     <div class="card-desc">PCM · Precisão · Benchmarks BNCC · Modo Dislexia · TDAH</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="vocabulario.html" style="border-color:#7C3AED">
+  <a class="card" href="{% url 'page' 'vocabulario' %}" style="border-color:#7C3AED">
     <span class="card-ic">🧩</span>
     <div><div class="card-nome">Vocabulário</div>
     <div class="card-desc">Nomeação · Categorização · Antônimos · Inferência</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="escrita.html" style="border-color:#16A34A">
+  <a class="card" href="{% url 'page' 'escrita' %}" style="border-color:#16A34A">
     <span class="card-ic">✍️</span>
     <div><div class="card-nome">Avaliação de Escrita</div>
     <div class="card-desc">Hipótese · Ortografia · Ditado · PDF</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="leitura_palavras.html" style="border-color:#2563EB">
+  <a class="card" href="{% url 'page' 'leitura_palavras' %}" style="border-color:#2563EB">
     <span class="card-ic">📖</span>
     <div><div class="card-nome">Leitura de Palavras</div>
     <div class="card-desc">Canônicas · Não canônicas · Pseudopalavras · BNCC</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="checklist.html" style="border-color:#0D9488">
+  <a class="card" href="{% url 'page' 'checklist' %}" style="border-color:#0D9488">
     <span class="card-ic">📋</span>
     <div><div class="card-nome">Checklist de Fluência</div>
     <div class="card-desc">Rastreio por observação · 1º ao 3º ano · Semáforo · PDF</div></div>
@@ -74,7 +51,7 @@ h1 span.m{color:rgba(245,240,232,.4);font-style:italic;font-weight:300;font-size
   </a>
 </div>
 
-  <a class="card" href="simais.html" style="border-color:#7C3AED">
+  <a class="card" href="{% url 'page' 'simais' %}" style="border-color:#7C3AED">
     <span class="card-ic">🏫</span>
     <div><div class="card-nome">SIMAIS Alfa</div>
     <div class="card-desc">Simulado · Matriz D01–D08 · PRO-ALFA RN · 1º e 2º ano</div></div>
@@ -84,25 +61,25 @@ h1 span.m{color:rgba(245,240,232,.4);font-style:italic;font-weight:300;font-size
 
 <div class="secao">Jogos Cognitivos</div>
 <div class="cards">
-  <a class="card" href="cf.html" style="border-color:#6C63FF">
+  <a class="card" href="{% url 'page' 'cf' %}" style="border-color:#6C63FF">
     <span class="card-ic">🧠</span>
     <div><div class="card-nome">Consciência Fonológica</div>
     <div class="card-desc">8 níveis CONFIAS · BNCC mapeado</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="ran.html" style="border-color:#06D6A0">
+  <a class="card" href="{% url 'page' 'ran' %}" style="border-color:#06D6A0">
     <span class="card-ic">⚡</span>
     <div><div class="card-nome">RAN — Nomeação Rápida</div>
     <div class="card-desc">8 temas · Benchmarks Wolf por idade</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="memoria.html" style="border-color:#F59E0B">
+  <a class="card" href="{% url 'page' 'memoria' %}" style="border-color:#F59E0B">
     <span class="card-ic">🔢</span>
     <div><div class="card-nome">Memória Fonológica</div>
     <div class="card-desc">Span crescente · Benchmarks Gathercole</div></div>
     <span class="card-arr">→</span>
   </a>
-  <a class="card" href="tabuada.html" style="border-color:#EC4899">
+  <a class="card" href="{% url 'page' 'tabuada' %}" style="border-color:#EC4899">
     <span class="card-ic">➕</span>
     <div><div class="card-nome">Matemática</div>
     <div class="card-desc">4 operações · Problemas · 1º ao 5º ano · BNCC</div></div>
@@ -115,5 +92,6 @@ h1 span.m{color:rgba(245,240,232,.4);font-style:italic;font-weight:300;font-size
   "Aprender é um caminho — eu estou aqui para iluminá-lo."
 </div>
 
+<script src="{% static 'js/index.js' %}"></script>
 </body>
 </html>

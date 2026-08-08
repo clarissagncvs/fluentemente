@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class ContasConfig(AppConfig):
-    name = "contas"
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.contas"

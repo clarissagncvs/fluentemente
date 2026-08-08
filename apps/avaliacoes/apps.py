@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class AvaliacoesConfig(AppConfig):
-    name = "avaliacoes"
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.avaliacoes"

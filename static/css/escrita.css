@@ -1,0 +1,187 @@
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F0F4F8;min-height:100vh;color:#1A1A2E;}
+.pg{display:none;min-height:100vh;flex-direction:column;}
+.pg.ativa{display:flex;}
+
+/* ── BARRA TOPO ── */
+.btopo{background:#1E3A5F;padding:9px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.btopo a{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;text-decoration:none;}
+.btopo-tit{font-family:'Fredoka',cursive;font-size:.9rem;font-weight:700;color:white;flex:1;text-align:center;}
+
+/* ── MENU PRINCIPAL ── */
+#pg-menu{background:linear-gradient(160deg,#F0FDF4,#DCFCE7);align-items:center;justify-content:flex-start;padding:24px 20px;gap:14px;}
+.menu-logo{font-family:'Fredoka',cursive;font-size:2rem;font-weight:700;color:#166534;text-align:center;}
+.menu-sub{font-size:.78rem;color:#16A34A;text-align:center;margin-top:-10px;}
+.menu-desc{background:white;border-radius:16px;padding:14px;width:100%;max-width:360px;border:1.5px solid #BBF7D0;font-size:.82rem;color:#166534;line-height:1.6;text-align:center;}
+.menu-cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;}
+.menu-card{background:white;border-radius:20px;padding:18px;border:2px solid #BBF7D0;cursor:pointer;transition:all .15s;box-shadow:0 4px 0 #BBF7D0;}
+.menu-card:active{transform:translateY(3px);box-shadow:0 1px 0 #BBF7D0;}
+.menu-card-top{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.menu-card-icon{font-size:2.2rem;}
+.menu-card-nome{font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;color:#166534;}
+.menu-card-badge{font-size:.65rem;font-weight:700;padding:2px 10px;border-radius:20px;background:#DCFCE7;color:#166534;margin-left:auto;}
+.menu-card-desc{font-size:.78rem;color:#4B5563;line-height:1.5;}
+
+/* ── PAINEL CLÍNICO ── */
+#pg-hipotese{background:#F0F4F8;flex-direction:column;}
+.sec-scroll{flex:1;overflow-y:auto;padding:14px 14px 80px;}
+
+.hip-info{background:white;border-radius:16px;padding:14px;margin-bottom:12px;border:1.5px solid #BBF7D0;}
+.hip-info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.hip-label{font-size:.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.hip-input{width:100%;padding:9px 12px;border-radius:12px;border:2px solid #D1FAE5;font-size:.88rem;background:white;color:#1A1A2E;outline:none;}
+.hip-input:focus{border-color:#16A34A;}
+
+/* Níveis de hipótese */
+.niveis{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.nivel-btn{border-radius:14px;padding:14px 16px;border:2.5px solid transparent;cursor:pointer;text-align:left;transition:all .15s;background:white;}
+.nivel-btn:active{transform:scale(.98);}
+.nivel-btn.sel{border-color:currentColor;}
+.nivel-n1{border-color:#E5E7EB;} .nivel-n1.sel{border-color:#9333EA;background:#FAF5FF;}
+.nivel-n2{border-color:#E5E7EB;} .nivel-n2.sel{border-color:#2563EB;background:#EFF6FF;}
+.nivel-n3{border-color:#E5E7EB;} .nivel-n3.sel{border-color:#D97706;background:#FFFBEB;}
+.nivel-n4{border-color:#E5E7EB;} .nivel-n4.sel{border-color:#16A34A;background:#F0F4F8;}
+.nivel-n5{border-color:#E5E7EB;} .nivel-n5.sel{border-color:#DC2626;background:#FFF1F2;}
+.nivel-header{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.nivel-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.nivel-nome{font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;}
+.nivel-desc{font-size:.75rem;color:#6B7280;line-height:1.5;}
+.nivel-ex{font-size:.72rem;font-style:italic;color:#9CA3AF;margin-top:3px;}
+
+/* Observações */
+.obs-area{width:100%;padding:10px 12px;border-radius:14px;border:2px solid #D1FAE5;font-size:.85rem;min-height:80px;resize:vertical;font-family:'DM Sans',sans-serif;color:#1A1A2E;outline:none;background:white;}
+.obs-area:focus{border-color:#16A34A;}
+
+/* Relatório */
+.rel-card{background:white;border-radius:16px;padding:16px;margin-bottom:10px;border:1.5px solid #BBF7D0;}
+.rel-tit{font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;color:#166534;margin-bottom:10px;}
+.rel-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0FDF4;font-size:.82rem;}
+.rel-row:last-child{border-bottom:none;}
+.rel-key{color:#6B7280;font-weight:600;}
+.rel-val{color:#166534;font-weight:700;}
+.ia-box{background:#DCFCE7;border-radius:14px;padding:12px 14px;font-size:.82rem;color:#166534;font-weight:600;line-height:1.6;}
+
+/* ── PADRÕES ORTOGRÁFICOS ── */
+#pg-orto{background:#F7F7F7;flex-direction:column;}
+.jog-hdr{background:white;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #BBF7D0;flex-shrink:0;}
+.jog-bk{background:#F5F5F5;border:2px solid #eee;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer;}
+.jog-info{text-align:center;}
+.jog-num{font-size:.62rem;color:#888;font-weight:700;text-transform:uppercase;}
+.jog-plac{font-size:.72rem;font-weight:700;color:#1A1A2E;}
+.jog-xp{background:#DCFCE7;border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700;color:#166534;}
+.jog-prog{height:7px;background:#eee;margin:0 14px;flex-shrink:0;}
+.jog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#16A34A,#4ADE80);transition:width .5s;}
+.jog-body{flex:1;overflow-y:auto;padding:14px 14px 80px;}
+
+/* Card da palavra */
+.pal-card{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:2px solid #BBF7D0;border-radius:20px;padding:20px;text-align:center;margin-bottom:14px;box-shadow:0 4px 0 rgba(22,163,74,.1);}
+.pal-badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:#BBF7D0;color:#166534;margin-bottom:10px;}
+.pal-inst{font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;color:#166534;margin-bottom:8px;}
+.pal-img{font-size:4rem;display:block;margin-bottom:8px;}
+.pal-dica{font-size:.78rem;color:#16A34A;font-weight:600;}
+
+/* Opções de escrita */
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.op-esc{background:white;border:3px solid #E5E5E5;border-radius:14px;padding:14px 8px;cursor:pointer;text-align:center;box-shadow:0 4px 0 #E0E0E0;transition:all .15s;}
+.op-esc:active{transform:translateY(3px);}
+.op-esc-palavra{font-family:'Fredoka',cursive;font-size:1.4rem;font-weight:700;color:#1A1A2E;display:block;margin-bottom:4px;}
+.op-esc-sil{font-size:.7rem;color:#9CA3AF;font-weight:600;letter-spacing:.08em;}
+.op-esc.certa{border-color:#4ADE80!important;background:#F0F4F8!important;box-shadow:0 4px 0 #4ADE80!important;}
+.op-esc.errada{border-color:#F87171!important;background:#FFF1F2!important;box-shadow:0 4px 0 #F87171!important;}
+
+.fb-box{display:none;padding:10px 14px;border-radius:14px;text-align:center;margin-bottom:10px;font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;}
+.btn-prox{width:100%;padding:12px;border-radius:20px;border:none;background:#16A34A;color:white;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #166534;display:none;}
+
+/* ── MONTAGEM DE PALAVRAS ── */
+#pg-mont{background:#FFF7ED;flex-direction:column;}
+.mont-body{flex:1;overflow-y:auto;padding:14px 14px 80px;}
+
+.mont-card{background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:2px solid #FDE68A;border-radius:20px;padding:20px;text-align:center;margin-bottom:14px;}
+.mont-inst{font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;color:#92400E;margin-bottom:8px;}
+.mont-img{font-size:4rem;display:block;margin-bottom:6px;}
+.mont-dica{font-size:.78rem;color:#D97706;font-weight:600;}
+
+/* Área de montagem */
+.mont-area{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:60px;background:white;border:2px dashed #FDE68A;border-radius:14px;padding:12px;margin-bottom:12px;align-items:center;}
+.mont-slot{min-width:48px;padding:8px 12px;background:#FEF3C7;border:2px solid #FDE68A;border-radius:10px;font-family:'Fredoka',cursive;font-size:1.1rem;font-weight:700;color:#92400E;text-align:center;cursor:pointer;}
+.mont-slot:active{transform:scale(.95);}
+.mont-slot.colocada{background:#D1FAE5;border-color:#4ADE80;color:#166534;}
+.mont-placeholder{font-size:.8rem;color:#D1D5DB;font-style:italic;}
+
+/* Sílabas disponíveis */
+.sils{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.sil-btn{padding:10px 16px;background:white;border:2.5px solid #FDE68A;border-radius:12px;font-family:'Fredoka',cursive;font-size:1.1rem;font-weight:700;color:#92400E;cursor:pointer;box-shadow:0 4px 0 #FDE68A;transition:all .15s;}
+.sil-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #FDE68A;}
+.sil-btn.usada{opacity:.3;cursor:not-allowed;}
+
+.mont-resultado{display:none;padding:12px;border-radius:14px;text-align:center;margin-bottom:10px;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;}
+.btn-limpar{width:100%;padding:11px;border-radius:20px;border:2px solid #FDE68A;background:white;font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;color:#D97706;cursor:pointer;margin-bottom:8px;}
+.btn-verificar{width:100%;padding:12px;border-radius:20px;border:none;background:linear-gradient(135deg,#F59E0B,#D97706);color:white;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #B45309;margin-bottom:8px;}
+.btn-prox-mont{width:100%;padding:12px;border-radius:20px;border:none;background:#F59E0B;color:white;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;display:none;}
+
+/* ── RESULTADO GERAL ── */
+#pg-res{background:#F0F4F8;align-items:center;justify-content:center;padding:24px;gap:12px;}
+.res-icon{font-size:4rem;text-align:center;}
+.res-tit{font-family:'Fredoka',cursive;font-size:1.8rem;font-weight:700;color:#166534;text-align:center;}
+.res-sub{font-size:.82rem;color:#6B7280;text-align:center;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;max-width:360px;}
+.rstat{background:white;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.rsn{font-family:'Fredoka',cursive;font-size:1.6rem;font-weight:700;}
+.rsl{font-size:.62rem;font-weight:700;color:#888;text-transform:uppercase;margin-top:3px;}
+.res-ia{background:white;border:2px solid #BBF7D0;border-radius:14px;padding:12px 14px;width:100%;max-width:360px;font-size:.82rem;color:#166534;font-weight:600;line-height:1.6;}
+.btn-menu{width:100%;max-width:360px;padding:13px;border-radius:20px;border:none;background:linear-gradient(135deg,#16A34A,#166534);color:white;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;}
+
+/* ── BTN PADRÃO ── */
+.btn-verde{width:100%;padding:13px;border-radius:20px;border:none;background:linear-gradient(135deg,#16A34A,#166534);color:white;font-family:'Fredoka',cursive;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 5px 20px rgba(22,163,74,.3);}
+.btn-ghost{width:100%;padding:11px;border-radius:20px;border:2px solid #BBF7D0;background:white;font-family:'Fredoka',cursive;font-size:.95rem;font-weight:700;color:#6B7280;cursor:pointer;margin-top:8px;}
+
+/* ── CRITÉRIOS DIAGNÓSTICOS ── */
+.nivel-badge{
+  margin-left:auto;font-size:.62rem;font-weight:700;
+  padding:2px 8px;border-radius:20px;
+}
+.nivel-criterios{
+  background:rgba(0,0,0,.03);border-radius:10px;
+  padding:8px 10px;margin:8px 0 6px;
+}
+.nivel-crit-tit{
+  font-size:.68rem;font-weight:700;color:#6B7280;
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;
+}
+.nivel-crit-item{
+  font-size:.75rem;color:#374151;line-height:1.7;
+}
+.nivel-cnca{
+  border-radius:8px;padding:5px 10px;
+  font-size:.72rem;font-weight:700;margin-bottom:6px;
+}
+
+.btn-pdf {
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px solid #2563EB;
+  background: white;
+  color: #2563EB;
+  font-family: 'Fredoka', cursive;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-pdf:active { background: #EFF6FF; }
+
+/* ── IMPRESSÃO PDF ── */
+@media print {
+  body > *:not(#pg-pdf-print) { display: none !important; }
+  #pg-pdf-print { display: block !important; }
+  .pdf-section { page-break-inside: avoid; }
+  .pdf-header { background: #1E3A8A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-badge-ok { background: #DCFCE7 !important; color: #166534 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-badge-err { background: #FEE2E2 !important; color: #991B1B !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-badge-blu { background: #DBEAFE !important; color: #1D4ED8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

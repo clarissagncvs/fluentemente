@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class JogosConfig(AppConfig):
-    name = "jogos"
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.jogos"

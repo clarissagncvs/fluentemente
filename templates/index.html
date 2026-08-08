@@ -87,6 +87,20 @@
   </a>
 </div>
 
+{% if section_title %}
+<div class="secao">{{ section_title }}</div>
+<div class="cards">
+  <a class="card" href="{% url 'index' %}" style="border-color:#2563EB">
+    <span class="card-ic">📁</span>
+    <div>
+      <div class="card-nome">{{ section_title }}</div>
+      <div class="card-desc">{{ message|default:"Conteúdo disponível para este módulo." }}</div>
+    </div>
+    <span class="card-arr">→</span>
+  </a>
+</div>
+{% endif %}
+
 <div class="rodape">
   Ivete Barra · Psicopedagoga<br>
   "Aprender é um caminho — eu estou aqui para iluminá-lo."

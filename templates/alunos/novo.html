@@ -1,0 +1,12 @@
+{% extends "contas/base.html" %}
+{% block title %}Cadastrar aluno · FluenteMente{% endblock %}
+{% block content %}
+  <h1>Cadastrar aluno</h1>
+  <p>O acesso será criado junto com o cadastro. Entregue o usuário e a senha ao aluno.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Cadastrar aluno e acesso</button>
+  </form>
+  <p class="auth-switch"><a href="{% url 'alunos_lista' %}">Voltar à lista de alunos</a></p>
+{% endblock %}

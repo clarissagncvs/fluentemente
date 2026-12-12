@@ -4,7 +4,7 @@
 
 **Escopo:** revisão estática das configurações e dos fluxos Django de autenticação, autorização, CSRF, exposição de dados e validação de entrada.
 
-**Resultado:** dois problemas de configuração com impacto em produção. Nenhum código foi alterado nesta revisão.
+**Resultado inicial:** dois problemas de configuração com impacto em produção. A cópia da raiz foi corrigida; a cópia `fluentemente/` permanece sem alterações.
 
 ## Achados
 
@@ -26,10 +26,25 @@
 - **Condição:** a aplicação é acessível por HTTP ou opera com tráfego HTTP/HTTPS misto.
 - **Impacto:** cookies podem ser enviados sem criptografia em conexões HTTP, expondo sessões e aumentando o risco de sequestro de sessão.
 
+## Remediação da cópia da raiz
+
+- `DEBUG` agora é desativado por padrão e aceita apenas `0` ou `1`.
+- Sem `DJANGO_SECRET_KEY`, o servidor falha ao iniciar fora do modo de desenvolvimento; no modo de desenvolvimento, usa uma chave aleatória para o processo.
+- Cookies de sessão e CSRF usam `Secure` fora do modo de desenvolvimento.
+- HTTPS é obrigatório por redirecionamento e HSTS é habilitado fora do modo de desenvolvimento.
+- HSTS para subdomínios e preload permanecem desativados até confirmar HTTPS em todos os subdomínios.
+- Corrigida a grafia da configuração `SECURE_CONTENT_TYPE_NOSNIFF`.
+- `.env.example` documenta o perfil local; em produção configure uma chave persistente e `DJANGO_DEBUG=0`.
+
 ## Validação
 
-- `python manage.py check`: sem problemas no projeto interno.
-- `python manage.py test` na pasta `fluentemente`: 20 testes passaram.
+- Em modo local (`DJANGO_DEBUG=1`), a chave gerada existe e cookies seguros, redirecionamento HTTPS e HSTS ficam desativados.
+- Em modo produção (`DJANGO_DEBUG=0` com chave configurada), cookies seguros, redirecionamento HTTPS e HSTS de um ano ficam ativos.
+- Sem `DJANGO_SECRET_KEY` e `DJANGO_DEBUG=0`, o servidor interrompe a inicialização com uma mensagem explícita.
+- A verificação `check --deploy` ainda recomenda habilitar HSTS em subdomínios/preload após confirmar que o domínio inteiro aceita HTTPS; a chave curta usada no teste também gerou o aviso `security.W009`.
+- No banco PostgreSQL, as migrations dos seis apps foram geradas e aplicadas; `showmigrations` confirmou o estado aplicado.
+- `python manage.py test` passou com 4 testes na cópia da raiz e com 20 testes na cópia interna.
+- `python manage.py makemigrations --check --dry-run`: nenhuma migration pendente.
 - A `.venv` encontrada na raiz aponta para um Python 3.15 ausente; a validação foi executada usando a `.venv` dentro de `fluentemente`.
 
 ## Observações

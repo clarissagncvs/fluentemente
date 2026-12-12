@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Preferências de acessibilidade (escolhidas em Configurações, guardadas no
+   navegador e aplicadas por js/acessibilidade.js via atributos data-* no <html>).
+   Carregado em todas as páginas: login, home, páginas internas e atividades.
+   ========================================================================== */
+
+/* Tamanho do texto: as páginas usam rem/em, então mudar o <html> escala tudo */
+html[data-fonte-tam="grande"] { font-size: 112.5%; }
+html[data-fonte-tam="enorme"] { font-size: 125%; }
+
+/* Fonte de apoio à leitura (Lexend, carregada sob demanda pelo JavaScript) */
+html[data-fonte="apoio"] body,
+html[data-fonte="apoio"] input, html[data-fonte="apoio"] select,
+html[data-fonte="apoio"] textarea, html[data-fonte="apoio"] button { font-family: "Lexend", "DM Sans", system-ui, sans-serif !important; }
+
+/* Espaçamento ampliado (recomendações WCAG 1.4.12) */
+html[data-espaco="amplo"] body { line-height: 1.75; letter-spacing: .035em; word-spacing: .12em; }
+html[data-espaco="amplo"] p, html[data-espaco="amplo"] li { line-height: 1.75; }
+
+/* Mais contraste */
+html[data-contraste="alto"] body { color: #0b1d24; }
+html[data-contraste="alto"] a:focus-visible, html[data-contraste="alto"] button:focus-visible,
+html[data-contraste="alto"] input:focus-visible, html[data-contraste="alto"] select:focus-visible { outline: 4px solid #1a1a1a; outline-offset: 3px; }
+html[data-contraste="alto"] .card, html[data-contraste="alto"] .panel, html[data-contraste="alto"] .module-card { border: 2px solid #355c69; }
+
+/* Menos movimento */
+html[data-movimento="reduzido"] *, html[data-movimento="reduzido"] *::before, html[data-movimento="reduzido"] *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+
+/* Régua de leitura: faixa que acompanha o ponteiro (ligada em Configurações) */
+.regua-leitura {
+  position: fixed; left: 0; right: 0; height: 2.6em; z-index: 9999; pointer-events: none;
+  background: #ffe58a55; border-block: 2px solid #e0a82a88; display: none;
+}
+html[data-regua="on"] .regua-leitura { display: block; }

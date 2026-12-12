@@ -1,0 +1,569 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avaliação de Escrita</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/escrita.css' %}">
+{% include "partials/tema_head.html" %}
+</head>
+<body>
+{% include "partials/icones.html" %}
+
+<!-- BARRA TOPO GLOBAL -->
+<div class="btopo" id="btopo-global">
+  <a href="{% url 'index' %}" style="white-space:nowrap"><img src="{% static 'img/logo-fluentemente.png' %}" width="20" height="20" alt="" style="vertical-align:middle;margin-right:4px"> FluenteMente</a>
+  <div class="btopo-tit"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-escrita"/></svg> Avaliação de Escrita</div>
+</div>
+
+<!-- ══ MENU ══ -->
+<div class="pg ativa" id="pg-menu">
+  <div class="menu-logo"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-escrita"/></svg> Escrita</div>
+  <div class="menu-sub">Avaliação · CNCA · Ferreiro & Teberosky</div>
+  <div class="menu-desc">
+    Quatro módulos clínicos para avaliar o desenvolvimento da escrita do 1º ao 5º ano, alinhados ao CNCA, BNCC e à teoria da psicogênese.
+  </div>
+  <div class="menu-cards">
+
+    <div class="menu-card" onclick="irHipotese()">
+      <div class="menu-card-top">
+        <span class="menu-card-icon">📋</span>
+        <div>
+          <div class="menu-card-nome">Registro de Hipótese</div>
+        </div>
+        <span class="menu-card-badge">Clínico</span>
+      </div>
+      <div class="menu-card-desc">Registre e classifique o nível de escrita da criança segundo Ferreiro & Teberosky. Gera relatório com insight clínico automático.</div>
+    </div>
+
+    <div class="menu-card" onclick="irOrto()">
+      <div class="menu-card-top">
+        <span class="menu-card-icon">🔤</span>
+        <div>
+          <div class="menu-card-nome">Padrões Ortográficos</div>
+        </div>
+        <span class="menu-card-badge">+15 XP</span>
+      </div>
+      <div class="menu-card-desc">A criança identifica a grafia correta entre opções — padrões silábicos, dígrafos, encontros consonantais e ortografia.</div>
+    </div>
+
+    <div class="menu-card" onclick="irMont()">
+      <div class="menu-card-top">
+        <span class="menu-card-icon">🧱</span>
+        <div>
+          <div class="menu-card-nome">Montagem de Palavras</div>
+        </div>
+        <span class="menu-card-badge">+15 XP</span>
+      </div>
+      <div class="menu-card-desc">Arraste sílabas para montar palavras. Avalia consciência silábica e decodificação fonêmica de forma lúdica.</div>
+    </div>
+
+    <div class="menu-card" onclick="irDitado()">
+      <div class="menu-card-top">
+        <span class="menu-card-icon">📝</span>
+        <div>
+          <div class="menu-card-nome">Ditado Calibrado</div>
+        </div>
+        <span class="menu-card-badge" style="background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #1D4ED8 var(--ink-mix), var(--color-text-primary))">CNCA</span>
+      </div>
+      <div class="menu-card-desc">Ditado de palavras e pseudopalavras calibradas por ano escolar. Avalia decodificação e ortografia com critérios CNCA e BNCC.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MÓDULO 1: HIPÓTESE DE ESCRITA ══ -->
+<div class="pg" id="pg-hipotese">
+  <div class="jog-hdr">
+    <button class="jog-bk" onclick="irMenu()">←</button>
+    <div class="jog-info">
+      <div class="jog-num">📋 Módulo 1</div>
+      <div class="jog-plac">Registro de Hipótese</div>
+    </div>
+    <div style="width:36px"></div>
+  </div>
+  <div class="sec-scroll">
+
+    <!-- Dados do paciente -->
+    <div class="hip-info">
+      <div style="font-family:var(--font-family-base);font-size:.95rem;font-weight:700;color:color-mix(in srgb, #166534 var(--ink-mix), var(--color-text-primary));margin-bottom:10px">👤 Dados da Sessão</div>
+      <div class="hip-info-row">
+        <div>
+          <div class="hip-label">Nome do Paciente</div>
+          <input class="hip-input" id="hip-nome" type="text" placeholder="Nome completo">
+        </div>
+        <div>
+          <div class="hip-label">Ano Escolar</div>
+          <select class="hip-input" id="hip-ano">
+            <option value="">Selecione</option>
+            <option>1º Ano</option><option>2º Ano</option>
+            <option>3º Ano</option><option>4º Ano</option><option>5º Ano</option>
+          </select>
+        </div>
+      </div>
+      <div class="hip-info-row">
+        <div>
+          <div class="hip-label">Data</div>
+          <input class="hip-input" id="hip-data" type="date">
+        </div>
+        <div>
+          <div class="hip-label">Palavra ditada</div>
+          <input class="hip-input" id="hip-palavra" type="text" placeholder="Ex: CASA, BOLA...">
+        </div>
+      </div>
+      <div>
+        <div class="hip-label">Como a criança escreveu</div>
+        <input class="hip-input" id="hip-escreveu" type="text" placeholder="Ex: KZA, KASA, BOLA...">
+      </div>
+    </div>
+
+    <!-- Níveis de hipótese -->
+    <div style="font-family:var(--font-family-base);font-size:.95rem;font-weight:700;color:color-mix(in srgb, #166534 var(--ink-mix), var(--color-text-primary));margin-bottom:10px">🧠 Hipótese de Escrita (Ferreiro & Teberosky)</div>
+    <div class="niveis" id="niveis-wrap">
+
+      <div class="nivel-btn nivel-n1" onclick="selNivel(this,'n1')" data-nivel="n1">
+        <div class="nivel-header">
+          <div class="nivel-dot" style="background:#9333EA"></div>
+          <div class="nivel-nome" style="color:color-mix(in srgb, #9333EA var(--ink-mix), var(--color-text-primary))">Pré-silábico</div>
+          <div class="nivel-badge" style="background:color-mix(in srgb, #F3E8FF var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #9333EA var(--ink-mix), var(--color-text-primary))">N1</div>
+        </div>
+        <div class="nivel-desc">Usa letras, números ou símbolos sem correspondência sonora. Não há relação letra-som. Escreve sempre do mesmo jeito independente da palavra.</div>
+        <div class="nivel-criterios">
+          <div class="nivel-crit-tit">🔍 O que observar:</div>
+          <div class="nivel-crit-item">• Usa letras aleatórias sem vínculo com os sons</div>
+          <div class="nivel-crit-item">• Pode misturar letras, números e símbolos</div>
+          <div class="nivel-crit-item">• Não percebe que a escrita representa sons</div>
+          <div class="nivel-crit-item">• Escrita igual para palavras diferentes</div>
+        </div>
+        <div class="nivel-cnca" style="background:color-mix(in srgb, #F3E8FF var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #7C3AED var(--ink-mix), var(--color-text-primary))">⚠️ CNCA: Não alfabetizado — requer intervenção imediata</div>
+        <div class="nivel-ex">Ex: "APTL" para CASA · "MXRB" para BOLA · "3BPQ" para GATO</div>
+      </div>
+
+      <div class="nivel-btn nivel-n2" onclick="selNivel(this,'n2')" data-nivel="n2">
+        <div class="nivel-header">
+          <div class="nivel-dot" style="background:#2563EB"></div>
+          <div class="nivel-nome" style="color:color-mix(in srgb, #2563EB var(--ink-mix), var(--color-text-primary))">Silábico sem valor sonoro</div>
+          <div class="nivel-badge" style="background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #2563EB var(--ink-mix), var(--color-text-primary))">N2</div>
+        </div>
+        <div class="nivel-desc">Descobre que a escrita representa sons. Usa uma letra para cada sílaba, mas sem correspondência sonora correta.</div>
+        <div class="nivel-criterios">
+          <div class="nivel-crit-tit">🔍 O que observar:</div>
+          <div class="nivel-crit-item">• 1 letra por sílaba (CA-SA → 2 letras)</div>
+          <div class="nivel-crit-item">• As letras NÃO correspondem aos sons da sílaba</div>
+          <div class="nivel-crit-item">• Percebe que palavras longas têm mais letras</div>
+          <div class="nivel-crit-item">• Grande avanço conceitual em relação ao N1</div>
+        </div>
+        <div class="nivel-cnca" style="background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #1D4ED8 var(--ink-mix), var(--color-text-primary))">⚠️ CNCA: Não alfabetizado — intervenção fonológica dirigida</div>
+        <div class="nivel-ex">Ex: "BM" para CASA · "TP" para BOLA · "LR" para GATO</div>
+      </div>
+
+      <div class="nivel-btn nivel-n3" onclick="selNivel(this,'n3')" data-nivel="n3">
+        <div class="nivel-header">
+          <div class="nivel-dot" style="background:#D97706"></div>
+          <div class="nivel-nome" style="color:#D97706">Silábico com valor sonoro</div>
+          <div class="nivel-badge" style="background:color-mix(in srgb, #FEF3C7 var(--tint-mix), var(--color-surface));color:#D97706">N3</div>
+        </div>
+        <div class="nivel-desc">Usa 1 letra por sílaba com correspondência sonora. Geralmente escolhe vogal ou consoante inicial da sílaba.</div>
+        <div class="nivel-criterios">
+          <div class="nivel-crit-tit">🔍 O que observar:</div>
+          <div class="nivel-crit-item">• 1 letra por sílaba com correspondência (CA-SA → "CA" ou "A")</div>
+          <div class="nivel-crit-item">• Usa vogais ou consoantes que fazem parte da sílaba</div>
+          <div class="nivel-crit-item">• Conflito ao ler: "CA" tem 2 letras mas lê como sílaba única</div>
+          <div class="nivel-crit-item">• Pode resistir a escrever palavras muito curtas (1 letra = 1 letra?)</div>
+        </div>
+        <div class="nivel-cnca" style="background:color-mix(in srgb, #FEF3C7 var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #B45309 var(--ink-mix), var(--color-text-primary))">⚠️ CNCA: Em processo — fortalecer relação grafema-fonema</div>
+        <div class="nivel-ex">Ex: "CA" para CASA · "BA" para BOLA · "GT" para GATO</div>
+      </div>
+
+      <div class="nivel-btn nivel-n4" onclick="selNivel(this,'n4')" data-nivel="n4">
+        <div class="nivel-header">
+          <div class="nivel-dot" style="background:#16A34A"></div>
+          <div class="nivel-nome" style="color:#16A34A">Silábico-alfabético</div>
+          <div class="nivel-badge" style="background:color-mix(in srgb, #DCFCE7 var(--tint-mix), var(--color-surface));color:#16A34A">N4</div>
+        </div>
+        <div class="nivel-desc">Transição — ora representa todas as letras, ora omite. Mistura representação silábica e alfabética na mesma palavra.</div>
+        <div class="nivel-criterios">
+          <div class="nivel-crit-tit">🔍 O que observar:</div>
+          <div class="nivel-crit-item">• Omissões e acréscimos na mesma palavra</div>
+          <div class="nivel-crit-item">• Algumas sílabas completas, outras com 1 letra</div>
+          <div class="nivel-crit-item">• Período de conflito cognitivo intenso</div>
+          <div class="nivel-crit-item">• Meta CNCA: superar essa fase até o fim do 1º ano</div>
+        </div>
+        <div class="nivel-cnca" style="background:color-mix(in srgb, #DCFCE7 var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #15803D var(--ink-mix), var(--color-text-primary))">✅ CNCA: Adequado para 1º semestre do 1º ano</div>
+        <div class="nivel-ex">Ex: "CSA" ou "CAZA" para CASA · "BLA" para BOLA</div>
+      </div>
+
+      <div class="nivel-btn nivel-n5" onclick="selNivel(this,'n5')" data-nivel="n5">
+        <div class="nivel-header">
+          <div class="nivel-dot" style="background:#DC2626"></div>
+          <div class="nivel-nome" style="color:color-mix(in srgb, #DC2626 var(--ink-mix), var(--color-text-primary))">Alfabético</div>
+          <div class="nivel-badge" style="background:color-mix(in srgb, #FEE2E2 var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #DC2626 var(--ink-mix), var(--color-text-primary))">N5</div>
+        </div>
+        <div class="nivel-desc">Compreende o princípio alfabético. Representa todos os fonemas com letras, mesmo com erros ortográficos. Escreve de forma legível e convencional em desenvolvimento.</div>
+        <div class="nivel-criterios">
+          <div class="nivel-crit-tit">🔍 O que observar:</div>
+          <div class="nivel-crit-item">• Escreve todas as letras com correspondência sonora</div>
+          <div class="nivel-crit-item">• Erros são ortográficos, não conceituais</div>
+          <div class="nivel-crit-item">• Lê o que escreveu sem hesitação</div>
+          <div class="nivel-crit-item">• Meta CNCA: consolidado até o fim do 1º ano</div>
+        </div>
+        <div class="nivel-cnca" style="background:color-mix(in srgb, #FEE2E2 var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #B91C1C var(--ink-mix), var(--color-text-primary))">✅ CNCA: Esperado a partir do 2º semestre do 1º ano</div>
+        <div class="nivel-ex">Ex: "KAZA" ou "CASA" · "BOLA" · "GATU" para GATO</div>
+      </div>
+
+    </div>
+
+    <!-- Observações -->
+    <div style="margin-bottom:12px">
+      <div class="hip-label" style="margin-bottom:6px">📝 Observações Clínicas</div>
+      <textarea class="obs-area" id="hip-obs" placeholder="Descreva o comportamento da criança durante a escrita, hipóteses levantadas, estratégias utilizadas..."></textarea>
+    </div>
+
+    <button class="btn-verde" onclick="gerarRelatorio()">📊 Gerar Relatório Clínico</button>
+    <button class="btn-pdf" onclick="abrirRelatorio()" style="margin-top:8px">📄 Relatório Completo PDF</button>
+
+    <!-- Relatório -->
+    <div id="hip-relatorio" style="display:none;margin-top:14px">
+      <div class="rel-card">
+        <div class="rel-tit">📋 Relatório de Avaliação</div>
+        <div id="rel-conteudo"></div>
+      </div>
+      <div class="ia-box" id="rel-ia"></div>
+      <button class="btn-ghost" onclick="document.getElementById('hip-relatorio').style.display='none'">← Nova avaliação</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MÓDULO 2: PADRÕES ORTOGRÁFICOS ══ -->
+<div class="pg" id="pg-orto">
+  <div class="jog-hdr">
+    <button class="jog-bk" onclick="irMenu()">←</button>
+    <div class="jog-info">
+      <div class="jog-num">Questão <span id="ort-num">1</span>/<span id="ort-tot">12</span></div>
+      <div class="jog-plac" id="ort-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div class="jog-xp" id="ort-xp">+0 XP</div>
+  </div>
+  <div class="jog-prog"><div class="jog-fill" id="ort-prog" style="width:0%"></div></div>
+  <div class="jog-body">
+    <!-- Config -->
+    <div id="ort-cfg">
+      <div style="background:var(--color-surface);border-radius:16px;padding:16px;margin-bottom:12px;border:1.5px solid color-mix(in srgb, #BBF7D0 var(--tint-mix), var(--color-surface))">
+        <div style="font-family:var(--font-family-base);font-size:.95rem;font-weight:700;color:color-mix(in srgb, #166534 var(--ink-mix), var(--color-text-primary));margin-bottom:10px">⚙️ Configurar</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div>
+            <div class="hip-label" style="margin-bottom:5px">📚 Ano</div>
+            <select id="ort-ano" style="width:100%;padding:8px;border-radius:12px;border:2px solid color-mix(in srgb, #D1FAE5 var(--tint-mix), var(--color-surface));font-size:.85rem;background:var(--color-surface);color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));outline:none">
+              <option value="1">1º Ano</option><option value="2">2º Ano</option>
+              <option value="3">3º Ano</option><option value="4">4º Ano</option><option value="5">5º Ano</option>
+            </select>
+          </div>
+          <div>
+            <div class="hip-label" style="margin-bottom:5px">📝 Questões</div>
+            <select id="ort-qtd" style="width:100%;padding:8px;border-radius:12px;border:2px solid color-mix(in srgb, #D1FAE5 var(--tint-mix), var(--color-surface));font-size:.85rem;background:var(--color-surface);color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));outline:none">
+              <option value="8">8</option><option value="12" selected>12</option><option value="16">16</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-verde" onclick="ortIniciar()">🔤 Iniciar Jogo!</button>
+      </div>
+    </div>
+    <!-- Questão -->
+    <div id="ort-jogo" style="display:none">
+      <div class="pal-card" id="ort-card">
+        <div class="pal-badge" id="ort-badge">Padrão silábico</div>
+        <div class="pal-img" id="ort-img">🏠</div>
+        <div class="pal-inst" id="ort-inst">Como se escreve?</div>
+        <div class="pal-dica" id="ort-dica"></div>
+      </div>
+      <div class="ops-grid" id="ort-ops"></div>
+      <div class="fb-box" id="ort-fb"></div>
+      <button class="btn-prox" id="ort-prox" onclick="ortProxima()">Próxima →</button>
+    </div>
+    <!-- Resultado -->
+    <div id="ort-res" style="display:none;text-align:center;padding:8px 0">
+      <div style="font-size:3rem;margin-bottom:8px" id="ort-res-ic">🏆</div>
+      <div style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;color:color-mix(in srgb, #166534 var(--ink-mix), var(--color-text-primary));margin-bottom:4px" id="ort-res-tit">Parabéns!</div>
+      <div style="font-size:.8rem;color:var(--color-text-secondary);margin-bottom:12px" id="ort-res-sub"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+        <div class="rstat"><div class="rsn" style="color:#22C55E" id="ort-rac">0</div><div class="rsl">Acertos</div></div>
+        <div class="rstat"><div class="rsn" style="color:#EF4444" id="ort-rer">0</div><div class="rsl">Erros</div></div>
+        <div class="rstat"><div class="rsn" style="color:#16A34A" id="ort-rxp">+0</div><div class="rsl">XP</div></div>
+      </div>
+      <div class="ia-box" id="ort-ria" style="text-align:left;margin-bottom:12px"></div>
+      <button class="btn-pdf" onclick="abrirRelatorio()">📄 Relatório PDF</button>
+      <button class="btn-verde" onclick="ortIniciar()" style="margin-bottom:8px">🔤 Jogar de Novo</button>
+      <button class="btn-ghost" onclick="irMenu()">← Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MÓDULO 3: MONTAGEM DE PALAVRAS ══ -->
+<div class="pg" id="pg-mont">
+  <div class="jog-hdr" style="border-bottom-color:color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface))">
+    <button class="jog-bk" onclick="irMenu()">←</button>
+    <div class="jog-info">
+      <div class="jog-num">Palavra <span id="mon-num">1</span>/<span id="mon-tot">8</span></div>
+      <div class="jog-plac" id="mon-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div style="background:color-mix(in srgb, #FEF3C7 var(--tint-mix), var(--color-surface));border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700;color:#D97706" id="mon-xp">+0 XP</div>
+  </div>
+  <div class="jog-prog" style="background:color-mix(in srgb, #FEF3C7 var(--tint-mix), var(--color-surface))"><div id="mon-prog" style="height:100%;border-radius:20px;background:linear-gradient(90deg,#F59E0B,#FCD34D);transition:width .5s;width:0%"></div></div>
+  <div class="mont-body">
+    <!-- Config -->
+    <div id="mon-cfg">
+      <div style="background:var(--color-surface);border-radius:16px;padding:16px;margin-bottom:12px;border:1.5px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface))">
+        <div style="font-family:var(--font-family-base);font-size:.95rem;font-weight:700;color:color-mix(in srgb, #92400E var(--ink-mix), var(--color-text-primary));margin-bottom:10px">⚙️ Configurar</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div>
+            <div class="hip-label" style="margin-bottom:5px">📚 Ano</div>
+            <select id="mon-ano" style="width:100%;padding:8px;border-radius:12px;border:2px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface));font-size:.85rem;background:var(--color-surface);color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));outline:none">
+              <option value="1">1º Ano</option><option value="2">2º Ano</option>
+              <option value="3">3º Ano</option><option value="4">4º Ano</option><option value="5">5º Ano</option>
+            </select>
+          </div>
+          <div>
+            <div class="hip-label" style="margin-bottom:5px">🔢 Palavras</div>
+            <select id="mon-qtd" style="width:100%;padding:8px;border-radius:12px;border:2px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface));font-size:.85rem;background:var(--color-surface);color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));outline:none">
+              <option value="6">6</option><option value="8" selected>8</option><option value="10">10</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="monIniciar()" style="width:100%;padding:13px;border-radius:20px;border:none;background:linear-gradient(135deg,#F59E0B,#D97706);color:white;font-family:var(--font-family-base);font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 5px 20px rgba(245,158,11,.3)">🧱 Iniciar Montagem!</button>
+      </div>
+    </div>
+    <!-- Jogo -->
+    <div id="mon-jogo" style="display:none">
+      <div class="mont-card">
+        <span class="mont-img" id="mon-img">🏠</span>
+        <div class="mont-inst" id="mon-inst">Monte a palavra:</div>
+        <div class="mont-dica" id="mon-dica"></div>
+      </div>
+      <div class="mont-area" id="mon-area">
+        <span class="mont-placeholder">Toque nas sílabas abaixo ↓</span>
+      </div>
+      <div class="sils" id="mon-sils"></div>
+      <div class="mont-resultado" id="mon-resultado"></div>
+      <button class="btn-limpar" onclick="monLimpar()">↺ Limpar</button>
+      <button class="btn-verificar" onclick="monVerificar()">✓ Verificar</button>
+      <button class="btn-prox-mont" id="mon-prox" onclick="monProxima()">Próxima →</button>
+    </div>
+    <!-- Resultado -->
+    <div id="mon-res" style="display:none;text-align:center;padding:8px 0">
+      <div style="font-size:3rem;margin-bottom:8px" id="mon-res-ic">🏆</div>
+      <div style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;color:color-mix(in srgb, #92400E var(--ink-mix), var(--color-text-primary));margin-bottom:4px" id="mon-res-tit">Parabéns!</div>
+      <div style="font-size:.8rem;color:var(--color-text-secondary);margin-bottom:12px" id="mon-res-sub"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+        <div class="rstat"><div class="rsn" style="color:#22C55E" id="mon-rac">0</div><div class="rsl">Acertos</div></div>
+        <div class="rstat"><div class="rsn" style="color:#EF4444" id="mon-rer">0</div><div class="rsl">Erros</div></div>
+        <div class="rstat"><div class="rsn" style="color:#F59E0B" id="mon-rxp">+0</div><div class="rsl">XP</div></div>
+      </div>
+      <div class="ia-box" id="mon-ria" style="text-align:left;margin-bottom:12px"></div>
+      <button onclick="monIniciar()" style="width:100%;padding:13px;border-radius:20px;border:none;background:linear-gradient(135deg,#F59E0B,#D97706);color:white;font-family:var(--font-family-base);font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:8px">🧱 Jogar de Novo</button>
+      <button class="btn-ghost" onclick="irMenu()">← Menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/escrita.js' %}"></script>
+
+<!-- ══ MÓDULO 4: DITADO CALIBRADO ══ -->
+<div class="pg" id="pg-ditado">
+
+  <!-- CONFIG -->
+  <div id="dit-cfg">
+    <div class="jog-hdr">
+      <button class="jog-bk" onclick="irMenu()">←</button>
+      <div class="jog-info">
+        <div class="jog-num">📝 Módulo 4</div>
+        <div class="jog-plac">Ditado Calibrado</div>
+      </div>
+      <div style="width:36px"></div>
+    </div>
+    <div class="sec-scroll">
+      <div style="background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:color-mix(in srgb, #1E40AF var(--ink-mix), var(--color-text-primary));line-height:1.6">
+        📋 <strong>Como aplicar:</strong> Dite cada palavra em voz normal. A criança escreve no papel. Ao final, registre o que foi escrito e marque acerto ou erro.
+      </div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Configurar</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div>
+          <div class="hip-label">Ano Escolar</div>
+          <select class="hip-input" id="dit-ano">
+            <option value="1">1º Ano</option>
+            <option value="2">2º Ano</option>
+            <option value="3">3º Ano</option>
+            <option value="4">4º Ano</option>
+            <option value="5">5º Ano</option>
+          </select>
+        </div>
+        <div>
+          <div class="hip-label">Tipo</div>
+          <select class="hip-input" id="dit-tipo">
+            <option value="todos">Palavras + Pseudo</option>
+            <option value="palavras">Só Palavras</option>
+            <option value="pseudo">Só Pseudopalavras</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="hip-label">Nome do Paciente</div>
+        <input class="hip-input" id="dit-nome" type="text" placeholder="Nome completo">
+      </div>
+      <button class="btn-verde" onclick="ditIniciar()">📝 Iniciar Ditado</button>
+    </div>
+  </div>
+
+  <!-- JOGO -->
+  <div id="dit-jogo" style="display:none;flex-direction:column;flex:1">
+    <div class="jog-hdr">
+      <button class="jog-bk" onclick="ditVoltar()">←</button>
+      <div class="jog-info">
+        <div class="jog-num">Palavra <span id="dit-num">1</span> de <span id="dit-tot">10</span></div>
+        <div class="jog-plac" id="dit-plac">✅ 0 · ❌ 0</div>
+      </div>
+      <div style="background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700;color:color-mix(in srgb, #1D4ED8 var(--ink-mix), var(--color-text-primary))" id="dit-pct">0%</div>
+    </div>
+    <div style="height:6px;background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));flex-shrink:0">
+      <div id="dit-prog" style="height:100%;background:#2563EB;transition:width .4s;width:0%"></div>
+    </div>
+    <div class="sec-scroll">
+
+      <!-- Card da palavra -->
+      <div style="background:var(--color-surface);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(37,99,235,.1);border:2px solid color-mix(in srgb, #BFDBFE var(--tint-mix), var(--color-surface));text-align:center">
+        <div id="dit-badge" style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;background:color-mix(in srgb, #DBEAFE var(--tint-mix), var(--color-surface));color:color-mix(in srgb, #1D4ED8 var(--ink-mix), var(--color-text-primary));margin-bottom:10px"></div>
+        <div id="dit-palavra" style="font-family:var(--font-family-base);font-size:2.2rem;font-weight:700;color:color-mix(in srgb, #1E3A8A var(--ink-mix), var(--color-text-primary));letter-spacing:.05em;margin-bottom:6px"></div>
+        <div id="dit-dica" style="font-size:.78rem;color:var(--color-text-secondary);margin-bottom:10px"></div>
+        <button onclick="ditFalarPalavra()" style="background:var(--color-surface);border:2px solid color-mix(in srgb, #BFDBFE var(--tint-mix), var(--color-surface));border-radius:12px;padding:8px 18px;font-size:.82rem;font-weight:700;color:color-mix(in srgb, #2563EB var(--ink-mix), var(--color-text-primary));cursor:pointer">🔊 Ditar novamente</button>
+      </div>
+
+      <!-- Registro -->
+      <div style="background:var(--color-surface);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+        <div class="hip-label" style="margin-bottom:6px">✍️ A criança escreveu:</div>
+        <input class="hip-input" id="dit-escrito" type="text" placeholder="Digite o que a criança escreveu..." style="text-transform:uppercase">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <button onclick="ditRegistrar(1)" style="padding:12px;border-radius:14px;border:2px solid #4ADE80;background:var(--color-surface);color:color-mix(in srgb, #166534 var(--ink-mix), var(--color-text-primary));font-family:var(--font-family-base);font-size:.95rem;font-weight:700;cursor:pointer">✅ Correto</button>
+          <button onclick="ditRegistrar(0)" style="padding:12px;border-radius:14px;border:2px solid #F87171;background:var(--color-surface);color:color-mix(in srgb, #991B1B var(--ink-mix), var(--color-text-primary));font-family:var(--font-family-base);font-size:.95rem;font-weight:700;cursor:pointer">❌ Erro</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="dit-res" style="display:none">
+    <div class="jog-hdr">
+      <button class="jog-bk" onclick="irMenu()">←</button>
+      <div class="jog-info">
+        <div class="jog-num">📊 Resultado</div>
+        <div class="jog-plac">Ditado Calibrado</div>
+      </div>
+      <div style="width:36px"></div>
+    </div>
+    <div class="sec-scroll">
+      <div style="text-align:center;padding:16px 0 10px">
+        <div id="dit-res-ic" style="font-size:3.5rem;margin-bottom:8px">🏆</div>
+        <div id="dit-res-tit" style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;margin-bottom:4px"></div>
+        <div id="dit-res-sub" style="font-size:.8rem;color:var(--color-text-secondary)"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+        <div style="background:var(--color-surface);border-radius:12px;padding:10px;text-align:center">
+          <div id="dit-rac" style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;color:#22C55E">0</div>
+          <div style="font-size:.6rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;margin-top:2px">Acertos</div>
+        </div>
+        <div style="background:var(--color-surface);border-radius:12px;padding:10px;text-align:center">
+          <div id="dit-rer" style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;color:#EF4444">0</div>
+          <div style="font-size:.6rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;margin-top:2px">Erros</div>
+        </div>
+        <div style="background:var(--color-surface);border-radius:12px;padding:10px;text-align:center">
+          <div id="dit-rpct" style="font-family:var(--font-family-base);font-size:1.5rem;font-weight:700;color:color-mix(in srgb, #2563EB var(--ink-mix), var(--color-text-primary))">0%</div>
+          <div style="font-size:.6rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;margin-top:2px">Acertos</div>
+        </div>
+      </div>
+      <!-- Relatório clínico -->
+      <div id="dit-rel" style="background:var(--color-surface);border-radius:16px;padding:14px;margin-bottom:12px;border:2px solid color-mix(in srgb, #BFDBFE var(--tint-mix), var(--color-surface));box-shadow:0 2px 8px rgba(37,99,235,.08)"></div>
+      <!-- Lista de erros -->
+      <div id="dit-erros-lista" style="margin-bottom:12px"></div>
+      <!-- IA -->
+      <div id="dit-ria" class="ia-box" style="margin-bottom:12px"></div>
+      <button class="btn-pdf" onclick="abrirRelatorio()">📄 Relatório PDF</button>
+      <button class="btn-verde" onclick="ditNovo()" style="margin-bottom:8px">📝 Novo Ditado</button>
+      <button class="btn-ghost" onclick="irMenu()">← Menu</button>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ PÁGINA DE IMPRESSÃO PDF ══ -->
+<div id="pg-pdf-print" style="display:none;font-family:var(--font-family-base);padding:20px;max-width:800px;margin:0 auto">
+
+  <!-- Cabeçalho -->
+  <div class="pdf-header" style="background:#1E3A8A;color:white;border-radius:12px;padding:16px 20px;margin-bottom:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:1.2rem;font-weight:700;margin-bottom:2px">✍️ FluenteMente — Avaliação de Escrita</div>
+        <div style="font-size:.8rem;opacity:.8">Ivete Barra · Psicopedagogia · Baseado em CNCA, BNCC e Ferreiro & Teberosky</div>
+      </div>
+      <div style="text-align:right;font-size:.78rem;opacity:.8" id="pdf-data-cabecalho"></div>
+    </div>
+  </div>
+
+  <!-- Dados do paciente -->
+  <div class="pdf-section" style="background:var(--color-surface);border:1.5px solid color-mix(in srgb, #BFDBFE var(--tint-mix), var(--color-surface));border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:color-mix(in srgb, #1E3A8A var(--ink-mix), var(--color-text-primary));margin-bottom:8px">👤 Dados do Paciente</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:.82rem">
+      <div><span style="color:var(--color-text-secondary)">Nome:</span><br><strong id="pdf-pac-nome">—</strong></div>
+      <div><span style="color:var(--color-text-secondary)">Ano escolar:</span><br><strong id="pdf-pac-ano">—</strong></div>
+      <div><span style="color:var(--color-text-secondary)">Data:</span><br><strong id="pdf-pac-data">—</strong></div>
+    </div>
+  </div>
+
+  <!-- Módulo 1: Hipótese -->
+  <div class="pdf-section" id="pdf-sec-hip" style="border:1.5px solid color-mix(in srgb, #E9D5FF var(--tint-mix), var(--color-surface));border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:color-mix(in srgb, #7C3AED var(--ink-mix), var(--color-text-primary));margin-bottom:8px">📋 Módulo 1 — Hipótese de Escrita</div>
+    <div id="pdf-hip-conteudo" style="font-size:.82rem;line-height:1.8;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary))"></div>
+  </div>
+
+  <!-- Módulo 2: Ortografia -->
+  <div class="pdf-section" id="pdf-sec-ort" style="border:1.5px solid color-mix(in srgb, #BBF7D0 var(--tint-mix), var(--color-surface));border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:#16A34A;margin-bottom:8px">🔤 Módulo 2 — Padrões Ortográficos</div>
+    <div id="pdf-ort-conteudo" style="font-size:.82rem;line-height:1.8;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary))"></div>
+  </div>
+
+  <!-- Módulo 3: Montagem -->
+  <div class="pdf-section" id="pdf-sec-mon" style="border:1.5px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface));border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:#D97706;margin-bottom:8px">🧱 Módulo 3 — Montagem de Palavras</div>
+    <div id="pdf-mon-conteudo" style="font-size:.82rem;line-height:1.8;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary))"></div>
+  </div>
+
+  <!-- Módulo 4: Ditado -->
+  <div class="pdf-section" id="pdf-sec-dit" style="border:1.5px solid color-mix(in srgb, #BFDBFE var(--tint-mix), var(--color-surface));border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:color-mix(in srgb, #2563EB var(--ink-mix), var(--color-text-primary));margin-bottom:8px">📝 Módulo 4 — Ditado Calibrado</div>
+    <div id="pdf-dit-conteudo" style="font-size:.82rem;line-height:1.8;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary))"></div>
+  </div>
+
+  <!-- Conclusão e Encaminhamentos -->
+  <div class="pdf-section" style="border:1.5px solid var(--color-border-medium);border-radius:10px;padding:12px 16px;margin-bottom:14px">
+    <div style="font-weight:700;font-size:.9rem;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary));margin-bottom:8px">💡 Conclusão e Encaminhamentos</div>
+    <div id="pdf-conclusao" style="font-size:.82rem;line-height:1.8;color:color-mix(in srgb, #374151 var(--ink-mix), var(--color-text-primary))"></div>
+  </div>
+
+  <!-- Rodapé -->
+  <div style="text-align:center;font-size:.7rem;color:var(--color-text-muted);border-top:1px solid var(--color-border-medium);padding-top:10px;margin-top:8px">
+    FluenteMente · Plataforma Psicopedagógica · Ivete Barra
+  </div>
+
+  <!-- Botão fechar (só na tela, não imprime) -->
+  <div style="text-align:center;margin-top:16px" class="no-print">
+    <button onclick="fecharPdf()" style="padding:10px 24px;border-radius:12px;border:2px solid var(--color-border-medium);background:var(--color-surface);font-size:.9rem;cursor:pointer;margin-right:8px">← Voltar</button>
+    <button onclick="window.print()" style="padding:10px 24px;border-radius:12px;border:none;background:#2563EB;color:white;font-size:.9rem;font-weight:700;cursor:pointer">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+</div>
+
+{% include "partials/tema_fim.html" %}
+</body>
+</html>

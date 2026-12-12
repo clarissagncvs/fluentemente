@@ -1,0 +1,9 @@
+{% autoescape off %}Olá!
+
+Recebemos um pedido para criar uma nova senha no FluenteMente (usuário: {{ user.get_username }}).
+Para continuar, abra o link:
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Se não foi você, ignore este e-mail.
+{% endautoescape %}

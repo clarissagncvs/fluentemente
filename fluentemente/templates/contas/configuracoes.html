@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Configurações{% endblock %}
+{% block saudacao %}Deixe o site do seu jeito!{% endblock %}
+{% block js %}<script src="{% static 'js/app.js' %}?v=1"></script><script src="{% static 'js/configuracoes.js' %}?v=1"></script>{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Configurações</h1>
+    <p>Seus dados e as opções de acessibilidade.</p>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>Meus dados</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">{% for campo in form %}{% include "partials/campo.html" %}{% endfor %}</div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Salvar dados</button>
+      <a class="btn btn-ghost" href="{% url 'password_change' %}">Alterar senha</a>
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="acessibilidade">
+  <h2>Acessibilidade</h2>
+  <div class="aviso-demo">As escolhas ficam guardadas neste aparelho e valem em todas as páginas e atividades.</div>
+  <div class="config-bloco"><strong>Tamanho do texto</strong><div class="opcoes" data-pref="fonteTam">
+    <label><input type="radio" name="fonteTam" value="normal"><span>Normal</span></label>
+    <label><input type="radio" name="fonteTam" value="grande"><span>Grande</span></label>
+    <label><input type="radio" name="fonteTam" value="enorme"><span>Muito grande</span></label></div></div>
+  <div class="config-bloco"><strong>Fonte</strong><div class="opcoes" data-pref="fonte">
+    <label><input type="radio" name="fonte" value="padrao"><span>Padrão</span></label>
+    <label><input type="radio" name="fonte" value="apoio"><span>Apoio à leitura (Lexend)</span></label></div></div>
+  <div class="config-bloco"><strong>Espaçamento entre letras e linhas</strong><div class="opcoes" data-pref="espaco">
+    <label><input type="radio" name="espaco" value="normal"><span>Normal</span></label>
+    <label><input type="radio" name="espaco" value="amplo"><span>Ampliado</span></label></div></div>
+  <div class="config-bloco"><strong>Contraste</strong><div class="opcoes" data-pref="contraste">
+    <label><input type="radio" name="contraste" value="normal"><span>Normal</span></label>
+    <label><input type="radio" name="contraste" value="alto"><span>Alto</span></label></div></div>
+  <div class="config-bloco"><strong>Movimento e animações</strong><div class="opcoes" data-pref="movimento">
+    <label><input type="radio" name="movimento" value="normal"><span>Normal</span></label>
+    <label><input type="radio" name="movimento" value="reduzido"><span>Reduzido</span></label></div></div>
+  <div class="config-bloco"><strong>Robozinho</strong><div class="opcoes" data-pref="robo">
+    <label><input type="radio" name="robo" value="on"><span>Mostrar</span></label>
+    <label><input type="radio" name="robo" value="off"><span>Esconder</span></label></div></div>
+  <div class="config-bloco"><strong>Régua de leitura</strong><div class="opcoes" data-pref="regua">
+    <label><input type="radio" name="regua" value="off"><span>Desligada</span></label>
+    <label><input type="radio" name="regua" value="on"><span>Ligada</span></label></div></div>
+  <div class="form-actions"><button class="btn btn-ghost" type="button" id="restaurar-prefs">Restaurar padrão</button></div>
+</section>
+
+<section class="panel panel-sair">
+  <h2>Sair da conta</h2>
+  <p class="texto-card">Você sai deste aparelho. Para voltar, precisa entrar de novo.</p>
+  <form class="link-form" method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="btn btn-ghost btn-sair" type="submit">
+      <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-fechar"/></svg>
+      Sair da conta
+    </button>
+  </form>
+</section>
+{% endblock %}

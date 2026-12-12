@@ -1,0 +1,21 @@
+[flake8]
+# Tamanho máximo da linha (padrão do Django é frequentemente 88 a 119)
+max-line-length = 119
+
+# Pastas e arquivos a serem ignorados pela CI
+exclude =
+    .git,
+    __pycache__,
+    build,
+    dist,
+    venv,
+    .venv,
+    */migrations/*,
+    manage.py
+
+# Ignorar erros específicos se necessário (exemplo: E203, W503 para compatibilidade com o Black)
+ignore = E203, W503
+
+# O catálogo de atividades é uma tabela: uma atividade por linha
+per-file-ignores =
+    apps/jogos/catalogo.py:E501

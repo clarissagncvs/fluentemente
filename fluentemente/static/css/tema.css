@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Tema compartilhado das páginas de atividade
+   Faz todas as páginas seguirem o visual do login e da página inicial:
+   fundo azul-clarinho com cenário, barra de topo roxa/amarela e robozinho.
+   Carregue DEPOIS do CSS de cada página (partials/tema_head.html).
+   Organização:
+     1. Cores da marca
+     2. Fundo e cenário
+     3. Barra de topo e destaques
+     4. Robozinho assistente
+     5. Impressão
+   ========================================================================== */
+
+/* ---------- 1. Cores da marca ---------- */
+:root {
+  --marca-roxo: #7a6bb8;
+  --marca-roxo-escuro: #5d4f9a;
+  --marca-amarelo: #ffd88a;
+  --marca-teal: #00677a;
+
+  /* Algumas páginas usam variáveis "navy": passam a usar o roxo da marca. */
+  --navy: #5d4f9a;
+  --navy2: #7a6bb8;
+  --navy-light: #7a6bb8;
+  --terracota-dark: #5d4f9a;
+  --terracota: #7a6bb8;
+  --terracota-light: #9a8bd0;
+  --bncc-blue: #5d4f9a;
+}
+
+/* ---------- 2. Fundo e cenário ---------- */
+html { background: linear-gradient(180deg, #e3f8ff 0%, #f1fffb 100%) fixed; }
+body { background: transparent; padding-bottom: 100px; }   /* espaço para a grama e o robô */
+
+.tema-cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.tema-cenario img { position: absolute; height: auto; }
+.tc-sol { top: -14px; right: 10px; width: clamp(70px, 14vw, 130px); opacity: .9; }
+.tc-nuvem { opacity: .75; }
+.tc-nuvem-1 { top: 10%; left: -30px; width: clamp(90px, 16vw, 190px); }
+.tc-nuvem-2 { top: 46%; right: -34px; width: clamp(80px, 13vw, 160px); }
+.tc-borboleta { top: 30%; left: 6%; width: 46px; opacity: .9; }
+.tc-grama {
+  position: absolute; left: 0; right: 0; bottom: -4px; height: 84px;
+  background: url("../img/login/grama.png") repeat-x left bottom / auto 100%;
+}
+.tc-flor { bottom: 20px; }
+.tc-flor-1 { left: 4%;  width: 54px; }
+.tc-flor-2 { left: 30%; width: 34px; }
+
+/* ---------- 3. Barra de topo e destaques ---------- */
+.topo, .header, .barra-topo, .btopo, body > header {
+  background: var(--marca-roxo);
+  border-bottom: 4px solid var(--marca-amarelo);
+  box-shadow: 0 3px 10px #3a2e6a26;
+}
+.topo a, .header a, .barra-topo a, .btopo a, body > header a { color: #fff !important; }   /* !important: alguns links têm cor inline */
+.topo-tit, .btopo-tit, .header-tit, body > header h1 { font-family:var(--font-family-base); color: #fff; }
+.topo-badge { background: var(--marca-amarelo); color: #3a2e6a; }
+.header-serie { color: var(--marca-amarelo); }
+
+/* Telas iniciais que tinham fundo colorido próprio (id = mais forte que classe) */
+#pg-cfg, #pg-menu { background: transparent; }
+
+/* Botões principais em azul-marinho viram roxo da marca */
+.btn-start, .btn-novo { background: linear-gradient(135deg, var(--marca-roxo), var(--marca-roxo-escuro)); }
+
+/* Blocos de abertura em azul-marinho viram roxo da marca */
+.hero { background: linear-gradient(135deg, var(--marca-roxo), var(--marca-roxo-escuro)); }
+.hero-tit { color: var(--marca-amarelo); }
+
+/* ---------- 4. Robozinho assistente ---------- */
+.assistente-atividade { position: fixed; right: 8px; bottom: 4px; z-index: 60; pointer-events: none; }
+.assistente-atividade .robo { --tam: 92px; }
+.assistente-atividade .robo-balao { right: 12%; }
+
+@media (max-width: 560px) {
+  .assistente-atividade .robo { --tam: 72px; }
+  .tc-borboleta, .tc-flor-2 { display: none; }
+}
+
+/* ---------- 5. Impressão / PDF: sem cenário e sem robô ---------- */
+@media print {
+  .tema-cenario, .assistente-atividade { display: none !important; }
+  html { background: #fff; }
+  body { padding-bottom: 0; }
+}
+
+/* ---------- 6. Cartão "Salvar no histórico" (js/registro-atividade.js) ---------- */
+.registro-card {
+  position: fixed; left: 12px; bottom: 12px; z-index: 70; width: min(290px, calc(100vw - 130px));
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px;
+  background: #fff; border: 3px solid #fff; border-radius: 18px; box-shadow: 0 10px 26px #1d5a6c33;
+  font-family: "DM Sans", system-ui, sans-serif; color: #1d3f4a;
+}
+.registro-card strong { font-family:var(--font-family-base); font-size: 1rem; color: var(--marca-teal); }
+.registro-card p { font-size: .8rem; }
+.registro-card select { min-height: 40px; padding: 6px 10px; border: 2px solid #cfe3e8; border-radius: 10px; font: 600 .88rem "DM Sans", sans-serif; background: #f6fafb; }
+.registro-card .btn-pill { font-family:var(--font-family-base); font-weight: 600; font-size: .8rem; padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; text-shadow: 0 1px 2px #0003; text-align: center; justify-content: center; text-decoration: none; }
+.registro-card .btn-yellow { background: #f3b84b; box-shadow: 0 3px 0 #d09a2f; }
+.registro-card .btn-purple { background: #7a6bb8; box-shadow: 0 3px 0 #5d4f9a; }
+.registro-fechar { position: absolute; top: 4px; right: 8px; border: 0; background: transparent; font-size: 1.4rem; line-height: 1; color: #5d747d; cursor: pointer; }
+.registro-status { min-height: 1.1em; font-weight: 700; }
+@media print { .registro-card { display: none !important; } }
+.registro-card .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

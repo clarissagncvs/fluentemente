@@ -38,9 +38,11 @@
 <!-- ============================ TOPO ============================ -->
 <header class="topbar">
   <div class="topbar-start">
+    {% block botao_menu_lateral %}
     <button class="topbar-menu" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu de navegação">
       <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
+    {% endblock %}
     <a class="brand" href="{% url 'index' %}" aria-label="FluenteMente - página inicial">
       <span class="brand-logo"><img src="{% static 'img/logo-fluentemente.png' %}" width="40" height="40" alt=""></span>
       <span class="brand-name">Fluentemente</span>
@@ -60,11 +62,14 @@
 </header>
 
 <!-- Overlay da sidebar no mobile -->
+{% block overlay_sidebar %}
 <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+{% endblock %}
 
-<div class="layout" id="layout">
+<div class="layout{% block classe_layout %}{% endblock %}" id="layout">
 
   <!-- ======================= BARRA LATERAL ======================= -->
+  {% block sidebar %}
   <aside class="sidebar" id="sidebar" aria-label="Navegação principal" tabindex="-1">
     <!-- Header fixo da sidebar -->
     <div class="sidebar-header">
@@ -99,10 +104,13 @@
       {% endif %}
     </div>
   </aside>
+  {% endblock %}
 
+  {% block controle_sidebar %}
   <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu lateral">
     <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-seta"/></svg>
   </button>
+  {% endblock %}
 
   <!-- ======================== CONTEÚDO ======================== -->
   <main class="main-container" id="conteudo-principal" role="main">

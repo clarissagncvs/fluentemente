@@ -5,6 +5,10 @@
    ========================================================================== */
 
 /* ---------- 1. Sobrescritas de variáveis para login ---------- */
+.layout.layout-sem-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .login-page {
   /* O body já tem background do tokens.css via .login-page body */
 }

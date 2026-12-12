@@ -26,8 +26,11 @@ class CadastroForm(forms.Form):
     username = forms.CharField(label="Usuário", max_length=150)
     email = forms.EmailField(label="E-mail")
     tipo = forms.ChoiceField(
-        label="Perfil",
-        choices=[(value, label) for value, label in Conta.TIPOS if value in Conta.TIPOS_CADASTRO],
+        label="Perfil de acesso",
+        choices=[
+            ("", "Selecione seu perfil"),
+            *((value, label) for value, label in Conta.TIPOS if value in Conta.TIPOS_CADASTRO),
+        ],
     )
     senha1 = forms.CharField(label="Senha", widget=forms.PasswordInput)
     senha2 = forms.CharField(label="Repita a senha", widget=forms.PasswordInput)

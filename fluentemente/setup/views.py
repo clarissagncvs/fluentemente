@@ -1,10 +1,12 @@
 """Views do site (página inicial e páginas de erro)."""
 
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 
+@login_required
 def index(request):
-    """Página inicial. É pública: quem está logado vê o nome e os atalhos da sua área."""
+    """Página inicial autenticada da plataforma."""
     return render(request, "index.html")
 
 

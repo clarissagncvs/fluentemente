@@ -33,20 +33,53 @@ class LoginETests(TestCase):
         resposta = self.client.post("/", {"username": "inativo", "password": "senha-forte-123"})
         self.assertEqual(resposta.status_code, 200)
 
+    def test_inicio_exige_login(self):
+        resposta = self.client.get(reverse("index"))
+        self.assertRedirects(
+            resposta,
+            f"{reverse('login')}?next={reverse('index')}",
+            fetch_redirect_response=False,
+        )
+
+        criar_usuario("logado", Conta.TIPO_PROFESSOR)
+        self.client.login(username="logado", password="senha-forte-123")
+        self.assertEqual(self.client.get(reverse("index")).status_code, 200)
+
+    def test_cadastro_exibe_cinco_perfis_publicos_sem_admin(self):
+        resposta = self.client.get(reverse("cadastro"))
+
+        self.assertEqual(resposta.status_code, 200)
+        for tipo, rotulo in Conta.TIPOS:
+            if tipo in Conta.TIPOS_CADASTRO:
+                self.assertContains(resposta, f'<option value="{tipo}">{rotulo}</option>')
+        self.assertContains(resposta, "Selecione seu perfil")
+        self.assertNotContains(resposta, "Administrador(a)")
+
+    def test_cadastro_nao_renderiza_sidebar_ou_seus_controles(self):
+        resposta = self.client.get(reverse("cadastro"))
+
+        self.assertNotContains(resposta, 'id="sidebar"')
+        self.assertNotContains(resposta, 'aria-label="Abrir menu de navegação"')
+        self.assertNotContains(resposta, 'aria-label="Recolher menu lateral"')
+
     def test_cadastro_cria_conta_e_nao_aceita_admin(self):
         dados = {
             "nome": "Maria Souza", "email": "maria@ex.com", "username": "maria", "tipo": "admin",
             "senha1": "senha-forte-123", "senha2": "senha-forte-123",
         }
         self.assertEqual(self.client.post(reverse("cadastro"), dados).status_code, 200)  # tipo inválido
-        dados["tipo"] = "professor"
-        self.assertEqual(self.client.post(reverse("cadastro"), dados).status_code, 302)
-        self.assertEqual(Conta.objects.get(email="maria@ex.com").tipo, "professor")
+        for tipo in Conta.TIPOS_CADASTRO:
+            dados["tipo"] = tipo
+            dados["email"] = f"{tipo}@ex.com"
+            dados["username"] = tipo
+            self.assertEqual(self.client.post(reverse("cadastro"), dados).status_code, 302)
+            self.assertEqual(Conta.objects.get(email=dados["email"]).tipo, tipo)
+            self.client.logout()
 
 
 class PermissoesTests(TestCase):
     def test_paginas_exigem_login(self):
-        for nome in ("painel", "alunos_lista", "avaliacoes_lista", "relatorios_lista", "jogos_lista"):
+        for nome in ("index", "painel", "alunos_lista", "avaliacoes_lista", "relatorios_lista", "jogos_lista"):
             resposta = self.client.get(reverse(nome))
             self.assertEqual(resposta.status_code, 302, nome)
             self.assertIn("/?next=", resposta["Location"])

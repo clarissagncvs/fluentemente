@@ -5,13 +5,18 @@
 {% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}?v=15">{% endblock %}
 {% block topo_busca %}{% endblock %}
 {% block menu_topo %}{% endblock %}
+{% block botao_menu_lateral %}{% endblock %}
+{% block overlay_sidebar %}{% endblock %}
+{% block classe_layout %} layout-sem-sidebar{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block controle_sidebar %}{% endblock %}
 {% block conteudo %}
 <div class="auth-wrap">
   <div class="login-wrap larga">
     <div class="login-card card">
       <header class="card-head">
         <h2>Criar conta</h2>
-        <p>Para responsáveis, professores e psicopedagogos.</p>
+        <p>Para estudantes, responsáveis, professores, psicopedagogos e diretores.</p>
       </header>
       <form method="post" novalidate>
         {% csrf_token %}

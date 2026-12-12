@@ -16,6 +16,7 @@ class Conta(models.Model):
     TIPO_RESPONSAVEL = "responsavel"
     TIPO_PROFESSOR = "professor"
     TIPO_PSICOPEDAGOGO = "psicopedagogo"
+    TIPO_DIRETOR = "diretor"
     TIPO_ADMIN = "admin"
 
     TIPOS = [
@@ -24,12 +25,19 @@ class Conta(models.Model):
         (TIPO_RESPONSAVEL, "Responsável"),
         (TIPO_PROFESSOR, "Professor(a)"),
         (TIPO_PSICOPEDAGOGO, "Psicopedagogo(a)"),
+        (TIPO_DIRETOR, "Diretor(a)"),
         (TIPO_ADMIN, "Administrador(a)"),
     ]
     # Quem pode ver todos os alunos da sua organização, aplicar avaliações e gerar relatórios
-    TIPOS_PROFISSIONAIS = (TIPO_PROFESSOR, TIPO_PSICOPEDAGOGO, TIPO_ADMIN)
+    TIPOS_PROFISSIONAIS = (TIPO_PROFESSOR, TIPO_PSICOPEDAGOGO, TIPO_DIRETOR, TIPO_ADMIN)
     # Tipos que uma pessoa pode escolher sozinha ao criar a conta (admin nunca)
-    TIPOS_CADASTRO = (TIPO_RESPONSAVEL, TIPO_PROFESSOR, TIPO_PSICOPEDAGOGO)
+    TIPOS_CADASTRO = (
+        TIPO_ESTUDANTE,
+        TIPO_RESPONSAVEL,
+        TIPO_PROFESSOR,
+        TIPO_PSICOPEDAGOGO,
+        TIPO_DIRETOR,
+    )
 
     usuario = models.OneToOneField(
         settings.AUTH_USER_MODEL,

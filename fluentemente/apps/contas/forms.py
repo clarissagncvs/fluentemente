@@ -23,15 +23,18 @@ class LoginForm(AuthenticationForm):
 
 
 class CadastroForm(forms.Form):
-    """Cadastro de responsáveis e profissionais. Estudantes são criados por um profissional/responsável
-    (em Alunos) e o perfil de administrador só é concedido por outro administrador."""
+    """Cadastro público de estudantes, responsáveis e profissionais; administrador é restrito."""
 
     nome = forms.CharField(label="Nome completo", max_length=150)
     email = forms.EmailField(label="E-mail")
     username = forms.CharField(label="Usuário", max_length=150, help_text="Será usado para entrar. Sem espaços.")
     tipo = forms.ChoiceField(
-        label="Eu sou",
-        choices=[(valor, rotulo) for valor, rotulo in Conta.TIPOS if valor in Conta.TIPOS_CADASTRO],
+        label="Perfil de acesso",
+        choices=[
+            ("", "Selecione seu perfil"),
+            *((valor, rotulo) for valor, rotulo in Conta.TIPOS if valor in Conta.TIPOS_CADASTRO),
+        ],
+        help_text="Escolha: estudante, responsável, professor(a), psicopedagogo(a) ou diretor(a).",
     )
     senha1 = forms.CharField(label="Senha", widget=forms.PasswordInput)
     senha2 = forms.CharField(label="Repita a senha", widget=forms.PasswordInput)

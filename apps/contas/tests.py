@@ -38,6 +38,25 @@ class AutenticacaoTests(TestCase):
             "senha2": PASSWORD,
         }
 
+    def test_pagina_inicial_exige_login(self):
+        resposta = self.client.get(reverse("index"))
+        self.assertEqual(resposta.status_code, 302)
+        self.assertTrue(resposta.url.startswith(reverse("login")))
+
+        user, _ = criar_conta("home-logada", Conta.TIPO_PAI)
+        self.client.force_login(user)
+        self.assertEqual(self.client.get(reverse("index")).status_code, 200)
+
+    def test_cadastro_exibe_todos_os_perfis_publicos_sem_admin(self):
+        resposta = self.client.get(reverse("cadastro"))
+
+        self.assertEqual(resposta.status_code, 200)
+        for tipo, label in Conta.TIPOS:
+            if tipo in Conta.TIPOS_CADASTRO:
+                self.assertContains(resposta, f'<option value="{tipo}">{label}</option>')
+        self.assertContains(resposta, "Selecione seu perfil")
+        self.assertNotContains(resposta, "Administrador")
+
     def test_cadastro_publico_cria_os_cinco_papeis_comuns(self):
         for index, tipo in enumerate(Conta.TIPOS_CADASTRO):
             username = f"novo{index}"
@@ -84,7 +103,7 @@ class AutenticacaoTests(TestCase):
 
         resposta = self.client.post(reverse("logout"))
 
-        self.assertRedirects(resposta, reverse("index"), fetch_redirect_response=False)
+        self.assertRedirects(resposta, reverse("login"), fetch_redirect_response=False)
         self.assertEqual(self.client.get(reverse("alunos_lista")).status_code, 302)
 
 

@@ -1,0 +1,60 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR" class="login-page">
+<head>
+{% include "partials/favicon.html" %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6fbff">
+  <title>{% block titulo %}Entrar{% endblock %} | FluenteMente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+
+  {# Tema antes do CSS: evita o flash do tema claro #}
+  {% include "partials/tema_inicial.html" %}
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=7">
+  <link rel="stylesheet" href="{% static 'css/temas.css' %}?v=7">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=18">
+  <link rel="stylesheet" href="{% static 'css/robo.css' %}?v=28">
+  <link rel="stylesheet" href="{% static 'css/login.css' %}?v=15">
+
+  <!-- Acessibilidade -->
+  <script src="{% static 'js/acessibilidade.js' %}?v=2"></script>
+  <link rel="stylesheet" href="{% static 'css/acessibilidade.css' %}?v=2">
+
+  <!-- Seletor de Tema -->
+  <script src="{% static 'js/tema.js' %}?v=2" defer></script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% include "partials/icones.html" %}
+
+<main class="stage">
+  <h1 class="logo">
+    <span class="logo-selo"><img src="{% static 'img/logo-fluentemente.png' %}" width="400" height="300" alt="" decoding="async"></span>
+    <a href="{% url 'login' %}">FluenteMente</a>
+  </h1>
+  <div class="login-wrap larga">
+    <div class="login-card card">
+      <header class="card-head">
+        <h2>{% block cabecalho %}{% endblock %}</h2>
+        <p>{% block subcabecalho %}{% endblock %}</p>
+      </header>
+      {% block cartao %}{% endblock %}
+    </div>
+    {% include "partials/robo_imagem.html" %}
+  </div>
+</main>
+
+<!-- Seletor de tema no rodapé da página pública -->
+<div class="theme-selector-public">
+  {% include "partials/seletor_tema.html" %}
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

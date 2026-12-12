@@ -1,0 +1,39 @@
+{% load static %}
+{% comment %}
+  Robô mascote da FluenteMente, montado por camadas independentes.
+  Como usar: {% include "partials/robo.html" %}  +  css/robo.css  +  js/robo.js
+  O tamanho muda com a variável CSS --tam (ex.: style="--tam: 120px").
+  Peças em static/assets/robo/v4/ (cabeça, tronco, braços, olhos/, bocas/).
+  Ícones de efeito em static/assets/robo/efeitos/ (data-efeitos).
+  Comandos (acenar, falar, emoção, olhar...) em static/js/robo.js.
+{% endcomment %}
+<div class="robo" data-base="{% static 'assets/robo/v4/' %}" data-efeitos="{% static 'assets/robo/efeitos/' %}">
+  <div class="robo-balao" role="status" aria-live="polite" hidden></div>
+
+  <div class="r-palco" aria-hidden="true">
+    <img class="r-aura" src="{% static 'assets/robo/efeitos/flutuacao.svg' %}" alt="">
+    <span class="r-sombra"></span>
+
+    <img class="r-corpo" src="{% static 'assets/robo/v4/tronco.png' %}" alt="">
+
+    <!-- Braços: cada um gira em volta do ombro (a mão já faz parte do desenho) -->
+    <div class="r-braco r-braco-esq">
+      <img class="r-braco-img" src="{% static 'assets/robo/v4/braco-esq.png' %}" alt="">
+    </div>
+    <div class="r-braco r-braco-dir">
+      <img class="r-braco-img" src="{% static 'assets/robo/v4/braco-dir.png' %}" alt="">
+    </div>
+
+    <!-- Cabeça: o rosto (olhos + boca) fica na tela e é trocado pelo JavaScript -->
+    <div class="r-cabeca">
+      <img class="r-cabeca-img" src="{% static 'assets/robo/v4/cabeca.png' %}" alt="">
+      <div class="r-rosto">
+        <div class="r-olhos"><img src="{% static 'assets/robo/v4/olhos/normal.png' %}" alt=""></div>
+        <div class="r-boca"><img src="{% static 'assets/robo/v4/bocas/sorriso.png' %}" alt=""></div>
+      </div>
+    </div>
+
+    <img class="r-simbolo" alt="" hidden>
+    <span class="r-zzz" hidden>Z<small>z</small><small>z</small></span>
+  </div>
+</div>

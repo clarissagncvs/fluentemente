@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SIMAIS Alfa">
+<meta name="theme-color" content="#1E3A5F">
+<title>SIMAIS Alfa RN | FluenteMente</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/simais.css' %}?v=5">
+{% include "partials/tema_head.html" %}
+</head>
+<body>
+{% include "partials/icones.html" %}
+
+<div class="topo">
+  <a class="topo-marca" href="{% url 'index' %}" aria-label="FluenteMente — página inicial">
+    <img src="{% static 'img/logo-fluentemente.png' %}" width="24" height="24" alt="">
+    <span>FluenteMente</span>
+  </a>
+  <div class="topo-tit"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg> SIMAIS Alfa RN</div>
+  <span class="topo-badge">PRO-ALFA 2026</span>
+</div>
+
+<!-- ══ MENU ══ -->
+<div class="pg ativa" id="pg-menu">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-ic"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg></div>
+    <div class="hero-tit">SIMAIS Alfa RN</div>
+    <div class="hero-sub">Simulado alinhado à Matriz D01–D08 · PRO-ALFA RN · SEEC/RN 2026</div>
+  </div>
+
+  <div class="tabs-menu">
+    <button class="tab on" onclick="abaMenu('simulado',this)"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg> Simulado</button>
+    <button class="tab" onclick="abaMenu('treino',this)"><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg> Treino</button>
+    <button class="tab" onclick="abaMenu('historico',this)"><svg class="icon" aria-hidden="true"><use href="#i-relatorio"/></svg> Histórico</button>
+  </div>
+
+  <!-- ABA SIMULADO -->
+  <div id="aba-simulado">
+    <div class="card">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-config"/></svg> Configurar simulado</h3>
+      <div class="campo">
+        <label>Nome do estudante</label>
+        <input type="text" id="cfg-nome" placeholder="Nome completo">
+      </div>
+      <div class="campo">
+        <label>Ano escolar</label>
+        <select id="cfg-ano">
+          <option value="1">1º Ano do Ensino Fundamental</option>
+          <option value="2">2º Ano do Ensino Fundamental</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Quantidade de questões</label>
+        <select id="cfg-qtd">
+          <option value="10">10 questões — avaliação rápida</option>
+          <option value="18" selected>18 questões — simulado completo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Modo</label>
+        <div class="modos">
+          <div class="modo-btn sel" id="modo-sim" onclick="selModo('sim')">
+            <div class="modo-btn-ic"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg></div>
+            <div class="modo-btn-nome">Simulado</div>
+            <div class="modo-btn-desc">Avaliação completa</div>
+          </div>
+          <div class="modo-btn" id="modo-com" onclick="selModo('com')">
+            <div class="modo-btn-ic"><svg class="icon" aria-hidden="true"><use href="#i-ideia"/></svg></div>
+            <div class="modo-btn-nome">Comentado</div>
+            <div class="modo-btn-desc">Com gabarito explicado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Descritores D01–D08 da Matriz SIMAIS Alfa. Para 1º ano: foco em D01, D02 e D03.</div>
+    <button class="btn-p" onclick="iniciarSimulado()"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Iniciar Simulado</button>
+  </div>
+
+  <!-- ABA TREINO -->
+  <div id="aba-treino" style="display:none">
+    <div class="card">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg> Treino por descritor</h3>
+      <div class="campo">
+        <label>Estudante</label>
+        <input type="text" id="tr-nome" placeholder="Nome completo">
+      </div>
+      <div class="campo">
+        <label>Ano escolar</label>
+        <select id="tr-ano">
+          <option value="1">1º Ano</option>
+          <option value="2">2º Ano</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Escolha o descritor para treinar</label>
+        <div class="d-grid" id="d-grid"></div>
+      </div>
+    </div>
+    <button class="btn-p" onclick="iniciarTreino()"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Iniciar Treino</button>
+  </div>
+
+  <!-- ABA HISTÓRICO -->
+  <div id="aba-historico" style="display:none">
+    <div id="hist-lista"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ JOGO ══ -->
+<div class="pg" id="pg-jogo" style="display:none;flex-direction:column">
+  <div class="prog-wrap">
+    <div class="prog-info">
+      <span>Questão <span id="q-num">1</span> de <span id="q-tot">18</span></span>
+      <span id="q-placar">Acertos 0 · Erros 0</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="q-prog" style="width:0%"></div></div>
+  </div>
+  <div class="q-body">
+    <div id="q-conteudo"></div>
+    <div class="fb-box" id="q-fb"></div>
+    <div class="gabarito" id="q-gabarito">
+      <div class="gabarito-tit"><svg class="icon" aria-hidden="true"><use href="#i-ideia"/></svg> Gabarito comentado</div>
+      <div class="gabarito-txt" id="q-gabarito-txt"></div>
+      <span class="gabarito-d" id="q-gabarito-d"></span>
+    </div>
+    <button class="btn-prox" id="btn-prox" onclick="proxima()">Próxima →</button>
+  </div>
+</div>
+
+<!-- ══ RESULTADO ══ -->
+<div class="pg" id="pg-resultado" style="display:none">
+<div class="wrap">
+  <div class="res-hero">
+    <div class="res-ic" id="r-ic"><svg class="icon" aria-hidden="true"><use href="#i-trofeu"/></svg></div>
+    <div class="res-perfil" id="r-perfil"></div>
+    <div class="res-sub" id="r-sub"></div>
+  </div>
+  <div class="res-stats">
+    <div class="stat"><div class="stat-n" style="color:#22C55E" id="r-ac">0</div><div class="stat-l">Acertos</div></div>
+    <div class="stat"><div class="stat-n" style="color:#EF4444" id="r-er">0</div><div class="stat-l">Erros</div></div>
+    <div class="stat"><div class="stat-n" style="color:color-mix(in srgb, #1E3A5F var(--ink-mix), var(--color-text-primary))" id="r-pct">0%</div><div class="stat-l">Aproveit.</div></div>
+  </div>
+  <div class="sec-tit">Desempenho por Descritor</div>
+  <div class="d-items" id="r-descritores"></div>
+  <div class="sec-tit">Metas PRO-ALFA RN</div>
+  <div class="meta-box" id="r-metas"></div>
+  <div class="sec-tit">Relatório Clínico</div>
+  <div class="rel-box" id="r-rel"></div>
+  <button class="btn-p" onclick="exportarPDF()" style="margin-bottom:8px"><svg class="icon" aria-hidden="true"><use href="#i-imprimir"/></svg> Exportar PDF</button>
+  <button class="btn-p" onclick="iniciarSimulado()" style="margin-bottom:8px"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Novo Simulado</button>
+  <button class="btn-s" onclick="irMenu()"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Menu</button>
+</div>
+</div>
+
+<!-- ══ HISTÓRICO DETALHE ══ -->
+<div class="pg" id="pg-hist">
+<div class="wrap">
+  <div style="margin-bottom:14px">
+    <button class="btn-s" onclick="ir('pg-menu')" style="width:auto;padding:8px 16px"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Voltar</button>
+  </div>
+  <div class="sec-tit"><svg class="icon" aria-hidden="true"><use href="#i-relatorio"/></svg> Histórico de Simulados</div>
+  <div id="hist-detalhe"></div>
+  <button class="btn-s" onclick="limparHistorico()" style="margin-top:14px;color:#EF4444;border-color:#FCA5A5"><svg class="icon" aria-hidden="true"><use href="#i-lixeira"/></svg> Limpar histórico</button>
+</div>
+</div>
+
+<!-- ══ PDF ══ -->
+<div id="pg-pdf">
+  <div style="text-align:center;border-bottom:2px solid #1E3A5F;padding-bottom:12px;margin-bottom:16px">
+    <div style="font-size:1.2rem;font-weight:700;color:color-mix(in srgb, #1E3A5F var(--ink-mix), var(--color-text-primary))">SIMAIS Alfa RN — Relatório Clínico</div>
+    <div style="font-size:.8rem;color:var(--color-text-secondary)">FluenteMente · PRO-ALFA RN · SEEC/RN 2026</div>
+  </div>
+  <div id="pdf-conteudo"></div>
+</div>
+
+<script src="{% static 'js/simais.js' %}?v=2"></script>
+{% include "partials/tema_fim.html" %}
+</body>
+</html>

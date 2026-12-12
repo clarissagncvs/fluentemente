@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de Fluência | FluenteMente</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="{% static 'css/checklist.css' %}?v=4">
+{% include "partials/tema_head.html" %}
+</head>
+<body>
+{% include "partials/icones.html" %}
+
+<div class="header">
+  <a class="header-marca" href="{% url 'index' %}" aria-label="FluenteMente — página inicial">
+    <img src="{% static 'img/logo-fluentemente.png' %}" width="28" height="28" alt="">
+    <span>FluenteMente</span>
+  </a>
+  <span class="header-titulo">Checklist de Fluência</span>
+  <span class="header-sub">Para professores · 1º ao 3º ano</span>
+</div>
+
+<div class="hero">
+  <h1><svg class="icon hero-ic" aria-hidden="true"><use href="#i-checklist"/></svg> Checklist de Fluência Leitora</h1>
+  <p>Rastreio por observação · Pontuação automática · Geração de PDF</p>
+</div>
+
+<!-- ABAS ANO -->
+<div class="anos-tabs">
+  <div class="ano-tab ativo" onclick="trocarAno('1',this)">1º ano</div>
+  <div class="ano-tab" onclick="trocarAno('2',this)">2º ano</div>
+  <div class="ano-tab" onclick="trocarAno('3',this)">3º ano</div>
+</div>
+
+<div class="container">
+
+  <!-- IDENTIFICAÇÃO -->
+  <div class="card">
+    <div class="card-titulo"><span class="card-ic"><svg class="icon" aria-hidden="true"><use href="#i-usuario"/></svg></span> Identificação</div>
+    <div class="form-grid full">
+      <div><label>Nome do aluno</label><input type="text" id="nome" placeholder="Nome completo"></div>
+    </div>
+    <div class="form-grid" style="margin-top:10px">
+      <div><label>Ano escolar / Turma</label><input type="text" id="turma" placeholder="Ex: 1º ano A"></div>
+      <div><label>Professor(a)</label><input type="text" id="professor" placeholder="Nome do professor"></div>
+      <div><label>Data</label><input type="date" id="data"></div>
+      <div><label>Sessões observadas</label><input type="number" id="sessoes" placeholder="Ex: 4" min="1"></div>
+    </div>
+  </div>
+
+  <!-- META DO ANO -->
+  <div class="card" id="card-meta">
+    <div class="card-titulo"><span class="card-ic"><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg></span> Meta esperada — <span id="meta-ano-label">1º ano</span></div>
+    <p id="meta-texto" style="font-size:.82rem;color:var(--muted);line-height:1.55;"></p>
+    <p style="font-size:.72rem;color:var(--muted);margin-top:8px;" id="meta-bncc"></p>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco" id="bloco-1">
+    <div class="bloco-header" onclick="toggleBloco('bloco-1')">
+      <div class="bloco-header-esq">
+        <span class="bloco-icone"><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg></span>
+        <div>
+          <div class="bloco-nome">Bloco 1 — Acurácia</div>
+          <div class="bloco-desc">Precisão na leitura · palavras e letras</div>
+        </div>
+      </div>
+      <div class="semaforo" id="sem-1"></div>
+    </div>
+    <div class="bloco-body" id="body-bloco-1">
+      <div id="indicadores-1"></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco" id="bloco-2">
+    <div class="bloco-header" onclick="toggleBloco('bloco-2')">
+      <div class="bloco-header-esq">
+        <span class="bloco-icone"><svg class="icon" aria-hidden="true"><use href="#i-raio"/></svg></span>
+        <div>
+          <div class="bloco-nome">Bloco 2 — Velocidade</div>
+          <div class="bloco-desc">Automaticidade · ritmo de leitura</div>
+        </div>
+      </div>
+      <div class="semaforo" id="sem-2"></div>
+    </div>
+    <div class="bloco-body" id="body-bloco-2">
+      <div id="indicadores-2"></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco" id="bloco-3">
+    <div class="bloco-header" onclick="toggleBloco('bloco-3')">
+      <div class="bloco-header-esq">
+        <span class="bloco-icone"><svg class="icon" aria-hidden="true"><use href="#i-sons"/></svg></span>
+        <div>
+          <div class="bloco-nome">Bloco 3 — Prosódia</div>
+          <div class="bloco-desc">Expressividade · entonação · ritmo</div>
+        </div>
+      </div>
+      <div class="semaforo" id="sem-3"></div>
+    </div>
+    <div class="bloco-body" id="body-bloco-3">
+      <div id="indicadores-3"></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="bloco" id="bloco-4">
+    <div class="bloco-header" onclick="toggleBloco('bloco-4')">
+      <div class="bloco-header-esq">
+        <span class="bloco-icone"><svg class="icon" aria-hidden="true"><use href="#i-leitura"/></svg></span>
+        <div>
+          <div class="bloco-nome">Bloco 4 — Compreensão</div>
+          <div class="bloco-desc">Entendimento e construção de sentido</div>
+        </div>
+      </div>
+      <div class="semaforo" id="sem-4"></div>
+    </div>
+    <div class="bloco-body" id="body-bloco-4">
+      <div id="indicadores-4"></div>
+    </div>
+  </div>
+
+  <!-- PCM -->
+  <div class="card">
+    <div class="card-titulo"><span class="card-ic"><svg class="icon" aria-hidden="true"><use href="#i-relogio"/></svg></span> Registro de PCM</div>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:12px;">Leitura oral cronometrada · 1 minuto · texto calibrado para o ano</p>
+    <div class="pcm-grid">
+      <div class="pcm-item"><label>Data</label><input type="date" id="pcm-data1"></div>
+      <div class="pcm-item"><label>Total lido</label><input type="number" id="pcm-lido1" placeholder="palavras"></div>
+      <div class="pcm-item"><label>Erros</label><input type="number" id="pcm-erros1" placeholder="0"></div>
+    </div>
+    <div class="pcm-grid" style="margin-top:8px">
+      <div class="pcm-item"><label>Data 2</label><input type="date" id="pcm-data2"></div>
+      <div class="pcm-item"><label>Total lido</label><input type="number" id="pcm-lido2" placeholder="palavras"></div>
+      <div class="pcm-item"><label>Erros</label><input type="number" id="pcm-erros2" placeholder="0"></div>
+    </div>
+    <div class="pcm-grid" style="margin-top:8px">
+      <div class="pcm-item"><label>Data 3</label><input type="date" id="pcm-data3"></div>
+      <div class="pcm-item"><label>Total lido</label><input type="number" id="pcm-lido3" placeholder="palavras"></div>
+      <div class="pcm-item"><label>Erros</label><input type="number" id="pcm-erros3" placeholder="0"></div>
+    </div>
+    <p id="pcm-meta-texto" style="font-size:.72rem;color:var(--muted);margin-top:10px;"></p>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="resultado" id="painel-resultado">
+    <h3><svg class="icon" aria-hidden="true"><use href="#i-relatorio"/></svg> Resultado por Bloco</h3>
+    <div class="res-blocos">
+      <div class="res-bloco">
+        <div class="res-bloco-nome"><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg> Acurácia</div>
+        <div class="res-bloco-pts" id="pts-1">—</div>
+        <div class="res-bloco-nivel" id="niv-1">—</div>
+      </div>
+      <div class="res-bloco">
+        <div class="res-bloco-nome"><svg class="icon" aria-hidden="true"><use href="#i-raio"/></svg> Velocidade</div>
+        <div class="res-bloco-pts" id="pts-2">—</div>
+        <div class="res-bloco-nivel" id="niv-2">—</div>
+      </div>
+      <div class="res-bloco">
+        <div class="res-bloco-nome"><svg class="icon" aria-hidden="true"><use href="#i-sons"/></svg> Prosódia</div>
+        <div class="res-bloco-pts" id="pts-3">—</div>
+        <div class="res-bloco-nivel" id="niv-3">—</div>
+      </div>
+      <div class="res-bloco">
+        <div class="res-bloco-nome"><svg class="icon" aria-hidden="true"><use href="#i-leitura"/></svg> Compreensão</div>
+        <div class="res-bloco-pts" id="pts-4">—</div>
+        <div class="res-bloco-nivel" id="niv-4">—</div>
+      </div>
+    </div>
+    <div class="res-total">
+      <div class="res-total-label">Pontuação total</div>
+      <div class="res-total-pts" id="pts-total">—</div>
+      <div class="res-total-texto" id="texto-total">Preencha os blocos para ver o resultado</div>
+    </div>
+  </div>
+
+  <!-- OBSERVAÇÕES -->
+  <div class="card">
+    <div class="card-titulo"><span class="card-ic"><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></span> Observações do profissional</div>
+    <textarea id="obs" placeholder="Anotações qualitativas sobre a leitura do aluno..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo"><span class="card-ic"><svg class="icon" aria-hidden="true"><use href="#i-ideia"/></svg></span> Hipótese e encaminhamento</div>
+    <div style="margin-bottom:10px">
+      <label>Hipótese inicial</label>
+      <input type="text" id="hipotese" placeholder="Ex: Indícios de dislexia — encaminhar para avaliação psicopedagógica">
+    </div>
+    <div>
+      <label>Encaminhamento sugerido</label>
+      <textarea id="encaminhamento" placeholder="Ex: Avaliação psicopedagógica formal, orientação à família, intervenção fônica..." style="min-height:60px"></textarea>
+    </div>
+  </div>
+
+  <!-- BOTÕES -->
+  <div class="btns">
+    <button class="btn btn-primary" onclick="calcular()"><svg class="icon" aria-hidden="true"><use href="#i-relatorio"/></svg> Calcular resultado</button>
+    <button class="btn btn-gold" onclick="gerarPDF()"><svg class="icon" aria-hidden="true"><use href="#i-imprimir"/></svg> Gerar PDF</button>
+    <button class="btn btn-outline" onclick="limpar()"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Limpar</button>
+  </div>
+
+  <div class="nota">
+    Ivete Barra · Psicopedagoga Clínica · CER Felipe Guerra/RN<br>
+    Instrumento baseado na BNCC e PNA/MEC 2019 · Não substitui avaliação psicopedagógica formal
+  </div>
+
+</div>
+
+<script src="{% static 'js/checklist.js' %}"></script>
+{% include "partials/tema_fim.html" %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% load static %}
+{% comment %}
+  Robozinho assistente das páginas de atividade.
+  Coloque logo antes de </body>.
+  O cenário decorativo (sol, nuvens, grama, flores) foi REMOVIDO conforme requisitos.
+  Apenas a página de login mantém o cenário decorativo.
+{% endcomment %}
+
+<div class="assistente-atividade">
+  {% include "partials/robo.html" %}
+</div>
+
+{% if registro_config %}{{ registro_config|json_script:"registro-config" }}{% endif %}
+<script src="{% static 'js/robo.js' %}?v=18"></script>
+<script src="{% static 'js/robo-atividades.js' %}?v=3"></script>
+{% if registro_config %}<script src="{% static 'js/registro-atividade.js' %}?v=2"></script>{% endif %}

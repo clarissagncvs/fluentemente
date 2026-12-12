@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Aprender pode ser divertido{% endblock %}
+{% block saudacao %}Oi! O que vamos aprender hoje?{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/inicio.css' %}?v=10">{% endblock %}
+
+{% block topo_busca %}
+<label class="search-box">
+  <span class="sr-only">Buscar atividade</span>
+  <input id="busca-atividades" type="search" placeholder="Buscar atividade..." autocomplete="off">
+  <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-busca"/></svg>
+</label>
+{% endblock %}
+
+{% block menu_topo %}
+<div class="side-group" role="group" aria-labelledby="sg-pagina">
+<span class="side-group-label" id="sg-pagina">Nesta página</span>
+<a class="side-link active" data-color="blue" href="#inicio" title="Início" aria-current="location"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-inicio"/></svg><span>Início</span></a>
+<a class="side-link" data-color="purple" href="#como-funciona" title="Como funciona"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-ideia"/></svg><span>Como funciona</span></a>
+<a class="side-link" data-color="yellow" href="#atividades" title="Atividades"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-atividades"/></svg><span>Atividades</span></a>
+<a class="side-link" data-color="purple" href="#para-profissionais" title="Profissionais"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-planos"/></svg><span>Profissionais</span></a>
+<a class="side-link" data-color="blue" href="#para-responsaveis" title="Para responsáveis"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-familia"/></svg><span>Para responsáveis</span></a>
+</div>
+{% endblock %}
+
+{% block conteudo %}
+<!-- Hero Section -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-tag">Plataforma de aprendizado</p>
+    <h1 id="hero-title">Aprender a ler pode ser mais fácil e divertido!</h1>
+    <p class="hero-desc">Uma jornada completa para ajudar seu filho a desenvolver a leitura, a escrita e outras habilidades essenciais, com atividades interativas e acompanhadas.</p>
+    <a class="btn btn-primary btn-lg" href="#atividades">Começar agora <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <img class="hero-girl" src="{% static 'img/menina-lendo.png' %}" alt="Menina lendo um livro" decoding="async" fetchpriority="high">
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section class="section" id="como-funciona" aria-labelledby="titulo-precisa">
+  <h2 class="section-title" id="titulo-precisa">Tudo que seu filho precisa</h2>
+  <div class="quick-grid">
+    <a class="quick-card" href="{% url 'page' 'leitura_palavras' %}">
+      <span class="quick-icon" aria-hidden="true"><svg class="icon" width="32" height="32"><use href="#i-leitura"/></svg></span>
+      <strong>Leitura</strong>
+    </a>
+    <a class="quick-card" href="#jogos">
+      <span class="quick-icon" aria-hidden="true"><svg class="icon" width="32" height="32"><use href="#i-jogos"/></svg></span>
+      <strong>Jogos</strong>
+    </a>
+    <a class="quick-card" href="{% if user.is_authenticated and not eh_estudante %}{% url 'relatorios_lista' %}{% elif user.is_authenticated %}{% url 'minha_area' %}{% else %}{% url 'cadastro' %}{% endif %}">
+      <span class="quick-icon" aria-hidden="true"><svg class="icon" width="32" height="32"><use href="#i-relatorio"/></svg></span>
+      <strong>Relatórios</strong>
+    </a>
+    <a class="quick-card" href="#para-responsaveis">
+      <span class="quick-icon" aria-hidden="true"><svg class="icon" width="32" height="32"><use href="#i-escudo"/></svg></span>
+      <strong>Segurança</strong>
+    </a>
+  </div>
+</section>
+
+<!-- Para Responsáveis -->
+<section class="info-card" id="para-responsaveis">
+  <svg class="info-icon info-icon-svg" width="90" height="90" aria-hidden="true"><use href="#i-relatorio"/></svg>
+  <div>
+    <h3>Acompanhe a evolução da sua criança</h3>
+    <p>Acompanhe o desempenho e as conquistas de cada etapa. Cada pessoa só vê os alunos que são dela.</p>
+    {% if user.is_authenticated and not eh_estudante %}
+    <a class="btn btn-primary btn-sm" href="{% url 'painel' %}">Acompanhar alunos</a>
+    {% elif not user.is_authenticated %}
+    <a class="btn btn-primary btn-sm" href="{% url 'cadastro' %}">Criar conta</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Para Profissionais -->
+<section class="info-card" id="para-profissionais">
+  <svg class="info-icon info-icon-svg" width="90" height="90" aria-hidden="true"><use href="#i-plano-grande"/></svg>
+  <div>
+    <h3>Para professores e psicopedagogos</h3>
+    <p>Cadastre alunos, aplique avaliações, registre resultados e gere relatórios de acompanhamento.</p>
+    {% if user.is_authenticated and eh_profissional %}
+    <a class="btn btn-secondary btn-sm" href="{% url 'painel' %}">Abrir meu painel</a>
+    {% elif not user.is_authenticated %}
+    <a class="btn btn-secondary btn-sm" href="{% url 'cadastro' %}">Cadastrar-me</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Atividades e Avaliações -->
+<section class="section" id="atividades" aria-labelledby="titulo-atividades">
+  <div class="section-head">
+    <h2 class="section-title" id="titulo-atividades">Atividades e avaliações</h2>
+    <span class="section-count">{% if eh_estudante %}3{% else %}6{% endif %} atividades</span>
+  </div>
+  <div class="cards">
+    {% if not eh_estudante %}
+    <a class="module-card accent-amber" href="{% url 'page' 'fluencia' %}" data-search="fluência leitora leitura ritmo precisão">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-fluencia"/></svg></span>
+      <span class="module-copy"><strong>Fluência Leitora</strong><small>Precisão, ritmo de leitura e acessibilidade.</small></span>
+    </a>
+    {% endif %}
+    <a class="module-card accent-violet" href="{% url 'page' 'vocabulario' %}" data-search="vocabulário palavras nomeação categorização">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-vocabulario"/></svg></span>
+      <span class="module-copy"><strong>Vocabulário</strong><small>Nomeação, categorização e inferência.</small></span>
+    </a>
+    {% if not eh_estudante %}
+    <a class="module-card accent-green" href="{% url 'page' 'escrita' %}" data-search="escrita ortografia ditado">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-escrita"/></svg></span>
+      <span class="module-copy"><strong>Avaliação de Escrita</strong><small>Hipóteses de escrita, ortografia e ditado.</small></span>
+    </a>
+    {% endif %}
+    <a class="module-card accent-blue" href="{% url 'page' 'leitura_palavras' %}" data-search="leitura palavras frases">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-leitura"/></svg></span>
+      <span class="module-copy"><strong>Leitura de Palavras</strong><small>Palavras, frases e habilidades de leitura.</small></span>
+    </a>
+    {% if not eh_estudante %}
+    <a class="module-card accent-teal" href="{% url 'page' 'checklist' %}" data-search="checklist fluência observação habilidades">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-checklist"/></svg></span>
+      <span class="module-copy"><strong>Checklist de Fluência</strong><small>Rastreio por observação e habilidades.</small></span>
+    </a>
+    {% endif %}
+    <a class="module-card accent-indigo" href="{% url 'page' 'simais' %}" data-search="simais alfa simulado treino">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-escola"/></svg></span>
+      <span class="module-copy"><strong>SIMAIS Alfa</strong><small>Simulado e treino alinhados à matriz PRO-ALFA RN.</small></span>
+    </a>
+  </div>
+</section>
+
+<!-- Jogos Cognitivos -->
+<section class="section" id="jogos" aria-labelledby="titulo-jogos">
+  <div class="section-head">
+    <h2 class="section-title" id="titulo-jogos">Jogos cognitivos</h2>
+    <span class="section-count">4 jogos</span>
+  </div>
+  <div class="cards">
+    <a class="module-card accent-violet" href="{% url 'page' 'cf' %}" data-search="consciência fonológica sons sílabas">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-sons"/></svg></span>
+      <span class="module-copy"><strong>Consciência Fonológica</strong><small>Jogos em 8 níveis com referência CONFIAS.</small></span>
+    </a>
+    <a class="module-card accent-teal" href="{% url 'page' 'ran' %}" data-search="ran nomeação rápida">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-raio"/></svg></span>
+      <span class="module-copy"><strong>RAN — Nomeação Rápida</strong><small>Atividades por tema e referências por idade.</small></span>
+    </a>
+    <a class="module-card accent-amber" href="{% url 'page' 'memoria' %}" data-search="memória fonológica memória span">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-memoria"/></svg></span>
+      <span class="module-copy"><strong>Memória Fonológica</strong><small>Exercícios de memória e span crescente.</small></span>
+    </a>
+    <a class="module-card accent-pink" href="{% url 'page' 'tabuada' %}" data-search="matemática operações problemas tabuada">
+      <span class="module-icon"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-matematica"/></svg></span>
+      <span class="module-copy"><strong>Matemática</strong><small>Operações e problemas do 1º ao 5º ano.</small></span>
+    </a>
+  </div>
+  <p class="empty-search" id="empty-search" hidden>Nenhuma atividade encontrada. Tente outro termo.</p>
+</section>
+{% endblock %}
+
+{% block js %}<script src="{% static 'js/inicio.js' %}?v=5"></script>{% endblock %}

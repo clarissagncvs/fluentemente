@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 740" fill="none">
+  <!-- Bolinhas e brilhos de flutuação ao redor do robô (decorativo) -->
+  <g fill="#9bdcf2" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".7" stroke-width="3">
+    <circle cx="70" cy="250" r="16"/>
+    <circle cx="36" cy="330" r="9"/>
+    <circle cx="590" cy="210" r="13"/>
+    <circle cx="610" cy="300" r="7"/>
+  </g>
+  <g fill="#ffd88a" fill-opacity=".9">
+    <path d="M560 120l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/>
+    <path d="M90 140l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/>
+  </g>
+</svg>

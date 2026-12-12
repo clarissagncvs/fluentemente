@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Criar conta{% endblock %}
+{% block saudacao %}Bem-vindo ao FluenteMente!{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}?v=15">{% endblock %}
+{% block topo_busca %}{% endblock %}
+{% block menu_topo %}{% endblock %}
+{% block conteudo %}
+<div class="auth-wrap">
+  <div class="login-wrap larga">
+    <div class="login-card card">
+      <header class="card-head">
+        <h2>Criar conta</h2>
+        <p>Para responsáveis, professores e psicopedagogos.</p>
+      </header>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% for campo in form %}{% include "partials/campo_publico.html" %}{% endfor %}
+        <button class="btn btn-primary btn-lg w-full" type="submit">Criar conta</button>
+      </form>
+      <div class="links"><a href="{% url 'login' %}">Já tenho conta</a></div>
+    </div>
+    {% include "partials/robo_imagem.html" %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consciência Fonológica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/cf.css' %}?v=2">
+{% include "partials/tema_head.html" %}
+</head>
+<body class="cf-page">
+{% include "partials/icones.html" %}
+
+<!-- MENU NÍVEIS -->
+<div class="pg on" id="pg-menu">
+  <div class="topo">
+    <a href="{% url 'index' %}" style="white-space:nowrap"><img src="{% static 'img/logo-fluentemente.png' %}" width="20" height="20" alt="" style="vertical-align:middle;margin-right:4px"> FluenteMente</a>
+    <div class="topo-tit">Consciência Fonológica</div>
+  </div>
+  <div class="body">
+    <div class="card card-intro">
+      <div class="card-label">Baseado no CONFIAS · 8 níveis</div>
+      <div class="card-desc">Selecione o nível para iniciar a avaliação. Cada nível tem 5 questões com registro automático.</div>
+    </div>
+    <div id="lista-niveis"></div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button class="jbk" onclick="irMenu()" aria-label="Voltar ao menu">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-voltar"/></svg>
+    </button>
+    <div class="jinfo">
+      <div class="jnum">Questão <span id="j-num">1</span>/<span id="j-tot">5</span></div>
+      <div class="jplac" id="j-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div id="j-nivel-nome">Nível 1</div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="j-prog" style="width:0%"></div></div>
+  <div class="body">
+    <div id="j-body"></div>
+    <div class="fb" id="j-fb"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="{% url 'index' %}" aria-label="Voltar ao menu principal">← Menu</a>
+    <div class="topo-tit">Resultado</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic" id="r-ic">🏆</div>
+      <div class="res-tit" id="r-tit">Parabéns!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n acertos" id="r-ac">0</div><div class="stat-l">Acertos</div></div>
+        <div class="stat"><div class="stat-n erros" id="r-er">0</div><div class="stat-l">Erros</div></div>
+        <div class="stat"><div class="stat-n porc" id="r-pc">0%</div><div class="stat-l">Aproveit.</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <button class="btn btn-p" onclick="irMenu()">Novo Nível</button>
+      <a class="btn btn-ghost" href="{% url 'index' %}">← Menu Principal</a>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/cf.js' %}"></script>
+{% include "partials/tema_fim.html" %}
+</body>
+</html>

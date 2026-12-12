@@ -1,0 +1,199 @@
+/* ==========================================================================
+   FluenteMente — Layout Compartilhado (Migração para Design System)
+   Este arquivo agora usa os tokens do Design System (tokens.css) para
+   garantir consistência visual com o resto da aplicação.
+   Carregue APÓS tokens.css, temas.css, components.css.
+   ========================================================================== */
+
+/* ---------- 1. Variáveis de Compatibilidade (mapeamento para tokens) ---------- */
+:root {
+  /* Mapeamento das variáveis antigas para os tokens novos */
+  --texto: var(--color-text-primary);
+  --texto-suave: var(--color-text-secondary);
+  --fundo: var(--color-bg-primary);
+  --cartao: var(--color-surface);
+  --topo: var(--color-bg-tertiary);
+  --lateral: var(--color-bg-tertiary);
+  --roxo: var(--color-brand-primary);
+  --roxo-escuro: var(--color-brand-primary-dark);
+  --roxo-icone: var(--color-brand-primary);
+  --amarelo: var(--color-brand-secondary);
+  --amarelo-sombra: var(--color-brand-secondary-dark);
+  --azul-claro: color-mix(in srgb, var(--color-brand-tertiary) 40%, var(--color-surface));
+
+  --altura-topo: var(--header-height);
+  --largura-lateral: var(--sidebar-width);
+}
+
+/* ---------- 2. Main Container ---------- */
+.main-container {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: var(--space-7) clamp(var(--space-4), 3vw, var(--space-9)) var(--space-9);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* ---------- 3. Page Header ---------- */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.page-header h1 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-4xl));
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+
+.page-header p {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+}
+
+.page-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+
+/* ---------- 4. Breadcrumb ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb a:hover { color: var(--color-text-link-hover); }
+.breadcrumb-separator { color: var(--color-text-muted); }
+.breadcrumb-current { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* ---------- 5. Section ---------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.section-count {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- 6. Grid Responsivo para Cards ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+
+@media (max-width: 900px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ---------- 7. Utilitários de Layout ---------- */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-2); }
+.gap-2 { gap: var(--space-3); }
+.gap-3 { gap: var(--space-4); }
+.gap-4 { gap: var(--space-5); }
+.gap-5 { gap: var(--space-6); }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.mt-auto { margin-top: auto; }
+.mb-auto { margin-bottom: auto; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-x-auto { overflow-x: auto; }
+
+.rounded { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+
+.transition { transition: all var(--transition-normal); }
+.transition-fast { transition: all var(--transition-fast); }
+.transition-slow { transition: all var(--transition-slow); }
+
+/* ---------- 8. Responsividade ---------- */
+@media (max-width: 640px) {
+  .main-container { padding: var(--space-5) var(--space-3) var(--space-7); gap: var(--space-5); }
+  .section-title { font-size: var(--font-size-lg); }
+  .page-header h1 { font-size: var(--font-size-2xl); }
+}
+
+/* ---------- 9. Acessibilidade: Redução de Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .module-card,
+  .side-link,
+  .sidebar-toggle .icon {
+    animation: none !important;
+    transition: none !important;
+  }
+  .module-card:hover { transform: none; }
+}
+
+html[data-movimento="reduzido"] .module-card,
+html[data-movimento="reduzido"] .side-link,
+html[data-movimento="reduzido"] .sidebar-toggle .icon {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-movimento="reduzido"] .module-card:hover { transform: none; }
+
+/* ---------- 10. Print ---------- */
+@media print {
+  .topbar, .sidebar, .sidebar-toggle, .assistente, .assistente-atividade, .no-print, .footer, .regua-leitura {
+    display: none !important;
+  }
+  .layout { display: block; }
+  html, body { background: #fff; }
+  [data-tema="escuro"] { --color-bg-primary: #fff; --color-text-primary: #000; }
+}

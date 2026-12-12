@@ -1,0 +1,17 @@
+{% comment %}
+  Tema inicial — carregue no <head>, ANTES dos CSS, para evitar o flash do tema claro.
+  Mantém a mesma chave usada por js/tema.js; o script é mínimo e não depende do DOM.
+{% endcomment %}
+<script>
+  (function () {
+    try {
+      var t = window.localStorage.getItem('fluentemente:tema');
+      if (['claro', 'escuro', 'alto-contraste', 'suave'].indexOf(t) === -1) {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro'
+          : window.matchMedia('(prefers-contrast: more)').matches ? 'alto-contraste'
+          : 'claro';
+      }
+      document.documentElement.setAttribute('data-tema', t);
+    } catch (e) { /* armazenamento indisponível: segue o tema claro */ }
+  })();
+</script>

@@ -1,0 +1,462 @@
+/* ==========================================================================
+   FluenteMente — Consciência Fonológica (estende o Design System)
+   ========================================================================== */
+
+/* ---------- 1. Layout Base ---------- */
+.cf-page {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.cf-page .pg {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.cf-page .pg.on { display: flex; }
+
+/* ---------- 2. Topo / Header ---------- */
+.cf-page .topo {
+  background: var(--color-brand-primary);
+  border-bottom: 4px solid var(--color-brand-secondary);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-brand-primary) 20%, transparent);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.cf-page .topo a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.cf-page .topo-tit {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-inverse);
+  flex: 1;
+  text-align: center;
+}
+
+/* ---------- 3. Corpo ---------- */
+.cf-page .body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4) var(--space-10);
+}
+
+/* ---------- 4. Cards ---------- */
+.cf-page .card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .card-intro {
+  border-left: 4px solid var(--color-brand-primary);
+  background: color-mix(in srgb, var(--color-brand-primary) 8%, var(--color-surface));
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .card-intro .card-label {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-primary-dark);
+  margin-bottom: var(--space-2);
+}
+
+.cf-page .card-intro .card-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ---------- 5. Níveis ---------- */
+.cf-page #lista-niveis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cf-page .nivel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-left: 4px solid var(--color-brand-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cf-page .nivel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-medium);
+}
+
+.cf-page .nivel:active {
+  transform: scale(0.98);
+}
+
+.cf-page .nivel-tit {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.cf-page .nivel-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+  line-height: var(--line-height-normal);
+}
+
+/* ---------- 6. Jogo - Header ---------- */
+.cf-page .jhdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+}
+
+.cf-page .jbk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cf-page .jbk:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.cf-page .jinfo { text-align: center; }
+
+.cf-page .jnum {
+  font-size: var(--font-size-2xs);
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cf-page .jplac {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-inverse);
+}
+
+.cf-page #j-nivel-nome {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-inverse);
+}
+
+/* ---------- 7. Progresso ---------- */
+.cf-page .prog {
+  height: 8px;
+  background: color-mix(in srgb, var(--color-brand-primary) 20%, transparent);
+  border-radius: var(--radius-full);
+  margin: 0 var(--space-4) var(--space-4);
+  overflow: hidden;
+}
+
+.cf-page .prog-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  transition: width var(--transition-slower) var(--ease-out-back);
+}
+
+/* ---------- 8. Questão ---------- */
+.cf-page .pcard {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-primary) 12%, var(--color-surface)),
+    color-mix(in srgb, var(--color-brand-primary) 8%, var(--color-surface)));
+  border: 2px solid color-mix(in srgb, var(--color-brand-primary) 30%, transparent);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .pbadge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+}
+
+.cf-page .ptext {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-snug);
+}
+
+/* ---------- 9. Opções ---------- */
+.cf-page .ops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .op {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border-medium);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 0 var(--color-border-light);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.cf-page .op:hover {
+  border-color: var(--color-brand-primary-light);
+}
+
+.cf-page .op:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-border-light);
+}
+
+.cf-page .op.certa {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  box-shadow: 0 4px 0 var(--color-success);
+}
+
+.cf-page .op.errada {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  box-shadow: 0 4px 0 var(--color-error);
+}
+
+/* ---------- 10. Feedback ---------- */
+.cf-page .fb {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-3);
+  display: none;
+}
+
+.cf-page .fb.ok {
+  display: block;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 2px solid var(--color-success-border);
+}
+
+.cf-page .fb.err {
+  display: block;
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 2px solid var(--color-error-border);
+}
+
+/* ---------- 11. Botões ---------- */
+.cf-page .btn {
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  border: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--color-brand-primary-dark);
+  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cf-page .btn-p {
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-dark));
+  color: var(--color-text-inverse);
+}
+
+.cf-page .btn-p:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 5px 0 var(--color-brand-primary-dark);
+}
+
+.cf-page .btn-p:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--color-brand-primary-dark);
+}
+
+.cf-page .btn-ghost {
+  display: inline-block;
+  width: auto;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-medium);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  margin-top: var(--space-3);
+}
+
+.cf-page .btn-ghost:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+/* ---------- 12. Resultado ---------- */
+.cf-page .res {
+  text-align: center;
+  padding: var(--space-5) 0;
+}
+
+.cf-page .res-ic {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-3);
+}
+
+.cf-page .res-tit {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.cf-page .res-sub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.cf-page .stat {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.cf-page .stat-n {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.cf-page .stat-n.acertos { color: var(--color-success); }
+.cf-page .stat-n.erros { color: var(--color-error); }
+.cf-page .stat-n.porc { color: var(--color-brand-primary); }
+
+.cf-page .stat-l {
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-1);
+}
+
+.cf-page .ia {
+  background: color-mix(in srgb, var(--color-brand-primary) 10%, var(--color-surface));
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-primary-dark);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-3);
+  text-align: left;
+}
+
+/* ---------- 13. Responsivo ---------- */
+@media (max-width: 520px) {
+  .cf-page .ops { grid-template-columns: 1fr; }
+  .cf-page .op { min-height: 64px; font-size: var(--font-size-base); }
+  .cf-page .ptext { font-size: clamp(1.25rem, 6vw, 1.75rem); }
+}
+
+@media (max-width: 480px) {
+  .cf-page .topo { padding: var(--space-2) var(--space-3); }
+  .cf-page .topo-tit { font-size: var(--font-size-base); }
+  .cf-page .topo a { font-size: var(--font-size-2xs); }
+  .cf-page .body { padding: var(--space-4) var(--space-3) var(--space-8); }
+  .cf-page .stats { grid-template-columns: 1fr; }
+}
+
+/* ---------- 14. Acessibilidade: Redução de Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cf-page .nivel,
+  .cf-page .op,
+  .cf-page .prog-fill,
+  .cf-page .btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cf-page .nivel:hover { transform: none; }
+  .cf-page .op:active { transform: none; }
+  .cf-page .btn-p:hover { transform: none; }
+  .cf-page .btn-p:active { transform: none; }
+}
+
+html[data-movimento="reduzido"] .cf-page .nivel,
+html[data-movimento="reduzido"] .cf-page .op,
+html[data-movimento="reduzido"] .cf-page .prog-fill,
+html[data-movimento="reduzido"] .cf-page .btn {
+  animation: none !important;
+  transition: none !important;
+}

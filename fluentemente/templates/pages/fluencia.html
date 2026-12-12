@@ -1,0 +1,428 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluência Leitora | FluenteMente</title>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/opendyslexic">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/fluencia.css' %}?v=3">
+{% include "partials/tema_head.html" %}
+</head>
+<body>
+{% include "partials/icones.html" %}
+
+<div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--color-surface);border-bottom:1px solid var(--color-border-medium);flex-wrap:wrap;">
+  <span style="font-size:.72rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.1em">Modo de leitura:</span>
+  <button class="btn-tdah" id="btn-tdah" onclick="toggleTDAH()" title="Ativa modo TDAH — blocos curtos e reforço frequente">
+    <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-raio"/></svg> TDAH
+  </button>
+  <span class="tdah-badge">✓ Blocos 5min · Reforço visual · Pausa programada</span>
+  <button class="btn-dislexia" id="btn-dislexia" onclick="toggleDislexia()" title="Ativa fonte e espaçamento para dislexia">
+    <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-leitura"/></svg> Dislexia
+  </button>
+  <span class="dislexia-badge">✓ Fonte OpenDyslexic · Espaçamento ampliado · Cronômetro oculto</span>
+</div>
+
+<div style="background:#6C63FF;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100"><a href="{% url 'index' %}" style="color:rgba(255,255,255,.85);font-size:.8rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:4px"><img src="{% static 'img/logo-fluentemente.png' %}" width="20" height="20" alt=""> FluenteMente</a><div style="display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--font-family-base);font-size:.9rem;font-weight:700;color:white;flex:1;text-align:center"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-fluencia"/></svg> Avaliação de Fluência</div></div>
+
+
+<header>
+  <div class="header-left">
+    <h1>Fluência Leitora</h1>
+    <span>Ivete Barra · Psicopedagogia · BNCC</span>
+  </div>
+  <div class="header-btns">
+    <button class="hbtn" onclick="exportarPDF()"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-imprimir"/></svg> PDF</button>
+    <button class="hbtn" onclick="exportarJSON()"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-download"/></svg> JSON</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('registro')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-checklist"/></svg><span>Registro</span></button>
+  <button class="tab-btn" onclick="switchTab('textos')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-leitura"/></svg><span>Textos</span></button>
+  <button class="tab-btn" onclick="switchTab('historico')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-relogio"/></svg><span>Histórico</span></button>
+  <button class="tab-btn" onclick="switchTab('painel')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-painel"/></svg><span>Painel</span></button>
+  <button class="tab-btn" onclick="switchTab('bncc')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-estrela"/></svg><span>BNCC</span></button>
+  <button class="tab-btn" onclick="switchTab('referencias')"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-info"/></svg><span>Referências</span></button>
+</div>
+
+<main>
+
+<!-- ===== REGISTRO ===== -->
+<div id="tab-registro" class="section active">
+
+  <!-- Print header -->
+  <div class="pdf-header-print">
+    <div>
+      <div style="font-family:var(--font-family-base);font-size:1.3rem;color:color-mix(in srgb, #8B3E22 var(--ink-mix), var(--color-text-primary));font-weight:600">Relatório de Avaliação de Fluência Leitora</div>
+      <div style="font-size:.74rem;color:#9C7B6E">Ivete Barra · Psicopedagogia Clínica · Alinhado à BNCC</div>
+    </div>
+    <div style="font-size:.74rem;color:#9C7B6E" id="pdf-data-print"></div>
+  </div>
+
+  <div class="card" id="form-paciente-card">
+    <div class="card-title">Nova Avaliação</div>
+    <div class="card-sub">Dados da criança</div>
+    <label>Nome do paciente</label>
+    <input type="text" id="r-nome" placeholder="Nome completo" list="lista-pacientes">
+    <datalist id="lista-pacientes"></datalist>
+    <div class="form-row">
+      <div>
+        <label>Idade</label>
+        <select id="r-idade">
+          <option value="">Selecione...</option>
+          <option value="6">6 anos</option><option value="7">7 anos</option>
+          <option value="8">8 anos</option><option value="9">9 anos</option>
+          <option value="10">10 anos</option><option value="11">11 anos</option>
+          <option value="12">12 anos</option>
+        </select>
+      </div>
+      <div>
+        <label>Ano escolar</label>
+        <select id="r-serie" onchange="atualizarBnccPreview()">
+          <option value="">Selecione...</option>
+          <option value="1ano">1º ano EF</option><option value="2ano">2º ano EF</option>
+          <option value="3ano">3º ano EF</option><option value="4ano">4º ano EF</option>
+          <option value="5ano">5º ano EF</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div><label>Data</label><input type="date" id="r-data"></div>
+      <div>
+        <label>Tipo de texto</label>
+        <select id="r-tipo">
+          <option value="narrativo">Narrativo</option>
+          <option value="informativo">Informativo/Expositivo</option>
+          <option value="instrucional">Instrucional</option>
+          <option value="poetico">Poético</option>
+        </select>
+      </div>
+    </div>
+    <!-- BNCC preview por série -->
+    <div id="bncc-preview-reg" style="display:none">
+      <div style="background:var(--bncc-blue-light);border:1px solid color-mix(in srgb, #b8d5f0 var(--tint-mix), var(--color-surface));border-radius:9px;padding:10px 12px;">
+        <div style="display:flex;align-items:center;gap:5px;font-size:.66rem;color:var(--bncc-blue);text-transform:uppercase;letter-spacing:.09em;font-weight:600;margin-bottom:5px;"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-estrela"/></svg> Habilidades BNCC desta série</div>
+        <div id="bncc-preview-habs" class="bncc-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Texto selecionado -->
+  <div id="textoSelecionadoDisplay" style="display:none">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+        <div class="card-title" id="texto-sel-titulo"></div>
+        <button class="btn btn-sm btn-outline pdf-no-print" onclick="trocarTexto()" style="width:auto">Trocar</button>
+      </div>
+      <div class="card-sub" id="texto-sel-meta"></div>
+      <div class="bncc-tags" id="texto-sel-bncc" style="margin-bottom:10px"></div>
+      <div class="texto-corpo" id="texto-corpo-interativo"></div>
+      <div class="pw-count" id="texto-pw-count"></div>
+      <p class="pdf-no-print" style="display:flex;align-items:center;gap:5px;font-size:.67rem;color:var(--text-light);margin-top:6px"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-lampada"/></svg> Toque em uma palavra para marcar como erro</p>
+    </div>
+  </div>
+
+  <!-- Seletor inline de texto -->
+  <div id="textoSeletorInline" class="card">
+    <div class="card-title">Texto para leitura</div>
+    <div class="card-sub">Escolha um texto compatível com o ano escolar</div>
+    <div class="filter-row" id="filter-inline">
+      <button class="filter-chip active" onclick="filtrarInline('todos',this)">Todos</button>
+      <button class="filter-chip" onclick="filtrarInline('1',this)">1º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('2',this)">2º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('3',this)">3º ano</button>
+      <button class="filter-chip" onclick="filtrarInline('4-5',this)">4º-5º</button>
+    </div>
+    <div id="textos-inline-list"></div>
+  </div>
+
+  <!-- Cronômetro -->
+  <div class="crono" id="crono-display">
+    <div class="crono-lbl">Tempo de leitura · 1 minuto</div>
+    <div class="crono-time" id="crono-time">01:00</div>
+    <div class="crono-btns">
+      <button class="crono-btn cb-start" id="btn-start" onclick="startCrono()">▶ Iniciar</button>
+      <button class="crono-btn cb-stop" id="btn-pause" onclick="pauseCrono()" style="display:none">⏸ Pausar</button>
+      <button class="crono-btn cb-reset" onclick="resetCrono()">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- Contadores -->
+  <div class="contadores">
+    <div class="cnt-card">
+      <div class="cnt-lbl">Palavras lidas</div>
+      <div class="cnt-num" id="cnt-lidas">0</div>
+      <div class="cnt-btns">
+        <button class="cbtn" onclick="ajustar('l',-1)">−</button>
+        <button class="cbtn plus" onclick="ajustar('l',1)">+</button>
+      </div>
+    </div>
+    <div class="cnt-card">
+      <div class="cnt-lbl">Erros</div>
+      <div class="cnt-num err" id="cnt-erros">0</div>
+      <div class="cnt-btns">
+        <button class="cbtn" onclick="ajustar('e',-1)">−</button>
+        <button class="cbtn plus-e" onclick="ajustar('e',1)">+</button>
+      </div>
+    </div>
+    <div class="cnt-card">
+      <div class="cnt-lbl">PCM correta</div>
+      <div class="cnt-num" id="cnt-pcm" style="color:var(--terracota)">0</div>
+      <div style="font-size:.59rem;color:var(--text-light);margin-top:4px">auto</div>
+    </div>
+  </div>
+  <p id="nota-pcm" style="font-size:.64rem;color:var(--text-light);text-align:center;margin-bottom:12px">PCM = palavras lidas − erros · Você também pode tocar nas palavras do texto para marcar erros</p>
+
+  <!-- RESULTADO -->
+  <div id="resultado-panel" style="display:none">
+    <div class="res-panel">
+      <div class="res-header">
+        <div class="res-pcm-lbl">Palavras Corretas por Minuto</div>
+        <div class="res-pcm-big" id="res-pcm-val">—</div>
+        <div class="nivel-pill" id="res-nivel-pill"></div>
+      </div>
+      <div class="res-body">
+        <div class="res-grid">
+          <div class="res-item"><div class="res-val" id="res-lidas">—</div><div class="res-desc">Lidas</div></div>
+          <div class="res-item"><div class="res-val" id="res-erros" style="color:color-mix(in srgb, #c0392b var(--ink-mix), var(--color-text-primary))">—</div><div class="res-desc">Erros</div></div>
+          <div class="res-item"><div class="res-val" id="res-precisao">—</div><div class="res-desc">Precisão</div></div>
+        </div>
+        <div class="bench-ref">
+          <div class="bench-ref-title" id="bench-ref-title">Referência para a faixa etária</div>
+          <div class="bench-bar-wrap">
+            <div class="bench-zone zone-ab" id="zone-ab"></div>
+            <div class="bench-zone zone-adeq" id="zone-adeq"></div>
+            <div class="bench-zone zone-ac" id="zone-ac"></div>
+            <div class="bench-ind" id="bench-ind"></div>
+          </div>
+          <div class="bench-lbls"><span id="bench-min">0</span><span>Adequado</span><span id="bench-max">+</span></div>
+        </div>
+        <div class="interp-box">
+          <div class="interp-title">Interpretação clínica</div>
+          <div class="interp-text" id="res-interp"></div>
+        </div>
+        <!-- BNCC no resultado -->
+        <div class="bncc-result-box">
+          <div class="bncc-result-title"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-estrela"/></svg> Habilidades BNCC relacionadas</div>
+          <div class="bncc-habilidades" id="res-bncc-habs"></div>
+          <div id="res-bncc-obs" style="font-size:.78rem;color:var(--bncc-blue);margin-top:8px;line-height:1.5;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="erro-titulo"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-alerta"/></svg> Tipos de erro observados</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" id="tipos-erro-wrap">
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-subst">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-troca"/></svg></span>
+          <div><div class="erro-tit">Substituição</div><div class="erro-desc">troca uma palavra por outra</div></div>
+        </label>
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-omiss">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-pular"/></svg></span>
+          <div><div class="erro-tit">Omissão</div><div class="erro-desc">pula palavra ou sílaba</div></div>
+        </label>
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-hesit">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-relogio"/></svg></span>
+          <div><div class="erro-tit">Hesitação</div><div class="erro-desc">pausa &gt;3s antes de ler</div></div>
+        </label>
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-repet">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-repetir"/></svg></span>
+          <div><div class="erro-tit">Repetição</div><div class="erro-desc">relê palavra/trecho</div></div>
+        </label>
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-inver">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-inverter"/></svg></span>
+          <div><div class="erro-tit">Inversão</div><div class="erro-desc">inverte letras/sílabas</div></div>
+        </label>
+        <label class="erro-item">
+          <input type="checkbox" class="erro-check" id="erro-sil">
+          <span class="erro-ic"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-sons"/></svg></span>
+          <div><div class="erro-tit">Silabação</div><div class="erro-desc">leitura sílaba por sílaba</div></div>
+        </label>
+      </div>
+
+      <label>Perfil de leitura</label>
+      <select id="r-perfil-obs" style="width:100%;padding:8px 12px;border-radius:12px;border:2px solid var(--color-border-medium);font-size:.85rem;background:var(--color-surface);margin-bottom:10px">
+        <option value="">Selecione...</option>
+        <option value="Leitura fluente e expressiva">Leitura fluente e expressiva</option>
+        <option value="Leitura adequada com prosódia">Leitura adequada com prosódia</option>
+        <option value="Leitura decodificadora — sem prosódia">Leitura decodificadora — sem prosódia</option>
+        <option value="Leitura silabada">Leitura silabada</option>
+        <option value="Leitura com muitas hesitações">Leitura com muitas hesitações</option>
+        <option value="Não reconhece palavras frequentes">Não reconhece palavras frequentes</option>
+      </select>
+
+      <label>Observações qualitativas</label>
+      <textarea id="r-obs" placeholder="Postura, entonação, autocorreções, motivação, comportamento durante a leitura..."></textarea>
+      <label>Encaminhamentos e objetivos BNCC</label>
+      <textarea id="r-encam" placeholder="Estratégias para próxima sessão alinhadas às habilidades BNCC..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="exportarPDF()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-imprimir"/></svg> Exportar PDF</button>
+        <button class="btn btn-primary" onclick="salvarRegistro()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-salvar"/></svg> Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="btn-calcular-wrap">
+    <button class="btn btn-outline" onclick="calcularResultado()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-relatorio"/></svg> Calcular Resultado</button>
+  </div>
+</div>
+
+<!-- ===== TEXTOS ===== -->
+<div id="tab-textos" class="section">
+  <div class="card" style="padding-bottom:10px;">
+    <div class="card-title">Textos para Avaliação</div>
+    <div class="card-sub">Selecionados com base nos gêneros textuais da BNCC</div>
+    <div class="filter-row" id="filter-main">
+      <button class="filter-chip active" onclick="filtrarMain('todos',this)">Todos</button>
+      <button class="filter-chip" onclick="filtrarMain('1',this)">1º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('2',this)">2º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('3',this)">3º ano</button>
+      <button class="filter-chip" onclick="filtrarMain('4-5',this)">4º–5º ano</button>
+    </div>
+  </div>
+  <div id="textos-main-list"></div>
+</div>
+
+<!-- Modal texto completo -->
+<div class="modal-overlay" id="modal-texto" onclick="fecharModalTexto(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="mt-titulo"></div>
+    <div class="modal-sub" id="mt-meta"></div>
+    <div class="bncc-tags" id="mt-bncc" style="margin-bottom:12px"></div>
+    <div id="mt-corpo" style="font-family:var(--font-family-base);font-size:.92rem;line-height:1.9;color:var(--text-dark);margin-bottom:16px;"></div>
+    <div style="background:var(--bncc-blue-light);border-radius:9px;padding:10px 12px;margin-bottom:14px;" id="mt-bncc-obs"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="usarTextoModal()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-leitura"/></svg> Usar nesta avaliação</button>
+      <button class="btn btn-outline" onclick="document.getElementById('modal-texto').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTÓRICO ===== -->
+<div id="tab-historico" class="section">
+  <div class="search-wrap">
+    <span class="search-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-busca"/></svg></span>
+    <input type="text" placeholder="Buscar paciente..." oninput="filtrarHist(this.value)">
+  </div>
+  <div id="hist-list"><div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhuma avaliação ainda.</div></div></div>
+</div>
+
+<!-- Modal histórico -->
+<div class="modal-overlay" id="modal-hist" onclick="fecharModalHist(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="mh-titulo"></div>
+    <div class="modal-sub" id="mh-sub"></div>
+    <div id="mh-body"></div>
+    <div class="divider"></div>
+    <button class="btn btn-danger btn-sm" onclick="deletarReg()"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-lixeira"/></svg> Excluir</button>
+  </div>
+</div>
+
+<!-- ===== PAINEL ===== -->
+<div id="tab-painel" class="section">
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n" id="st-total">0</div><div class="stat-l">Avaliações</div></div>
+    <div class="stat-box"><div class="stat-n" id="st-pac">0</div><div class="stat-l">Pacientes</div></div>
+    <div class="stat-box"><div class="stat-n" id="st-media">—</div><div class="stat-l">PCM Médio</div></div>
+  </div>
+  <div class="prog-chart">
+    <div class="chart-title"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-relatorio"/></svg> PCM por avaliação (últimas 10)</div>
+    <div class="bars-wrap" id="dash-bars"><div class="empty" style="width:100%;padding:8px"><div class="empty-text" style="font-size:.76rem">Sem dados</div></div></div>
+  </div>
+  <div class="card"><div class="card-sub">Distribuição por nível</div><div id="dist-niveis"></div></div>
+  <div class="card"><div class="card-sub">Pacientes</div><div id="lista-pac-painel"></div></div>
+</div>
+
+<!-- ===== BNCC ===== -->
+<div id="tab-bncc" class="section">
+  <div class="card">
+    <div class="card-title">Fluência Leitora e a BNCC</div>
+    <div class="card-sub">Habilidades por ano escolar · Componente Língua Portuguesa</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;margin-bottom:13px;">
+      A BNCC organiza as habilidades de leitura no eixo <strong>Leitura/Escuta</strong>. A fluência leitora é condição para que o aluno avance da decodificação à compreensão. As habilidades abaixo dialogam diretamente com o que é avaliado neste protocolo.
+    </div>
+    <table class="bncc-table" id="bncc-table-main"></table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Gêneros textuais BNCC</div>
+    <div class="card-sub">Referência para seleção dos textos de avaliação</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;margin-bottom:10px;">A BNCC orienta que os textos trabalhados em sala pertençam a <strong>campos de atuação social</strong> diversos. Os textos deste app foram selecionados para refletir essa diversidade:</div>
+    <div id="generos-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dimensões da Fluência (BNCC)</div>
+    <div class="card-sub">O que observar além da velocidade</div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:.83rem;color:var(--text-mid);line-height:1.6;">
+      <div><strong style="color:var(--terracota-dark)">Precisão</strong> — Decodificação correta das palavras. Relaciona-se com EF01LP02, EF02LP03, EF03LP02.</div>
+      <div><strong style="color:var(--terracota-dark)">Automaticidade</strong> — Velocidade sem esforço consciente. Libera recursos cognitivos para a compreensão.</div>
+      <div><strong style="color:var(--terracota-dark)">Prosódia</strong> — Expressividade, entonação, pausas e ritmo. Relaciona-se com EF02LP04, EF35LP04, EF67LP07.</div>
+      <div><strong style="color:var(--terracota-dark)">Compreensão</strong> — Construção de sentido. Relaciona-se com EF01LP16, EF35LP02, EF67LP28.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REFERÊNCIAS ===== -->
+<div id="tab-referencias" class="section">
+  <div class="card">
+    <div class="card-title">Benchmarks de Fluência</div>
+    <div class="card-sub">PCM · Hasbrouck & Tindal + adaptações brasileiras</div>
+    <table class="bench-table"><thead><tr><th>Série</th><th>Abaixo</th><th>Adequado</th><th>Avançado</th></tr></thead><tbody id="bench-tbody"></tbody></table>
+  </div>
+  <div class="card">
+    <div class="card-title">Como interpretar</div>
+    <div style="font-size:.83rem;color:var(--text-mid);line-height:1.6;">
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">PCM</strong> = palavras lidas − erros em 1 minuto. Principal métrica de fluência.</p>
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">Precisão</strong>: &gt;95% = independente · 90–94% = instrucional · &lt;90% = frustrante.</p>
+      <p style="margin-bottom:9px"><strong style="color:var(--terracota-dark)">Erros a observar</strong>: substituições, omissões, inversões, adições, hesitações &gt;3s, autocorreções.</p>
+      <p><strong style="color:var(--terracota-dark)">Além da velocidade</strong>: prosódia, entonação, pausas, compreensão pós-leitura.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Estratégias por nível</div>
+    <div style="margin-bottom:12px"><div class="nivel-badge nivel-ab" style="margin-bottom:5px">Abaixo</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Leitura com modelo (eco), textos instrucionais, método fônico sistemático, leitura repetida cronometrada, consciência fonológica (BNCC EF01LP02, EF02LP03).</div></div>
+    <div class="divider"></div>
+    <div style="margin-bottom:12px"><div class="nivel-badge nivel-ad" style="margin-bottom:5px">Adequado</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Leitura em pares, textos progressivos, ampliação de vocabulário, leitura extensiva (BNCC EF35LP02, EF35LP04).</div></div>
+    <div class="divider"></div>
+    <div><div class="nivel-badge nivel-ac" style="margin-bottom:5px">Acima</div><div style="font-size:.81rem;color:var(--text-mid);line-height:1.6;margin-top:4px">Foco em compreensão, inferência, leitura crítica, projetos de leitura autônoma (BNCC EF67LP07, EF67LP28).</div></div>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="{% static 'js/fluencia.js' %}"></script>
+
+<!-- BARRA DE BLOCO TDAH -->
+<div class="tdah-barra-wrap" id="tdah-barra-wrap">
+  <div class="tdah-info">
+    <span id="tdah-bloco-info">Bloco 1 de 3 · 5 min</span>
+    <span id="tdah-tempo-info">5:00</span>
+  </div>
+  <div class="tdah-barra"><div class="tdah-barra-fill" id="tdah-fill"></div></div>
+</div>
+
+<!-- PAUSA TDAH -->
+<div class="tdah-pausa-overlay" id="tdah-pausa">
+  <div class="tdah-pausa-ic">⭐</div>
+  <div class="tdah-pausa-tit">Muito bem! Hora de respirar.</div>
+  <div class="tdah-pausa-sub">Você leu por 5 minutos seguidos!<br>Descanse um pouquinho antes de continuar.</div>
+  <div class="tdah-pausa-timer" id="tdah-pausa-timer">0:30</div>
+  <button class="btn-tdah-continuar" onclick="tdahContinuar()">Continuar leitura →</button>
+</div>
+
+{% include "partials/tema_fim.html" %}
+</body>
+</html>

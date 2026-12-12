@@ -17,6 +17,23 @@
 </h1>
 <div class="sub">Plataforma Psicopedagógica · 1º ao 5º ano</div>
 
+<nav class="auth-links" aria-label="Conta">
+  {% if user.is_authenticated %}
+    <span>Olá, {{ user.first_name|default:user.username }}</span>
+    <a href="{% url 'alunos_lista' %}">Alunos</a>
+    <a href="{% url 'avaliacoes_lista' %}">Avaliações</a>
+    <a href="{% url 'jogos_lista' %}">Jogos</a>
+    <a href="{% url 'relatorios_lista' %}">Relatórios</a>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Sair</button>
+    </form>
+  {% else %}
+    <a href="{% url 'login' %}">Entrar</a>
+    <a href="{% url 'cadastro' %}">Criar conta</a>
+  {% endif %}
+</nav>
+
 <div class="secao">Avaliação</div>
 <div class="cards">
   <a class="card" href="{% url 'page' 'fluencia' %}" style="border-color:#F59E0B">

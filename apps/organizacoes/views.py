@@ -1,8 +1,11 @@
 from django.shortcuts import get_object_or_404, render
 
+from apps.contas.permissoes import admin_required
+
 from .models import Organizacao
 
 
+@admin_required
 def lista_organizacoes(request):
     organizacoes = Organizacao.objects.all().order_by("nome")
     return render(
@@ -15,6 +18,7 @@ def lista_organizacoes(request):
     )
 
 
+@admin_required
 def detalhe_organizacao(request, pk):
     organizacao = get_object_or_404(Organizacao, pk=pk)
     return render(

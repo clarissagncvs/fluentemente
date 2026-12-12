@@ -1,0 +1,11 @@
+{% extends "contas/base.html" %}
+{% block title %}Criar conta · FluenteMente{% endblock %}
+{% block content %}
+  <h1>Criar conta</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Criar conta</button>
+  </form>
+  <p class="auth-switch">Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+{% endblock %}

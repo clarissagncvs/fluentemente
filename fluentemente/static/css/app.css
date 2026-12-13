@@ -1,0 +1,255 @@
+/* ==========================================================================
+   FluenteMente — Páginas Internas (Design System)
+   Painel, alunos, avaliações, relatórios, configurações, etc.
+   Usa tokens do Design System para consistência visual.
+   Carregue APÓS tokens.css, temas.css e components.css.
+   ========================================================================== */
+
+/* ---------- 1. Fundo base (a textura de papel vem de temas.css) ---------- */
+html { background-color: var(--color-bg-primary); }
+body { background-color: var(--color-bg-primary); }
+
+/* ---------- 2. Botões - variantes já definidas em temas.css ---------- */
+
+/* ---------- 3. Topbar Ajustes ---------- */
+
+.topbar-user {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.side-user .link-sair {
+  border: 0;
+  background: color-mix(in srgb, var(--color-text-inverse) 20%, transparent);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  transition: background var(--transition-fast);
+}
+
+.side-user .link-sair:hover {
+  background: color-mix(in srgb, var(--color-text-inverse) 35%, transparent);
+}
+
+/* ---------- 4. Formulários - sobrescritas específicas ---------- */
+/* A folga grande à esquerda só serve para o ícone do campo. Sem ícone, o texto
+   começa perto da borda. */
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+  padding-left: var(--space-5);
+  background-color: var(--color-surface);
+}
+.input-wrapper:has(> .icon) input,
+.input-wrapper:has(> .icon) select,
+.input-wrapper:has(> .icon) textarea {
+  padding-left: calc(var(--space-5) + 1.5em + var(--space-2));
+}
+
+/* Select com a seta desenhada uma única vez, sem repetir pelo campo. */
+.input-wrapper select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235d747d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 18px 18px;
+  padding-right: calc(var(--space-5) + 1.4em);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.field input[type="checkbox"] {
+  width: 22px;
+  min-height: 22px;
+  accent-color: var(--color-brand-primary);
+}
+
+/* ---------- 5. Tabelas - sobrescritas específicas ---------- */
+.table td a {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-accent-text);
+}
+.table td a:hover { text-decoration: underline; }
+
+/* ---------- 6. Empty State - definido em temas.css ---------- */
+
+/* ---------- 7. Lista Simples ---------- */
+.lista-simples {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.lista-simples li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border-light);
+  font-size: var(--font-size-sm);
+}
+.lista-simples li:first-child { border-top: 0; }
+.lista-simples small { color: var(--color-text-muted); }
+.lista-simples a.nome {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.lista-simples a.nome:hover { color: var(--color-brand-primary); }
+.lista-simples li { transition: background var(--transition-fast); }
+.lista-simples li:hover { background: var(--color-surface-hover); }
+
+/* ---------- 8. Categoria Bloco (Área do Estudante) ---------- */
+.categoria-bloco { display: flex; flex-direction: column; gap: var(--space-3); }
+.categoria-bloco h2 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.module-card.grande { padding: var(--space-5); }
+.module-card.grande .module-icon { width: 54px; height: 54px; }
+.module-card .selo { margin-left: auto; align-self: flex-start; }
+
+/* ---------- 9. Tags / Etiquetas - sobrescritas ---------- */
+.tag-roxo { background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent); color: var(--color-brand-accent-text); }
+
+/* ---------- 10. Mensagens / Alertas - sobrescritas ---------- */
+.mensagens { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+
+.mensagem {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.mensagem .icon { flex-shrink: 0; margin-top: 2px; }
+.mensagem-content { flex: 1; min-width: 0; }
+
+.mensagem-info { background: var(--color-info-bg); color: var(--color-info); border-color: var(--color-info-border); }
+.mensagem-success { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success-border); }
+.mensagem-error { background: var(--color-error-bg); color: var(--color-error); border-color: var(--color-error-border); }
+.mensagem-warning { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning-border); }
+
+/* ---------- 11. Responsividade ---------- */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duas-colunas { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .progresso-linha { grid-template-columns: 1fr 44px; }
+  .progresso-linha .progress-bar { grid-column: 1 / -1; order: 3; }
+  .table-actions { flex-direction: column; }
+  .stats { grid-template-columns: 1fr; }
+}
+
+/* ---------- 12. Acessibilidade: Redução de Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stat, .module-card, .btn, .side-link, .sidebar-toggle .icon {
+    animation: none !important;
+    transition: none !important;
+  }
+  .stat:hover, .module-card:hover { transform: none; }
+}
+
+html[data-movimento="reduzido"] .stat,
+html[data-movimento="reduzido"] .module-card,
+html[data-movimento="reduzido"] .btn,
+html[data-movimento="reduzido"] .side-link,
+html[data-movimento="reduzido"] .sidebar-toggle .icon {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-movimento="reduzido"] .stat:hover,
+html[data-movimento="reduzido"] .module-card:hover { transform: none; }
+
+/* ---------- 13. Estruturas de Páginas Internas ---------- */
+/* Classes usadas pelos templates e que ainda não tinham estilo próprio. */
+
+.link-form { display: inline-flex; }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Lista de erros que não pertencem a um campo específico */
+.errorlist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.errorlist li {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Sair da conta (fica só em Configurações, fora da topbar) */
+.panel-sair {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.panel-sair .texto-card {
+  text-align: left;
+  color: var(--color-text-secondary);
+  max-width: 46ch;
+}
+.panel-sair .link-form { margin-top: var(--space-1); }
+
+.btn-sair {
+  color: var(--color-error);
+  border-color: var(--color-error-border);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-error-bg);
+}
+.btn-sair:hover:not(:disabled) {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* Célula de ações alinhada à direita na tabela */
+.table .acoes { text-align: right; white-space: nowrap; }
+
+/* Nome em destaque nas tabelas */
+.table td a.nome {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.table td a.nome:hover { color: var(--color-brand-primary); }
+
+/* Texto de lista/estado vazio (tabelas e listas) */
+.vazio {
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+td.vazio { text-align: center; }

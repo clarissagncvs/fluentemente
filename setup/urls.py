@@ -1,0 +1,33 @@
+"""
+URL configuration for setup project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+
+from django.contrib import admin
+from django.urls import include, path
+
+from .views import index, page
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", index, name="index"),
+    path("alunos/", include("apps.alunos.urls")),
+    path("avaliacoes/", include("apps.avaliacoes.urls")),
+    path("contas/", include("apps.contas.urls")),
+    path("jogos/", include("apps.jogos.urls")),
+    path("organizacoes/", include("apps.organizacoes.urls")),
+    path("relatorios/", include("apps.relatorios.urls")),
+    path("<str:template_name>/", page, name="page"),
+]

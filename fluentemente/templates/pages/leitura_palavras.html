@@ -1,0 +1,157 @@
+{% extends "base_atividade.html" %}
+{% load static %}
+
+{% block titulo_atividade %}Leitura de Palavras e Frases{% endblock %}
+{% block saudacao_atividade %}Vamos praticar leitura!{% endblock %}
+
+{% block activity_badge %}Avaliação{% endblock %}
+{% block activity_title %}Leitura de Palavras e Frases{% endblock %}
+
+{% block menu_title %}Escolha o tipo de avaliação{% endblock %}
+{% block menu_desc %}Selecione uma opção abaixo para iniciar a avaliação de leitura alinhada à Matriz CNCA.{% endblock %}
+
+{% block menu_options %}
+<a class="menu-option" href="#" data-modo="palavras_canonicas" style="--option-color: #2563EB;" role="listitem">
+  <span class="menu-option-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-leitura"/></svg></span>
+  <div class="menu-option-content">
+    <strong>Palavras Canônicas (CV)</strong>
+    <small>Sílabas Consoante+Vogal · Base da alfabetização</small>
+  </div>
+  <span class="menu-option-badge">1º-2º Ano</span>
+</a>
+
+<a class="menu-option" href="#" data-modo="palavras_nao_canonicas" style="--option-color: #1D4ED8;" role="listitem">
+  <span class="menu-option-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-leitura"/></svg></span>
+  <div class="menu-option-content">
+    <strong>Palavras Não Canônicas</strong>
+    <small>CVC, CCV, CCVC · Encontros consonantais</small>
+  </div>
+  <span class="menu-option-badge">2º-3º Ano</span>
+</a>
+
+<a class="menu-option" href="#" data-modo="pseudopalavras" style="--option-color: #7C3AED;" role="listitem">
+  <span class="menu-option-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-ideia"/></svg></span>
+  <div class="menu-option-content">
+    <strong>Pseudopalavras</strong>
+    <small>Decodificação fonêmica pura · Diagnóstico</small>
+  </div>
+  <span class="menu-option-badge">Diagnóstico</span>
+</a>
+
+<a class="menu-option" href="#" data-modo="frases" style="--option-color: #059669;" role="listitem">
+  <span class="menu-option-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-escrita"/></svg></span>
+  <div class="menu-option-content">
+    <strong>Leitura de Frases</strong>
+    <small>Estrutura S+V+O progressiva · Fluência</small>
+  </div>
+  <span class="menu-option-badge">2º-5º Ano</span>
+</a>
+
+<a class="menu-option" href="#" data-modo="palavras_complexas" style="--option-color: #D97706;" role="listitem">
+  <span class="menu-option-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-escola"/></svg></span>
+  <div class="menu-option-content">
+    <strong>Palavras Complexas</strong>
+    <small>Polissílabas e vocabulário avançado</small>
+  </div>
+  <span class="menu-option-badge">3º-5º Ano</span>
+</a>
+{% endblock %}
+
+{% block config_fields %}
+<div class="config-fields">
+  <div class="field">
+    <label for="sel-ano">Ano escolar</label>
+    <div class="input-wrapper">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-escola"/></svg>
+      <select id="sel-ano" aria-required="true">
+        <option value="1">1º Ano</option>
+        <option value="2">2º Ano</option>
+        <option value="3" selected>3º Ano</option>
+        <option value="4">4º Ano</option>
+        <option value="5">5º Ano</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="sel-qtd">Quantidade de itens</label>
+    <div class="input-wrapper">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-mais"/></svg>
+      <select id="sel-qtd" aria-required="true">
+        <option value="10">10 itens</option>
+        <option value="20" selected>20 itens</option>
+        <option value="30">30 itens</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="sel-tempo">Tempo limite por item (segundos)</label>
+    <div class="input-wrapper">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-sino"/></svg>
+      <select id="sel-tempo" aria-required="true">
+        <option value="0">Sem limite</option>
+        <option value="5">5 segundos</option>
+        <option value="10" selected>10 segundos</option>
+        <option value="15">15 segundos</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="sel-fonte">Fonte de exibição</label>
+    <div class="input-wrapper">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-editar"/></svg>
+      <select id="sel-fonte" aria-required="true">
+        <option value="fredoka" selected>DM Sans (padrão do sistema)</option>
+        <option value="lexend">Lexend (acessibilidade)</option>
+        <option value="dm-sans">DM Sans</option>
+      </select>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block game_content %}
+<div class="item-card" id="item-card" role="region" aria-label="Item atual" aria-live="polite">
+  <span class="item-badge" id="item-badge">Palavra</span>
+  <p class="item-instruction" id="item-instruction">Leia a palavra em voz alta</p>
+  <div class="item-content" id="item-content" aria-label="Palavra para leitura"></div>
+  <p class="item-syllables" id="item-syllables" aria-hidden="true"></p>
+  <p class="item-hint" id="item-hint" aria-hidden="true"></p>
+
+  <p class="registro-titulo">Como o aluno leu?</p>
+  <div class="registro-grid" id="registro-grid" role="radiogroup" aria-label="Registro clínico">
+    <button type="button" class="reg-btn reg-certo" data-valor="certo" role="radio" aria-checked="false" tabindex="0">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+      <span>Correto</span>
+    </button>
+    <button type="button" class="reg-btn reg-hesitou" data-valor="hesitou" role="radio" aria-checked="false" tabindex="0">
+      <svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg>
+      <span>Hesitou</span>
+    </button>
+    <button type="button" class="reg-btn reg-errou" data-valor="errou" role="radio" aria-checked="false" tabindex="0">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      <span>Errou</span>
+    </button>
+    <button type="button" class="reg-btn reg-skip" data-valor="skip" role="radio" aria-checked="false" tabindex="0">
+      <svg class="icon" aria-hidden="true"><use href="#i-chevron-direita"/></svg>
+      <span>Pular</span>
+    </button>
+  </div>
+  <button type="button" class="btn-proximo" id="btn-proximo" disabled>
+    Próximo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-seta"/></svg>
+  </button>
+</div>
+{% endblock %}
+
+{% block registro_titulo %}Salvar avaliação de leitura{% endblock %}
+
+{% block css_atividade %}
+<link rel="stylesheet" href="{% static 'css/leitura_palavras.css' %}?v=2">
+{% endblock %}
+
+{% block js_atividade %}
+<script src="{% static 'js/leitura_palavras.js' %}?v=3"></script>
+<script src="{% static 'js/leitura_palavras_pagina.js' %}?v=1"></script>
+{% endblock %}

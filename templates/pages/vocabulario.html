@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogo de Vocabulário</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/vocabulario.css' %}">
+</head>
+<body>
+
+<!-- BARRA VOLTAR -->
+<div class="barra-topo">
+  <a href="{% url 'index' %}" style="color:rgba(245,240,232,.6);font-size:.78rem;font-weight:700;text-decoration:none">← FluenteMente</a>
+  <div style="font-family:'Fredoka',cursive;font-size:.9rem;font-weight:700;color:#F5F0E8;flex:1;text-align:center">🧩 Vocabulário</div>
+  <div style="width:80px"></div>
+</div>
+
+<!-- CONFIG -->
+<div class="pg ativa" id="pg-cfg">
+  <div class="logo">🧩 Jogo de Vocabulário</div>
+  <div class="logo-sub">CogniHome · FluenteMente · CNCA</div>
+  <div class="card-cfg">
+    <h3>⚙️ Configurar</h3>
+    <div class="row2">
+      <div>
+        <div style="font-size:.72rem;font-weight:700;color:#2D5F9E;margin-bottom:5px">📚 Ano</div>
+        <select id="cfg-ano">
+          <option value="1">1º Ano</option><option value="2">2º Ano</option>
+          <option value="3">3º Ano</option><option value="4">4º Ano</option>
+          <option value="5">5º Ano</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:700;color:#2D5F9E;margin-bottom:5px">🎯 Tarefa</div>
+        <select id="cfg-tarefa">
+          <option value="todas">Todas</option>
+          <option value="nomeacao">🏷️ Nomeação</option>
+          <option value="categorizacao">🗂️ Categorização</option>
+          <option value="antonimo">🔄 Antônimos</option>
+          <option value="sinonimo">🔗 Sinônimos</option>
+          <option value="imagem">🖼️ Vocabulário por Imagem</option>
+          <option value="inferencia">🔎 Inferência por Contexto</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <div style="font-size:.72rem;font-weight:700;color:#2D5F9E;margin-bottom:5px">📝 Questões</div>
+        <select id="cfg-qtd">
+          <option value="8">8</option><option value="12" selected>12</option><option value="16">16</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:700;color:#2D5F9E;margin-bottom:5px">🎨 Campo</div>
+        <select id="cfg-campo">
+          <option value="todos">Todos</option>
+          <option value="animais">🐾 Animais</option>
+          <option value="alimentos">🍎 Alimentos</option>
+          <option value="corpo">🫀 Corpo</option>
+          <option value="ambiente">🌍 Ambiente</option>
+          <option value="objetos">📚 Objetos</option>
+          <option value="emocoes">😊 Emoções</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <button class="btn-start" onclick="iniciar()">🧩 Iniciar Jogo!</button>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="jhdr">
+    <button class="jbk" onclick="voltar()">←</button>
+    <div class="jinfo">
+      <div class="jnum">Questão <span id="j-num">1</span>/<span id="j-tot">12</span></div>
+      <div class="jplac" id="j-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div class="jxp" id="j-xp">+0 XP</div>
+  </div>
+  <div class="jprog-wrap">
+    <div class="jprog-bar"><div class="jprog-fill" id="j-prog" style="width:0%"></div></div>
+  </div>
+  <div class="jbody">
+    <div id="j-body"></div>
+    <div class="fb" id="j-fb"></div>
+    <button class="btn-prox" id="j-prox" onclick="proxima()">Próxima →</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="res-icon" id="r-icon">🏆</div>
+  <div class="res-tit" id="r-tit">Parabéns!</div>
+  <div class="res-sub" id="r-sub"></div>
+  <div class="res-stats">
+    <div class="rstat"><div class="rsn" style="color:#22C55E" id="r-ac">0</div><div class="rsl">Acertos</div></div>
+    <div class="rstat"><div class="rsn" style="color:#EF4444" id="r-er">0</div><div class="rsl">Erros</div></div>
+    <div class="rstat"><div class="rsn" style="color:#1E3A5F" id="r-xp">+0</div><div class="rsl">XP</div></div>
+  </div>
+  <div class="res-ia" id="r-ia"></div>
+  <button class="btn-novo" onclick="iniciar()">🧩 Jogar de Novo</button>
+  <button class="btn-bk" onclick="voltar()">← Voltar</button>
+</div>
+
+<script src="{% static 'js/vocabulario.js' %}"></script>
+</body>
+</html>

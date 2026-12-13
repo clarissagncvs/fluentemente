@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}{{ avaliacao.nome }}{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{% url 'avaliacoes_lista' %}">← Avaliações</a></p>
+    <h1>{{ avaliacao.nome }}</h1>
+    <p>{{ avaliacao.aluno.nome }} · {{ avaliacao.get_tipo_display }} · {{ avaliacao.aplicada_em|date:"d/m/Y" }}</p>
+  </div>
+  {% if eh_profissional %}<div class="page-actions"><a class="btn btn-ghost" href="{% url 'avaliacao_editar' avaliacao.pk %}">Editar</a><a class="btn btn-danger" href="{% url 'avaliacao_excluir' avaliacao.pk %}">Excluir</a></div>{% endif %}
+</div>
+<div class="stats">
+  <div class="stat" style="--stat-color: var(--color-brand-primary)"><strong>{{ avaliacao.nota }}</strong><span>Nota (0 a 10)</span></div>
+  <div class="stat" style="--stat-color: var(--color-brand-secondary)"><strong style="font-size:1.2rem">{{ avaliacao.nivel }}</strong><span>Leitura pedagógica</span></div>
+</div>
+<section class="panel"><h2>Observações</h2><p>{{ avaliacao.observacoes|default:"Sem observações."|linebreaksbr }}</p>
+  <p class="vazio" style="text-align:left;padding:10px 0 0">Aplicada por: {{ avaliacao.avaliador.get_full_name|default:avaliacao.avaliador.username|default:"—" }}</p></section>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leitura de Palavras e Frases</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/leitura_palavras.css' %}">
+</head>
+<body>
+
+<div class="btopo">
+  <a href="{% url 'index' %}">← FluenteMente</a>
+  <div class="btopo-tit">📖 Leitura de Palavras e Frases</div>
+  <div style="width:80px"></div>
+</div>
+
+<!-- MENU -->
+<div class="pg ativa" id="pg-menu">
+  <div class="menu-logo">📖 Leitura</div>
+  <div class="menu-sub">Palavras e Frases · CNCA · BNCC</div>
+  <div class="menu-desc">
+    Avalie a leitura de palavras e frases com registro clínico por item — alinhado à Matriz de Referência do CNCA.
+  </div>
+
+  <div style="background:white;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px">
+    <div style="font-size:.78rem;font-weight:700;color:#6B7280;white-space:nowrap">📚 Ano escolar:</div>
+    <select id="sel-ano" style="flex:1;padding:8px 12px;border-radius:12px;border:2px solid #E5E7EB;font-size:.88rem;background:#F9FAFB;color:#1A1A2E;outline:none">
+      <option value="1">1º Ano</option>
+      <option value="2">2º Ano</option>
+      <option value="3">3º Ano</option>
+      <option value="4">4º Ano</option>
+      <option value="5">5º Ano</option>
+    </select>
+  </div>
+
+  <div class="menu-cards">
+
+    <div class="mcard" onclick="irModo('palavras_canonicas')">
+      <div class="mcard-top">
+        <span class="mcard-icon">🔤</span>
+        <div><div class="mcard-nome">Palavras Canônicas (CV)</div></div>
+        <span class="mcard-badge">1º-2º Ano</span>
+      </div>
+      <div class="mcard-desc">Palavras formadas exclusivamente por sílabas Consoante+Vogal. Base da alfabetização inicial.</div>
+    </div>
+
+    <div class="mcard" onclick="irModo('palavras_nao_canonicas')">
+      <div class="mcard-top">
+        <span class="mcard-icon">🔡</span>
+        <div><div class="mcard-nome">Palavras Não Canônicas</div></div>
+        <span class="mcard-badge">2º-3º Ano</span>
+      </div>
+      <div class="mcard-desc">Palavras com sílabas CVC, CCV, CCVC — encontros consonantais e sílabas fechadas.</div>
+    </div>
+
+    <div class="mcard" onclick="irModo('pseudopalavras')">
+      <div class="mcard-top">
+        <span class="mcard-icon">🔮</span>
+        <div><div class="mcard-nome">Pseudopalavras</div></div>
+        <span class="mcard-badge">Diagnóstico</span>
+      </div>
+      <div class="mcard-desc">Palavras inventadas para avaliar decodificação fonêmica pura — sem memorização visual.</div>
+    </div>
+
+    <div class="mcard" onclick="irModo('frases')">
+      <div class="mcard-top">
+        <span class="mcard-icon">📝</span>
+        <div><div class="mcard-nome">Leitura de Frases</div></div>
+        <span class="mcard-badge">2º-5º Ano</span>
+      </div>
+      <div class="mcard-desc">Frases com estrutura canônica (S+V+O) progressivas. Avalia fluência e compreensão inicial.</div>
+    </div>
+
+    <div class="mcard" onclick="irModo('palavras_complexas')">
+      <div class="mcard-top">
+        <span class="mcard-icon">📚</span>
+        <div><div class="mcard-nome">Palavras Complexas</div></div>
+        <span class="mcard-badge">3º-5º Ano</span>
+      </div>
+      <div class="mcard-desc">Palavras polissílabas, técnicas e de campos semânticos variados para anos mais avançados.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="jhdr">
+    <button class="jbk" onclick="irMenu()">←</button>
+    <div class="jinfo">
+      <div class="jnum">Item <span id="j-num">1</span>/<span id="j-tot">10</span></div>
+      <div class="jplac" id="j-plac">✅ 0 · ⚡ 0 · ❌ 0</div>
+    </div>
+    <div class="jxp" id="j-xp">+0 XP</div>
+  </div>
+  <div class="jprog"><div class="jfill" id="j-prog" style="width:0%"></div></div>
+
+  <!-- Barra de progresso clínico -->
+  <div style="padding:8px 14px 0;background:white;border-bottom:1px solid #EFF6FF;flex-shrink:0">
+    <div class="prog-clinico" id="j-prog-clinico"></div>
+  </div>
+
+  <div class="jbody">
+    <div id="j-item"></div>
+  </div>
+</div>
+
+<!-- RESULTADO CLÍNICO -->
+<div class="pg" id="pg-res">
+  <div style="flex:1;overflow-y:auto;padding:14px 14px 80px">
+    <div style="font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#1D4ED8;text-align:center;margin-bottom:4px" id="r-tit">Avaliação concluída!</div>
+    <div style="font-size:.8rem;color:#6B7280;text-align:center;margin-bottom:16px" id="r-sub"></div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      <div style="background:white;border-radius:14px;padding:10px;text-align:center;border:2px solid #DCFCE7">
+        <div style="font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#22C55E" id="r-certo">0</div>
+        <div style="font-size:.6rem;font-weight:700;color:#888;text-transform:uppercase">Correto</div>
+      </div>
+      <div style="background:white;border-radius:14px;padding:10px;text-align:center;border:2px solid #FEF3C7">
+        <div style="font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#D97706" id="r-hesitou">0</div>
+        <div style="font-size:.6rem;font-weight:700;color:#888;text-transform:uppercase">Hesitou</div>
+      </div>
+      <div style="background:white;border-radius:14px;padding:10px;text-align:center;border:2px solid #FFF1F2">
+        <div style="font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#EF4444" id="r-errou">0</div>
+        <div style="font-size:.6rem;font-weight:700;color:#888;text-transform:uppercase">Errou</div>
+      </div>
+      <div style="background:white;border-radius:14px;padding:10px;text-align:center;border:2px solid #93C5FD">
+        <div style="font-family:'Fredoka',cursive;font-size:1.5rem;font-weight:700;color:#2563EB" id="r-xp">+0</div>
+        <div style="font-size:.6rem;font-weight:700;color:#888;text-transform:uppercase">XP</div>
+      </div>
+    </div>
+
+    <!-- Registro por item -->
+    <div class="resumo-card">
+      <div class="resumo-tit">📋 Registro por Item</div>
+      <div id="r-itens"></div>
+    </div>
+
+    <!-- Insight IA -->
+    <div class="ia-box" id="r-ia"></div>
+
+    <button class="btn-verde" onclick="irMenu()">📖 Nova Avaliação</button>
+    <button class="btn-ghost" onclick="irMenu()">← Menu</button>
+  </div>
+</div>
+
+<script src="{% static 'js/leitura_palavras.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}{{ aluno.nome }}{% endblock %}
+{% block saudacao %}Este é o perfil de {{ aluno.nome }}.{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div class="perfil-topo">
+    <span class="avatar-aluno" aria-hidden="true">{{ aluno.inicial }}</span>
+    <div>
+      <p class="breadcrumb"><a href="{% url 'alunos_lista' %}">← Alunos</a></p>
+      <h1>{{ aluno.nome }}</h1>
+      <p class="perfil-dados">
+        <span>Idade: <strong>{{ aluno.idade|default:"—" }}</strong></span>
+        <span>Ano: <strong>{{ aluno.serie|default:"—" }}</strong></span>
+        {% if aluno.organizacao %}<span>Organização: <strong>{{ aluno.organizacao }}</strong></span>{% endif %}
+        {% if aluno.usuario %}<span>Acesso: <strong>{{ aluno.usuario.username }}</strong></span>{% endif %}
+        {% if not aluno.ativo %}<span class="tag tag-warning">Arquivado</span>{% endif %}
+      </p>
+    </div>
+  </div>
+  {% if pode_editar %}
+  <div class="page-actions">
+    <a class="btn btn-ghost" href="{% url 'aluno_editar' aluno.pk %}">Editar</a>
+    {% if eh_profissional %}
+      <a class="btn btn-secondary" href="{% url 'avaliacao_nova' %}?aluno={{ aluno.pk }}">Nova avaliação</a>
+      <form class="link-form" method="post" action="{% url 'relatorio_gerar' aluno.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Gerar relatório</button></form>
+      {% if not aluno.usuario %}<a class="btn btn-ghost" href="{% url 'aluno_acesso' aluno.pk %}">Criar acesso</a>{% endif %}
+      <form class="link-form" method="post" action="{% url 'aluno_arquivar' aluno.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% if aluno.ativo %}Arquivar{% else %}Reativar{% endif %}</button></form>
+    {% endif %}
+    <a class="btn btn-danger" href="{% url 'aluno_excluir' aluno.pk %}">Excluir</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="stats">
+  <div class="stat" style="--stat-color: var(--color-brand-tertiary)"><strong>{{ total_jogos }}</strong><span>Atividades feitas</span></div>
+  <div class="stat" style="--stat-color: var(--color-brand-primary)"><strong>{% if media_geral != None %}{{ media_geral|floatformat:0 }}%{% else %}—{% endif %}</strong><span>Aproveitamento médio</span></div>
+  <div class="stat" style="--stat-color: var(--color-brand-secondary)"><strong>{{ avaliacoes|length }}</strong><span>Avaliações</span></div>
+  <div class="stat" style="--stat-color: var(--color-success)"><strong>{{ relatorios|length }}</strong><span>Relatórios</span></div>
+</div>
+
+<div class="duas-colunas">
+  <section class="panel"><h2>Progresso por área</h2>
+    {% for c in por_categoria %}<div class="progresso-linha"><span>{{ c.rotulo }} <small>({{ c.n }})</small></span><div class="progress-bar"><span style="width:{{ c.media }}%"></span></div><b>{{ c.media }}%</b></div>
+    {% empty %}<p class="vazio">Ainda não há atividades registradas.</p>{% endfor %}
+  </section>
+  <section class="panel"><h2>Atividades recentes</h2>
+    {% if jogos %}<ul class="lista-simples">{% for j in jogos %}<li><a class="nome" href="{% url 'jogo_detalhe' j.pk %}">{{ j.nome }}</a><small>{{ j.data|date:"d/m/Y H:i" }}{% if j.pontuacao != None %} · {{ j.pontuacao|floatformat:0 }}%{% endif %}</small></li>{% endfor %}</ul>
+    {% else %}<p class="vazio">Nenhuma atividade ainda.</p>{% endif %}
+  </section>
+</div>
+<div class="duas-colunas">
+  <section class="panel"><h2>Avaliações</h2>
+    {% if avaliacoes %}<ul class="lista-simples">{% for av in avaliacoes %}<li><a class="nome" href="{% url 'avaliacao_detalhe' av.pk %}">{{ av.nome }}</a><span class="tag tag-brand">{{ av.nota }} · {{ av.nivel }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="vazio">Nenhuma avaliação.</p>{% endif %}</section>
+  <section class="panel"><h2>Relatórios</h2>
+    {% if relatorios %}<ul class="lista-simples">{% for r in relatorios %}<li><a class="nome" href="{% url 'relatorio_detalhe' r.pk %}">{{ r.titulo }}</a><small>{{ r.criado_em|date:"d/m/Y" }}</small></li>{% endfor %}</ul>
+    {% else %}<p class="vazio">Nenhum relatório.</p>{% endif %}</section>
+</div>
+{% if aluno.observacoes %}<section class="panel"><h2>Observações</h2><p>{{ aluno.observacoes|linebreaksbr }}</p></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memória Fonológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/memoria.css' %}">
+</head>
+<body>
+
+<!-- CONFIG -->
+<div class="pg on" id="pg-cfg">
+  <div class="topo">
+    <a href="{% url 'index' %}">← Menu</a>
+    <div class="topo-tit">🔢 Memória Fonológica</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <label>Idade</label>
+      <select id="cfg-idade" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #FDE68A;font-size:.88rem;background:white;color:#1A1A2E;outline:none;margin-bottom:12px">
+        <option value="5">5 anos</option>
+        <option value="6">6 anos / Pré-escola</option>
+        <option value="7" selected>7 anos / 1º ano</option>
+        <option value="8">8 anos / 2º ano</option>
+        <option value="9">9 anos / 3º ano</option>
+        <option value="10">10 anos / 4º ano</option>
+        <option value="11">11 anos / 5º ano</option>
+      </select>
+      <label>Tipo de estímulo</label>
+      <select id="cfg-tipo">
+        <option value="letras">🔤 Letras</option>
+        <option value="numeros">🔢 Números</option>
+        <option value="palavras">📝 Palavras</option>
+      </select>
+      <label>Rodadas</label>
+      <select id="cfg-rod">
+        <option value="4">4 rodadas</option>
+        <option value="6" selected>6 rodadas</option>
+        <option value="8">8 rodadas</option>
+      </select>
+      <button class="btn btn-y" onclick="iniciar()">🔢 Iniciar!</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button class="jbk" onclick="pg('pg-cfg')" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white">←</button>
+    <div style="text-align:center;flex:1">
+      <div style="font-size:.62rem;color:rgba(255,255,255,.7);font-weight:700;text-transform:uppercase">Rodada <span id="j-rod">1</span>/<span id="j-tot">6</span></div>
+      <div style="font-size:.72rem;font-weight:700;color:white" id="j-plac">✅ 0 · ❌ 0</div>
+    </div>
+    <div style="background:rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700;color:white">Span: <span id="j-span">2</span></div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="j-prog" style="width:0%"></div></div>
+  <div class="body">
+    <div class="seq-display">
+      <div class="seq-inst" id="j-inst">Memorize a sequência</div>
+      <div class="seq-itens" id="j-itens"></div>
+    </div>
+    <div id="j-ops"></div>
+    <button class="btn btn-y" id="j-btn-ver" onclick="mostrarSeq()">👁 Ver sequência</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="{% url 'index' %}">← Menu</a>
+    <div class="topo-tit">Resultado</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic" id="r-ic">🏆</div>
+      <div class="res-tit" id="r-tit">Parabéns!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n" id="r-ac">0</div><div class="stat-l">Acertos</div></div>
+        <div class="stat"><div class="stat-n" id="r-er">0</div><div class="stat-l">Erros</div></div>
+        <div class="stat"><div class="stat-n" id="r-span">2</div><div class="stat-l">Span máx</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <button class="btn btn-y" onclick="pg('pg-cfg')" style="margin-bottom:8px">🔢 Novo Jogo</button>
+      <a class="btn btn-ghost" href="{% url 'index' %}" style="display:inline-block;text-align:center;text-decoration:none">← Menu</a>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/memoria.js' %}"></script>
+</body>
+</html>

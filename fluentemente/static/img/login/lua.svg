@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="55%" stop-color="#fde68a" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lua" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8dc"/>
+      <stop offset="1" stop-color="#f3c95f"/>
+    </linearGradient>
+    <mask id="crescente">
+      <rect width="240" height="240" fill="#fff"/>
+      <circle cx="158" cy="106" r="76" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="url(#halo)"/>
+  <g mask="url(#crescente)">
+    <circle cx="120" cy="120" r="86" fill="url(#lua)"/>
+    <circle cx="82" cy="96" r="11" fill="#e0ad45" opacity=".35"/>
+    <circle cx="96" cy="150" r="7" fill="#e0ad45" opacity=".3"/>
+    <circle cx="70" cy="138" r="5" fill="#e0ad45" opacity=".3"/>
+  </g>
+  <g fill="#fde68a">
+    <path d="M196 54l3.2 8.8L208 66l-8.8 3.2L196 78l-3.2-8.8L184 66l8.8-3.2z"/>
+    <path d="M214 96l2.2 6L222 104l-5.8 2.2L214 112l-2.2-5.8L206 104l5.8-2z" opacity=".8"/>
+  </g>
+</svg>

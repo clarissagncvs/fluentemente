@@ -1,0 +1,58 @@
+{% comment %}
+  Menu lateral por papel (professor, responsável, estudante, administrador).
+  Quem decide o que aparece é o context processor apps/contas/context_processors.py.
+  Estudantes veem só a própria área; as demais telas também são protegidas no servidor.
+  Usa data-color para variante de cor (blue, purple, yellow, green, teal, indigo, pink, amber, violet).
+  Cada link tem title para funcionar no modo trilho (sidebar recolhida).
+{% endcomment %}
+{% if user.is_authenticated %}
+  <div class="side-group" role="group" aria-labelledby="sg-principal">
+    <span class="side-group-label" id="sg-principal">Principal</span>
+    {% if request.path != '/inicio/' %}
+    <a class="side-link" data-color="blue" href="{% url 'index' %}" title="Início"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-inicio"/></svg><span>Início</span></a>
+    {% endif %}
+
+    {% if eh_estudante %}
+    <a class="side-link {% if request.path == '/alunos/minha-area/' %}active{% endif %}" data-color="purple" href="{% url 'minha_area' %}" title="Minha área"{% if request.path == '/alunos/minha-area/' %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-estrela"/></svg><span>Minha área</span></a>
+    {% else %}
+    <a class="side-link {% if request.path == '/contas/painel/' %}active{% endif %}" data-color="purple" href="{% url 'painel' %}" title="Painel"{% if request.path == '/contas/painel/' %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-painel"/></svg><span>Painel</span></a>
+    {% endif %}
+
+    <a class="side-link {% if request.path == '/jogos/' %}active{% endif %}" data-color="yellow" href="{% url 'jogos_lista' %}" title="Atividades"{% if request.path == '/jogos/' %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-atividades"/></svg><span>Atividades</span></a>
+  </div>
+
+  {% if not eh_estudante %}
+  <div class="side-group" role="group" aria-labelledby="sg-acompanhar">
+    <span class="side-group-label" id="sg-acompanhar">Acompanhar</span>
+    <a class="side-link {% if '/alunos/' in request.path %}active{% endif %}" data-color="blue" href="{% url 'alunos_lista' %}" title="Alunos"{% if '/alunos/' in request.path %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-alunos"/></svg><span>Alunos</span></a>
+    <a class="side-link {% if '/avaliacoes/' in request.path %}active{% endif %}" data-color="purple" href="{% url 'avaliacoes_lista' %}" title="Avaliações"{% if '/avaliacoes/' in request.path %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-avaliacao"/></svg><span>Avaliações</span></a>
+    <a class="side-link {% if '/relatorios/' in request.path %}active{% endif %}" data-color="yellow" href="{% url 'relatorios_lista' %}" title="Relatórios"{% if '/relatorios/' in request.path %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-relatorio"/></svg><span>Relatórios</span></a>
+  </div>
+  {% endif %}
+
+  {% if eh_profissional or eh_admin %}
+  <div class="side-group" role="group" aria-labelledby="sg-gestao">
+    <span class="side-group-label" id="sg-gestao">Gestão</span>
+    {% if eh_profissional %}
+    <a class="side-link {% if '/organizacoes/' in request.path %}active{% endif %}" data-color="blue" href="{% url 'organizacoes_lista' %}" title="Organizações"{% if '/organizacoes/' in request.path %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-predio"/></svg><span>Organizações</span></a>
+    {% endif %}
+    {% if eh_admin %}
+    <a class="side-link {% if request.path == '/contas/' %}active{% endif %}" data-color="purple" href="{% url 'contas_lista' %}" title="Contas"{% if request.path == '/contas/' %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-usuario"/></svg><span>Contas</span></a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="side-group" role="group" aria-labelledby="sg-conta">
+    <span class="side-group-label" id="sg-conta">Conta</span>
+    <a class="side-link {% if request.path == '/contas/configuracoes/' %}active{% endif %}" data-color="yellow" href="{% url 'configuracoes' %}" title="Configurações"{% if request.path == '/contas/configuracoes/' %} aria-current="page"{% endif %}><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-config"/></svg><span>Configurações</span></a>
+  </div>
+{% else %}
+  <div class="side-group" role="group" aria-labelledby="sg-acesso">
+    <span class="side-group-label" id="sg-acesso">Acesso</span>
+    {% if request.path != '/inicio/' %}
+    <a class="side-link" data-color="blue" href="{% url 'index' %}" title="Início"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-inicio"/></svg><span>Início</span></a>
+    {% endif %}
+    <a class="side-link" data-color="purple" href="{% url 'login' %}" title="Entrar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-usuario"/></svg><span>Entrar</span></a>
+    <a class="side-link" data-color="yellow" href="{% url 'cadastro' %}" title="Criar conta"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-mais"/></svg><span>Criar conta</span></a>
+  </div>
+{% endif %}

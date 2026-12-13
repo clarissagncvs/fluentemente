@@ -1,0 +1,494 @@
+/* ==========================================================================
+   FluenteMente — Design Tokens (CSS Custom Properties)
+   Fonte única de verdade para cores, espaçamento, tipografia, sombras, etc.
+   Carregue PRIMEIRO, antes de qualquer outro CSS.
+   ========================================================================== */
+
+/* ---------- 1. Paleta de Cores Semântica ---------- */
+/* Modo Claro (padrão) */
+:root {
+  color-scheme: light; /* controles nativos (datas, rolagem) seguem o tema */
+
+  /* Cores da marca */
+  --color-brand-primary: #7a6bb8;      /* roxo principal */
+  --color-brand-primary-dark: #5d4f9a; /* roxo escuro */
+  --color-brand-primary-light: #9a8bd0; /* roxo claro */
+  --color-brand-secondary: #ffd88a;    /* amarelo principal */
+  --color-brand-secondary-dark: #e9bb67; /* amarelo sombra */
+  --color-brand-tertiary: #00677a;     /* teal/petróleo */
+  --color-brand-text: #00677a;         /* marca como TEXTO (legível sobre o fundo do tema) */
+  --color-brand-accent-text: #5d4f9a;  /* roxo como TEXTO */
+  --color-heading: #14615a;            /* títulos em verde-petróleo (identidade lúdica) */
+
+  /* Cores semânticas de superfície */
+  --color-surface: #ffffff;            /* fundo de cartões, modais */
+  --color-surface-hover: #f8fafc;      /* hover em superfícies */
+  --color-surface-active: #f1f5f9;     /* active/pressed */
+  --color-surface-elevated: #ffffff;   /* elementos elevados (dropdowns, tooltips) */
+
+  /* Navegação lateral — superfícies próprias para separar o menu do conteúdo */
+  --sidebar-bg: #fbfdfc;
+  --sidebar-border: #ddeae4;
+  --sidebar-item-hover-bg: #edf5f1;
+  --sidebar-item-active-fg: #0e4a52;
+  --sidebar-shadow: 0 18px 40px -32px rgba(16, 58, 70, 0.45);
+
+  /* Balão do mascote */
+  --bubble-bg: #ffffff;
+  --bubble-border: #cfe1da;
+  --bubble-text: #16333a;
+  --bubble-shadow: 0 14px 26px -16px rgba(16, 58, 70, 0.45), 0 2px 0 rgba(16, 58, 70, 0.04);
+
+  /* Cores de fundo da página — verde-menta suave, como no material de referência */
+  --color-bg-primary: #eef8f3;         /* fundo principal */
+  --color-bg-secondary: #e4f1ea;       /* fundo secundário (cards, blocos) */
+  --color-bg-tertiary: #e0eee7;        /* fundo terciário (topo, barras) */
+  --color-bg-inverse: #1e293b;         /* fundo invertido (tema escuro) */
+
+  /* Cores de texto */
+  --color-text-primary: #1a1d21;       /* texto principal */
+  --color-text-secondary: #4a5568;     /* texto secundário */
+  --color-text-muted: #5a6578;         /* texto suave/desabilitado */
+  --color-text-inverse: #ffffff;       /* texto em fundos escuros */
+  --color-text-link: #6b46c1;          /* links */
+  --color-text-link-hover: #553c9a;    /* links hover */
+
+  /* Cores de borda */
+  --color-border-light: #e2e8f0;       /* bordas sutis */
+  --color-border-medium: #cbd5e0;      /* bordas padrão (inputs, cards) */
+  --color-border-strong: #8391a7;      /* bordas fortes */
+  --color-border-focus: #7a6bb8;       /* borda de foco */
+  --color-border-error: #e53e3e;       /* borda de erro */
+
+  /* Cores de estado */
+  --color-success: #38a169;            /* sucesso */
+  --color-success-bg: #f0fff4;         /* fundo sucesso */
+  --color-success-border: #9ae6b4;     /* borda sucesso */
+  --color-warning: #d69e2e;            /* aviso */
+  --color-warning-bg: #fffaf0;         /* fundo aviso */
+  --color-warning-border: #faf089;     /* borda aviso */
+  --color-error: #e53e3e;              /* erro */
+  --color-error-bg: #fff5f5;           /* fundo erro */
+  --color-error-border: #fc8181;       /* borda erro */
+  --color-info: #3182ce;               /* info */
+  --color-info-bg: #ebf8ff;            /* fundo info */
+  --color-info-border: #90cdf4;        /* borda info */
+
+  /* Sombra do robô / elementos flutuantes */
+  --color-shadow-robot: #1d5a6c;
+  --color-shadow-card: #315968;
+
+  /* ---------- 2. Espaçamento ---------- */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+
+  /* Espaçamentos semânticos */
+  --space-xs: var(--space-2);
+  --space-sm: var(--space-3);
+  --space-md: var(--space-5);
+  --space-lg: var(--space-7);
+  --space-xl: var(--space-9);
+  --space-xxl: var(--space-11);
+
+  /* ---------- 3. Tipografia ---------- */
+  /* DM Sans no texto corrido (legibilidade) e Baloo 2 nos títulos (traço arredondado) */
+  --font-family-base: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-display: "Baloo 2", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Tamanhos (base 16px = 1rem) */
+  --font-size-2xs: 0.625rem;   /* 10px */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.8125rem;   /* 13px */
+  --font-size-base: 0.9375rem; /* 15px */
+  --font-size-md: 1rem;        /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+
+  /* Escala tipográfica semântica */
+  --text-display: var(--font-size-4xl);
+  --text-h1: var(--font-size-3xl);
+  --text-h2: var(--font-size-2xl);
+  --text-h3: var(--font-size-xl);
+  --text-h4: var(--font-size-lg);
+  --text-body: var(--font-size-base);
+  --text-body-lg: var(--font-size-lg);
+  --text-small: var(--font-size-sm);
+  --text-xs: var(--font-size-xs);
+  --text-2xs: var(--font-size-2xs);
+
+  /* Pesos */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Alturas de linha */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 1.75;
+
+  /* ---------- 4. Raios de Borda ---------- */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---------- 5. Sombras ---------- */
+  --shadow-xs: 0 1px 2px rgba(26, 29, 33, 0.04);
+  --shadow-sm: 0 1px 3px rgba(26, 29, 33, 0.06), 0 1px 2px rgba(26, 29, 33, 0.04);
+  --shadow-md: 0 4px 12px rgba(26, 29, 33, 0.06), 0 2px 4px rgba(26, 29, 33, 0.04);
+  --shadow-lg: 0 12px 24px rgba(26, 29, 33, 0.08), 0 4px 8px rgba(26, 29, 33, 0.05);
+  --shadow-xl: 0 20px 40px rgba(26, 29, 33, 0.1), 0 8px 16px rgba(26, 29, 33, 0.04);
+  --shadow-2xl: 0 25px 50px rgba(26, 29, 33, 0.15);
+
+  /* Sombras semânticas */
+  --shadow-card: var(--shadow-md);
+  --shadow-card-hover: var(--shadow-lg);
+  --shadow-dropdown: var(--shadow-lg);
+  --shadow-modal: var(--shadow-xl);
+  --shadow-toast: var(--shadow-lg);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 25%, transparent);
+
+  /* Seleção de texto e sobreposições */
+  --color-selection-bg: color-mix(in srgb, var(--color-brand-primary) 28%, transparent);
+  --color-selection-text: var(--color-text-primary);
+  --color-backdrop: rgba(16, 38, 48, 0.45);
+
+  /* ---------- 6. Transições ---------- */
+  --transition-fast: 100ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-slower: 400ms ease;
+
+  /* Curvas de easing personalizadas */
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-elastic: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- 7. Z-Index ---------- */
+  --z-below: -1;
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-header: 400;
+  --z-modal-backdrop: 500;
+  --z-modal: 550;
+  --z-toast: 600;
+  --z-tooltip: 700;
+  --z-assistant: 800;
+
+  /* ---------- 8. Layout Dimensions ---------- */
+  --header-height: 64px;
+  --header-height-mobile: 56px;
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 76px; /* trilho recolhido: apenas ícones */
+  --sidebar-width-narrow: 76px;
+  --sidebar-width-medium: 300px;
+  --sidebar-width-drawer: min(86vw, 320px);
+  --sidebar-item-height: 44px;
+
+  /* Área mínima de toque recomendada (WCAG 2.5.5) */
+  --target-min: 44px;
+
+  /* ---------- 9. Breakpoints (para uso em JS/container queries) ---------- */
+  --bp-xs: 380px;
+  --bp-sm: 640px;
+  --bp-md: 900px;
+  --bp-lg: 1100px;
+  --bp-xl: 1400px;
+}
+
+/* ---------- Tema Escuro ---------- */
+/* Mistura de cores de atividades: quanto da cor original entra em fundos (tint) e textos (ink) */
+:root { --tint-mix: 55%; --ink-mix: 55%; --focus-ring: 3px solid var(--color-border-focus); }
+[data-tema="escuro"] { --tint-mix: 16%; --ink-mix: 18%; }
+[data-tema="alto-contraste"] { --tint-mix: 8%; --ink-mix: 0%; }
+
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --color-brand-text: #5eead4;
+  --color-brand-accent-text: #c4b5fd;
+  --color-heading: #7dd3c7;
+  --color-surface: #1e293b;
+  --color-surface-hover: #334155;
+  --color-surface-active: #475569;
+  --color-surface-elevated: #1e293b;
+
+  --sidebar-bg: #172131;
+  --sidebar-border: #2b3a4f;
+  --sidebar-item-hover-bg: #243349;
+  --sidebar-item-active-fg: #f8fafc;
+  --sidebar-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.8);
+
+  --bubble-bg: #1f2c3d;
+  --bubble-border: #3c4f66;
+  --bubble-text: #f1f5f9;
+  --bubble-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-bg-inverse: #f8fafc;
+
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #0f172a;
+  --color-text-link: #9a8bd0;
+  --color-text-link-hover: #c4b5fd;
+
+  --color-border-light: #334155;
+  --color-border-medium: #475569;
+  --color-border-strong: #64748b;
+  --color-border-focus: #9a8bd0;
+
+  --color-success: #4ade80;
+  --color-success-bg: #064e3b;
+  --color-success-border: #065f46;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #78350f;
+  --color-warning-border: #92400e;
+  --color-error: #f87171;
+  --color-error-bg: #7f1d1d;
+  --color-error-border: #991b1b;
+  --color-info: #60a5fa;
+  --color-info-bg: #1e3a5f;
+  --color-info-border: #1e40af;
+
+  --color-shadow-robot: #000000;
+  --color-shadow-card: #000000;
+
+  --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 10px 15px rgba(0, 0, 0, 0.3), 0 4px 6px rgba(0, 0, 0, 0.2);
+  --shadow-dropdown: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 25px 50px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary-light) 40%, transparent);
+}
+
+/* ---------- Tema Alto Contraste ---------- */
+[data-tema="alto-contraste"] {
+  color-scheme: light;
+  --color-brand-text: #004d00;
+  --color-brand-accent-text: #2d004b;
+  --color-heading: #000000;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0f0f0;
+  --color-surface-active: #e0e0e0;
+  --color-surface-elevated: #ffffff;
+
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #000000;
+  --sidebar-item-hover-bg: #e6e6e6;
+  --sidebar-item-active-fg: #ffffff;
+  --sidebar-shadow: none;
+
+  --bubble-bg: #ffffff;
+  --bubble-border: #000000;
+  --bubble-text: #000000;
+  --bubble-shadow: none;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f5;
+  --color-bg-tertiary: #e0e0e0;
+  --color-bg-inverse: #000000;
+
+  --color-text-primary: #000000;
+  --color-text-secondary: #1a1a1a;
+  --color-text-muted: #333333;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #0000ee;
+  --color-text-link-hover: #0000cc;
+
+  --color-border-light: #000000;
+  --color-border-medium: #000000;
+  --color-border-strong: #000000;
+  --color-border-focus: #000000;
+
+  --color-brand-primary: #4b0082;
+  --color-brand-primary-dark: #2d004b;
+  --color-brand-primary-light: #6a0dad;
+  --color-brand-secondary: #b8860b;
+  --color-brand-secondary-dark: #8b6914;
+  --color-brand-tertiary: #006400;
+
+  --color-success: #006400;
+  --color-success-bg: #e8f5e9;
+  --color-success-border: #006400;
+  --color-warning: #b8860b;
+  --color-warning-bg: #fff8e1;
+  --color-warning-border: #b8860b;
+  --color-error: #8b0000;
+  --color-error-bg: #fbe9e7;
+  --color-error-border: #8b0000;
+  --color-info: #00008b;
+  --color-info-bg: #e8eaf6;
+  --color-info-border: #00008b;
+
+  --shadow-card: 0 0 0 2px #000000;
+  --shadow-card-hover: 0 0 0 3px #000000;
+  --shadow-dropdown: 0 0 0 3px #000000;
+  --shadow-modal: 0 0 0 4px #000000;
+  --shadow-focus: 0 0 0 4px #000000;
+
+  /* Forçar bordas em todos os elementos interativos */
+  --focus-ring: 4px solid #000000;
+
+  /* Seleção de texto com contraste máximo */
+  --color-selection-bg: #000000;
+  --color-selection-text: #ffffff;
+}
+
+/* ---------- Tema Suave (Low Contrast / Comfort) ---------- */
+[data-tema="suave"] {
+  color-scheme: light;
+  --color-heading: #2f6660;
+  --color-brand-text: #2f6f6b;
+  --color-brand-accent-text: #5a508f;
+  --color-surface: #fafbfc;
+  --color-surface-hover: #f0f2f5;
+  --color-surface-active: #e8ebef;
+  --color-surface-elevated: #ffffff;
+
+  --sidebar-bg: #f7f8fb;
+  --sidebar-border: #e2e7ee;
+  --sidebar-item-hover-bg: #eceff5;
+  --sidebar-item-active-fg: #3b3a63;
+  --sidebar-shadow: 0 16px 34px -30px rgba(45, 55, 72, 0.4);
+
+  --bubble-bg: #fbfbfd;
+  --bubble-border: #d8dfe8;
+  --bubble-text: #2d3748;
+  --bubble-shadow: 0 12px 24px -18px rgba(45, 55, 72, 0.4);
+
+  --color-bg-primary: #f5f7fa;
+  --color-bg-secondary: #edf0f4;
+  --color-bg-tertiary: #dfe3e8;
+  --color-bg-inverse: #2d3748;
+
+  --color-text-primary: #2d3748;
+  --color-text-secondary: #4a5568;
+  --color-text-muted: #5a6578;
+  --color-text-inverse: #f7fafc;
+  --color-text-link: #6b5fa3;
+  --color-text-link-hover: #564b8c;
+
+  --color-border-light: #e2e8f0;
+  --color-border-medium: #cbd5e0;
+  --color-border-strong: #a0aec0;
+  --color-border-focus: #8b7bc4;
+
+  --color-brand-primary: #8b7bc4;
+  --color-brand-primary-dark: #6d5fa3;
+  --color-brand-primary-light: #a99cd6;
+  --color-brand-secondary: #efdca8;
+  --color-brand-secondary-dark: #d3b87e;
+  --color-brand-tertiary: #4f8f8c;
+
+  --color-success: #38a169;
+  --color-success-bg: #f0fff4;
+  --color-success-border: #9ae6b4;
+  --color-warning: #d69e2e;
+  --color-warning-bg: #fffaf0;
+  --color-warning-border: #faf089;
+  --color-error: #e53e3e;
+  --color-error-bg: #fff5f5;
+  --color-error-border: #fc8181;
+  --color-info: #3182ce;
+  --color-info-bg: #ebf8ff;
+  --color-info-border: #90cdf4;
+
+  --shadow-card: 0 2px 8px rgba(45, 55, 72, 0.06);
+  --shadow-card-hover: 0 8px 20px rgba(45, 55, 72, 0.08);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 20%, transparent);
+}
+
+/* ---------- Acessibilidade: Tamanho da Fonte ---------- */
+html[data-fonte-tam="grande"] { font-size: 112.5%; }  /* 18px base */
+html[data-fonte-tam="enorme"] { font-size: 125%; }    /* 20px base */
+
+/* ---------- Acessibilidade: Fonte de Apoio (Lexend) ---------- */
+html[data-fonte="apoio"] body,
+html[data-fonte="apoio"] input,
+html[data-fonte="apoio"] select,
+html[data-fonte="apoio"] textarea,
+html[data-fonte="apoio"] button {
+  font-family: "Lexend", var(--font-family-base) !important;
+}
+
+/* ---------- Acessibilidade: Espaçamento Ampliado ---------- */
+html[data-espaco="amplo"] body {
+  line-height: var(--line-height-loose);
+  letter-spacing: 0.035em;
+  word-spacing: 0.12em;
+}
+html[data-espaco="amplo"] p,
+html[data-espaco="amplo"] li {
+  line-height: var(--line-height-loose);
+}
+
+/* ---------- Acessibilidade: Redução de Movimento ---------- */
+html[data-movimento="reduzido"] *,
+html[data-movimento="reduzido"] *::before,
+html[data-movimento="reduzido"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Acessibilidade: Régua de Leitura ---------- */
+.regua-leitura {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2.6em;
+  z-index: 9999;
+  pointer-events: none;
+  background: #ffe58a55;
+  border-block: 2px solid #e0a82a88;
+  display: none;
+}
+html[data-regua="on"] .regua-leitura {
+  display: block;
+}
+
+/* ---------- Acessibilidade: Esconder Robô ---------- */
+html[data-robo="off"] .robo,
+html[data-robo="off"] .assistente,
+html[data-robo="off"] .assistente-atividade {
+  display: none !important;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .topbar, .sidebar, .sidebar-toggle, .assistente, .assistente-atividade, .no-print, .footer, .regua-leitura {
+    display: none !important;
+  }
+  .layout { display: block; }
+  html, body { background: #fff; }
+  [data-tema="escuro"] { --color-bg-primary: #fff; --color-text-primary: #000; }
+}

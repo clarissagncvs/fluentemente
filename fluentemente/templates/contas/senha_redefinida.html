@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Senha alterada{% endblock %}
+{% block saudacao %}Sua senha foi alterada{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/login.css' %}?v=18">{% endblock %}
+{% block topo_busca %}{% endblock %}
+{% block menu_topo %}{% endblock %}
+{% block conteudo %}
+<div class="auth-wrap">
+  <div class="login-wrap">
+    <div class="login-card card">
+      <header class="card-head">
+        <h2>Tudo certo!</h2>
+      </header>
+      <p class="texto-card">Sua senha foi alterada.</p>
+      <a class="btn btn-primary btn-lg w-full" href="{% url 'login' %}">Entrar</a>
+    </div>
+    {% include "partials/robo_imagem.html" %}
+  </div>
+</div>
+{% endblock %}

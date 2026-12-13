@@ -1,0 +1,18 @@
+{% load static %}
+{% comment %}
+  Visual compartilhado das páginas de atividade (mesmo estilo do login e da página inicial).
+  Coloque no <head> DEPOIS do CSS da própria página, para o tema vencer as cores antigas.
+  Agora usa o Design System (tokens + temas + components) em vez do antigo tema.css.
+{% endcomment %}
+{# Tema antes do CSS: evita o flash do tema claro #}
+{% include "partials/tema_inicial.html" %}
+<script src="{% static 'js/acessibilidade.js' %}?v=2"></script>
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=7">
+<link rel="stylesheet" href="{% static 'css/temas.css' %}?v=7">
+<link rel="stylesheet" href="{% static 'css/components.css' %}?v=21">
+<link rel="stylesheet" href="{% static 'css/robo.css' %}?v=28">
+<link rel="stylesheet" href="{% static 'css/atividades-tema.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/acessibilidade.css' %}?v=2">
+
+<!-- Seletor de Tema -->
+<script src="{% static 'js/tema.js' %}?v=3" defer></script>

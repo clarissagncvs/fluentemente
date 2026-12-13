@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matemática | FluenteMente</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/tabuada.css' %}">
+</head>
+<body>
+
+<div class="header">
+  <a href="{% url 'index' %}">← Menu</a>
+  <span class="header-tit">➕ Matemática</span>
+  <span class="header-serie" id="header-serie">1º ano</span>
+</div>
+
+<div class="hero">
+  <h1>➕ Matemática BNCC</h1>
+  <p>4 operações · Problemas · 1º ao 5º ano · Alinhado à BNCC</p>
+</div>
+
+<!-- ABAS SÉRIE -->
+<div class="series-tabs">
+  <div class="serie-tab ativo" onclick="trocarSerie(1,this)">1º ano</div>
+  <div class="serie-tab" onclick="trocarSerie(2,this)">2º ano</div>
+  <div class="serie-tab" onclick="trocarSerie(3,this)">3º ano</div>
+  <div class="serie-tab" onclick="trocarSerie(4,this)">4º ano</div>
+  <div class="serie-tab" onclick="trocarSerie(5,this)">5º ano</div>
+</div>
+
+<!-- ABAS CATEGORIA -->
+<div class="cats-tabs" id="cats-tabs"></div>
+
+<div class="container">
+  <!-- BNCC -->
+  <div class="bncc-card" id="bncc-card"></div>
+
+  <!-- PLACAR -->
+  <div class="placar">
+    <div class="prog"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="placar-grid">
+      <div><div class="placar-val" id="pl-certas" style="color:var(--verde)">0</div><div class="placar-label">Certas</div></div>
+      <div><div class="placar-val" id="pl-erradas" style="color:var(--vermelho)">0</div><div class="placar-label">Erradas</div></div>
+      <div><div class="placar-val" id="pl-total">0</div><div class="placar-label">Respondidas</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÕES -->
+  <div id="questoes-wrap"></div>
+
+  <!-- RESULTADO FINAL -->
+  <div class="resultado" id="resultado">
+    <h2 id="res-emoji">🎉 Parabéns!</h2>
+    <p id="res-texto"></p>
+    <div class="resultado-stats">
+      <div class="res-stat"><div class="res-stat-val" id="res-certas" style="color:#4ADE80">0</div><div class="res-stat-label">Certas</div></div>
+      <div class="res-stat"><div class="res-stat-val" id="res-erradas" style="color:#F87171">0</div><div class="res-stat-label">Erradas</div></div>
+      <div class="res-stat"><div class="res-stat-val" id="res-pct" style="color:var(--goldf)">0%</div><div class="res-stat-label">Aproveitamento</div></div>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn btn-gold" onclick="reiniciar()">↺ Tentar novamente</button>
+      <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="trocarSerie(serieAtual,null)">📚 Mudar categoria</button>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-navy" onclick="verificarTudo()">📊 Ver resultado</button>
+    <button class="btn btn-outline" onclick="reiniciar()">↺ Recomeçar</button>
+  </div>
+</div>
+
+<script src="{% static 'js/tabuada.js' %}"></script>
+</body>
+</html>

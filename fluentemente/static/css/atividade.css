@@ -10,6 +10,14 @@
   min-height: 100vh;
 }
 
+/* A barra da atividade ocupa toda a largura do conteúdo, sem a margem do main */
+.layout-atividade > .main-container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+
 /* ---------- 2. Cabeçalho da Atividade ---------- */
 .activity-header {
   display: flex;

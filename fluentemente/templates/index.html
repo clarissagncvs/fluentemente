@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block titulo %}Aprender pode ser divertido{% endblock %}
-{% block saudacao %}Oi! O que vamos aprender hoje?{% endblock %}
+{% block atributos_corpo %}{% if boas_vindas_bito %} data-bito="1"{% endif %}{% endblock %}
+{% block saudacao %}{% if boas_vindas_bito %}Oi! Eu sou o Bitó, seu assistente. Vamos aprender juntos!{% else %}Oi! O que vamos aprender hoje?{% endif %}{% endblock %}
 {% block css %}<link rel="stylesheet" href="{% static 'css/inicio.css' %}?v=10">{% endblock %}
 
 {% block topo_busca %}
@@ -77,7 +78,7 @@
 
 <!-- Para Profissionais -->
 <section class="info-card" id="para-profissionais">
-  <svg class="info-icon info-icon-svg" width="90" height="90" aria-hidden="true"><use href="#i-plano-grande"/></svg>
+  <svg class="info-icon info-icon-svg" width="90" height="90" aria-hidden="true"><use href="#i-profissional"/></svg>
   <div>
     <h3>Para professores e psicopedagogos</h3>
     <p>Cadastre alunos, aplique avaliações, registre resultados e gere relatórios de acompanhamento.</p>
@@ -157,4 +158,4 @@
 </section>
 {% endblock %}
 
-{% block js %}<script src="{% static 'js/inicio.js' %}?v=5"></script>{% endblock %}
+{% block js %}<script src="{% static 'js/inicio.js' %}?v=7"></script>{% endblock %}

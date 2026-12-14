@@ -69,7 +69,7 @@
     if (icone) icone.setAttribute('href', ICONES_TEMA[tema] || '#i-paleta');
 
     opcoesDoMenu(menu).forEach((opt) => {
-      const ativo = opt.dataset.tema === tema;
+      const ativo = opt.dataset.temaOpcao === tema;
       opt.setAttribute('aria-checked', String(ativo));
       opt.tabIndex = ativo ? 0 : -1;
       const check = opt.querySelector('.theme-check');
@@ -118,7 +118,7 @@
     menu.addEventListener('click', (e) => {
       const opcao = e.target.closest('.theme-option');
       if (!opcao) return;
-      definir(opcao.dataset.tema);
+      definir(opcao.dataset.temaOpcao);
       fecharMenu();
       trigger.focus();
     });

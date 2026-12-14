@@ -36,7 +36,7 @@
   // A mão já faz parte do desenho do braço, então não há mais imagem de mão.
   const POSES = {
     descansar:  { esq: 0,   dir: 0 },
-    acenar:     { esq: 145, dir: 0,    onda: 'esq' },
+    acenar:     { esq: 95,  dir: 0,    onda: 'esq' },
     joinha:     { esq: 0,   dir: -35 },
     apontar:    { esq: 0,   dir: -82 },
     apontarEsq: { esq: 82,  dir: 0 },
@@ -49,6 +49,8 @@
   const OLHOS_ABERTOS = ['olhos-normal', 'olhos-surpreso', 'olhos-olhando'];
   const BOCAS_FALANDO = ['boca-o', 'boca-sorriso', 'boca-risada', 'boca-o'];
   const SIMBOLOS = ['exclamacao', 'pergunta', 'coracao', 'estrela'];
+  // Pausa entre uma fala e outra para o robô não atropelar as palavras.
+  const INTERVALO_ENTRE_FALAS = 900;
 
   const PASTAS = { olhos: 'olhos', boca: 'bocas' };
   function caminho(nome) {
@@ -142,6 +144,9 @@
     let timerPose = null;
     let timerPiscar = null;
     let timerOlhar = null;
+    let timerFalaPendente = null;
+    let fimFala = 0;
+    let falaPendente = null;
 
     const src = (nome) => `${base}${caminho(nome)}`;
     const srcSimbolo = (nome) => `${raiz.dataset.efeitos}${nome}.png`;
@@ -246,6 +251,7 @@
       raiz.classList.toggle('cobrindo', !!p.cobre);
       el.esq.classList.toggle('onda', !parado && (p.onda === 'esq' || p.onda === 'ambos'));
       el.dir.classList.toggle('onda', !parado && p.onda === 'ambos');
+      raiz.classList.toggle('acenando', p.onda === 'esq');
       return api;
     }
 
@@ -271,7 +277,11 @@
       }, 120); // Ligeiramente mais rápido para sincronia melhor
     }
 
-    async function falar(texto, ms = 4000) {
+    function esconderBalao() {
+      el.balao.hidden = true;
+    }
+
+    function mostrarFala(texto, ms) {
       clearTimeout(timerBalao);
       el.balao.textContent = texto;
       el.balao.hidden = false;
@@ -279,10 +289,32 @@
       el.balao.style.animation = 'none'; void el.balao.offsetWidth; el.balao.style.animation = '';
       const duracaoFala = Math.min(ms || 1800, 500 + texto.length * 45);
       mexerBoca(duracaoFala);
-      if (ms) timerBalao = setTimeout(calar, ms);
+      fimFala = Date.now() + (ms || duracaoFala);
+      if (ms) timerBalao = setTimeout(esconderBalao, ms);
+    }
+
+    // A fala mais recente espera a anterior terminar e respeita um intervalo.
+    // Se outra fala chegar nesse meio-tempo, ela substitui a que ainda não começou.
+    function falar(texto, ms = 4000) {
+      falaPendente = { texto, ms };
+      clearTimeout(timerFalaPendente);
+      const espera = Math.max(0, fimFala + INTERVALO_ENTRE_FALAS - Date.now());
+      timerFalaPendente = setTimeout(() => {
+        if (!falaPendente) return;
+        const proxima = falaPendente;
+        falaPendente = null;
+        mostrarFala(proxima.texto, proxima.ms);
+      }, espera);
       return api;
     }
-    function calar() { el.balao.hidden = true; return api; }
+
+    function calar() {
+      clearTimeout(timerFalaPendente);
+      clearTimeout(timerBalao);
+      falaPendente = null;
+      esconderBalao();
+      return api;
+    }
 
     /* --- Gestos Prontos --- */
     function depois(ms, fn) { clearTimeout(timerPose); timerPose = setTimeout(fn, ms); }
@@ -345,6 +377,7 @@
       clearTimeout(timerPose);
       clearTimeout(timerPiscar);
       clearTimeout(timerOlhar);
+      clearTimeout(timerFalaPendente);
     }
 
     const api = {

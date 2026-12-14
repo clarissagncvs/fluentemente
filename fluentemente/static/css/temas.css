@@ -183,7 +183,7 @@ img {
 /* Variações de botão */
 .btn-primary {
   background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-primary-dark));
-  color: var(--color-text-inverse);
+  color: #ffffff;
   box-shadow: 0 3px 0 var(--color-brand-primary-dark);
 }
 .btn-primary:hover:not(:disabled) {
@@ -213,7 +213,7 @@ img {
 
 .btn-tertiary {
   background: var(--color-brand-tertiary);
-  color: var(--color-text-inverse);
+  color: #ffffff;
   box-shadow: 0 3px 0 color-mix(in srgb, var(--color-brand-tertiary) 70%, #000);
 }
 .btn-tertiary:hover:not(:disabled) {
@@ -592,7 +592,9 @@ img {
 .tag-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid var(--color-warning-border); }
 .tag-error { background: var(--color-error-bg); color: var(--color-error); border: 1px solid var(--color-error-border); }
 .tag-info { background: var(--color-info-bg); color: var(--color-info); border: 1px solid var(--color-info-border); }
-.tag-brand { background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent); color: var(--color-brand-primary-dark); }
+.tag-brand { background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent); color: var(--color-brand-accent-text); }
+/* No tema escuro o roxo escuro do texto some no fundo: usa o roxo claro. */
+[data-tema="escuro"] .tag-brand { background: color-mix(in srgb, var(--color-brand-primary-light) 26%, transparent); }
 
 /* ---------- 6. Barras de Progresso ---------- */
 .progress-bar {

@@ -1,4 +1,4 @@
-*{box-sizing:border-box;margin:0;padding:0;}
+.main-container *,.main-container *::before,.main-container *::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:var(--font-family-base);background:var(--color-surface);min-height:100vh;color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));}
 .pg{display:none;min-height:100vh;flex-direction:column;}
 .pg.ativa{display:flex;}

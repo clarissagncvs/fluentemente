@@ -359,6 +359,9 @@
   --tam: 118px;
   z-index: 3;
 }
+/* O braço especial do aceno fica só nas atividades; no login o robô mantém o braço normal. */
+.login-wrap .r-braco-aceno { display: none !important; }
+.login-wrap .robo.acenando .r-braco-esq { opacity: 1; }
 /* No celular o balão usa o posicionamento padrão (acima do robô, preso à viewport). */
 
 /* Mascote em imagem única (login e páginas públicas) */

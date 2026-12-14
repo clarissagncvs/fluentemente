@@ -66,6 +66,21 @@
 .r-braco-esq .r-braco-img { left: 11%;    top: 61.78%; width: 23.06%; height: auto; }
 .r-braco-dir .r-braco-img { left: 66.20%; top: 61.90%; width: 22.93%; height: auto; }
 
+/* Braço do aceno: imagem avulsa, já desenhada levantada. */
+.r-braco-aceno {
+  left: -11%; top: 28.5%; width: 50%;
+  transform-origin: 85% 88%;
+  display: none;
+  z-index: 3;
+}
+.r-braco-aceno img { display: block; width: 100%; height: auto; }
+.robo.acenando .r-braco-aceno { display: block; animation: r-onda-aceno .6s ease-in-out infinite alternate; }
+.robo.acenando .r-braco-esq { opacity: 0; }
+@keyframes r-onda-aceno {
+  from { transform: rotate(-7deg); }
+  to   { transform: rotate(7deg); }
+}
+
 /* Cabeça + rosto balançam juntos */
 .r-cabeca {
   inset: 0;
@@ -234,7 +249,7 @@
 
 /* ---------- 5. Acessibilidade: Redução de Movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .r-palco, .r-aura, .r-sombra, .r-cabeca, .r-zzz, .r-braco.onda, .robo.pula .r-palco { animation: none !important; }
+  .r-palco, .r-aura, .r-sombra, .r-cabeca, .r-zzz, .r-braco.onda, .r-braco-aceno, .robo.pula .r-palco { animation: none !important; }
   .r-braco, .r-cabeca, .r-rosto, .r-olhos img, .r-boca img { transition: none !important; }
   .robo-balao { animation: none !important; }
   .r-simbolo { animation: none !important; }
@@ -246,6 +261,7 @@ html[data-movimento="reduzido"] .r-sombra,
 html[data-movimento="reduzido"] .r-cabeca,
 html[data-movimento="reduzido"] .r-zzz,
 html[data-movimento="reduzido"] .r-braco.onda,
+html[data-movimento="reduzido"] .r-braco-aceno,
 html[data-movimento="reduzido"] .robo.pula .r-palco { animation: none !important; }
 html[data-movimento="reduzido"] .r-braco,
 html[data-movimento="reduzido"] .r-cabeca,

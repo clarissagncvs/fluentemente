@@ -1,4 +1,4 @@
-*{box-sizing:border-box;margin:0;padding:0;}
+.main-container *,.main-container *::before,.main-container *::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--sim-navy:#5D4F9A;--sim-navy2:#7A6BB8;}
 [data-tema="escuro"]{--sim-navy:#1E3A5F;--sim-navy2:#2D5080;}
 body{font-family:var(--font-family-base);background:var(--color-surface);color:color-mix(in srgb, #0F1B2D var(--ink-mix), var(--color-text-primary));min-height:100vh;}

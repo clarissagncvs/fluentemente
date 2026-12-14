@@ -1,4 +1,4 @@
-*{box-sizing:border-box;margin:0;padding:0;}
+.main-container *,.main-container *::before,.main-container *::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --navy:#5D4F9A;
   --navy-light:#7A6BB8;

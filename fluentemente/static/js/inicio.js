@@ -14,10 +14,27 @@ function iniciarBusca() {
   const campo = document.getElementById('busca-atividades');
   const aviso = document.getElementById('empty-search');
   const cartoes = [...document.querySelectorAll('.module-card')];
+  const main = document.getElementById('conteudo-principal');
   if (!campo) return;
+
+  // Guarda a altura da página antes de filtrar. Sem isso, esconder cartões
+  // encurta a página e o navegador sobe a tela para ajustar a rolagem.
+  let filtrando = false;
+  const medirAltura = () => {
+    if (filtrando || !main) return;
+    main.style.minHeight = '';
+    requestAnimationFrame(() => {
+      if (filtrando || !main) return;
+      main.style.minHeight = `${main.offsetHeight}px`;
+    });
+  };
+  medirAltura();
+  window.addEventListener('resize', medirAltura, { passive: true });
+  window.addEventListener('load', medirAltura, { once: true });
 
   campo.addEventListener('input', () => {
     const termo = campo.value.trim().toLocaleLowerCase('pt-BR');
+    filtrando = termo.length > 0;
     let encontrados = 0;
 
     cartoes.forEach((cartao) => {
@@ -28,6 +45,7 @@ function iniciarBusca() {
     });
 
     if (aviso) aviso.hidden = encontrados !== 0 || termo.length === 0;
+    if (!filtrando) medirAltura();
   });
 }
 
@@ -58,8 +76,13 @@ function iniciarBarraLateral() {
 
 /* ---------- 3. Robozinho assistente ---------- */
 function iniciarRobo() {
-  const nome = document.body.dataset.nome;
-  const robo = Layout.assistente({ saudacao: nome ? `Oi, ${nome}! O que vamos aprender hoje?` : 'Oi! O que vamos aprender hoje?' });
+  const corpo = document.body;
+  const nome = corpo.dataset.nome;
+  // Acabou de criar a conta: o Bitó se apresenta (texto vindo do template).
+  const saudacao = corpo.dataset.bito
+    ? corpo.dataset.saudacao
+    : (nome ? `Oi, ${nome}! O que vamos aprender hoje?` : 'Oi! O que vamos aprender hoje?');
+  const robo = Layout.assistente({ saudacao });
   if (!robo) return;
 
   // Comenta a atividade em que o mouse (ou o dedo) está

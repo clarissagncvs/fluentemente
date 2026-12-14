@@ -7,7 +7,9 @@ from django.shortcuts import render
 @login_required
 def index(request):
     """Página inicial autenticada da plataforma."""
-    return render(request, "index.html")
+    # Primeira visita depois do cadastro: o Bitó se apresenta uma única vez.
+    boas_vindas_bito = request.session.pop("boas_vindas_bito", False)
+    return render(request, "index.html", {"boas_vindas_bito": boas_vindas_bito})
 
 
 def erro_403(request, exception=None):

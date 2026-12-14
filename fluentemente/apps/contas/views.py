@@ -26,6 +26,8 @@ def cadastro(request):
         user = form.save()
         login(request, user)
         messages.success(request, "Conta criada! Bem-vindo(a) ao FluenteMente.")
+        # O Bitó se apresenta na primeira página depois do cadastro.
+        request.session["boas_vindas_bito"] = True
         return redirect("index")
     return render(request, "contas/cadastro.html", {"form": form})
 

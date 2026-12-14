@@ -1,28 +1,21 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-{% include "partials/favicon.html" %}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memória Fonológica</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/memoria.css' %}?v=2">
-{% include "partials/tema_head.html" %}
-</head>
-<body>
-{% include "partials/icones.html" %}
 
+{% block titulo %}Memória Fonológica{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/memoria.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
+
+{% block conteudo %}
+<div class="jogo-pagina">
 <!-- CONFIG -->
 <div class="pg on" id="pg-cfg">
-  <div class="topo">
-    <a href="{% url 'index' %}" style="white-space:nowrap"><img src="{% static 'img/logo-fluentemente.png' %}" width="20" height="20" alt="" style="vertical-align:middle;margin-right:4px"> FluenteMente</a>
-    <div class="topo-tit"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-memoria"/></svg> Memória Fonológica</div>
-  </div>
   <div class="body">
+    {% include "partials/jogo_hero.html" with icone="i-memoria" titulo="Memória Fonológica" sub="Idade, estímulo e rodadas ajustáveis" %}
     <div class="card">
       <label>Idade</label>
-      <select id="cfg-idade" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb, #FDE68A var(--tint-mix), var(--color-surface));font-size:.88rem;background:var(--color-surface);color:color-mix(in srgb, #1A1A2E var(--ink-mix), var(--color-text-primary));outline:none;margin-bottom:12px">
+      <select id="cfg-idade">
         <option value="5">5 anos</option>
         <option value="6">6 anos / Pré-escola</option>
         <option value="7" selected>7 anos / 1º ano</option>
@@ -92,8 +85,10 @@
     </div>
   </div>
 </div>
+</div>
 
+{% endblock %}
+
+{% block js %}
 <script src="{% static 'js/memoria.js' %}?v=2"></script>
-{% include "partials/tema_fim.html" %}
-</body>
-</html>
+{% endblock %}

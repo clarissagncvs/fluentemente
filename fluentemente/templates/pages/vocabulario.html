@@ -1,29 +1,17 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-{% include "partials/favicon.html" %}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jogo de Vocabulário</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/vocabulario.css' %}?v=10">
-{% include "partials/tema_head.html" %}
-</head>
-<body>
-{% include "partials/icones.html" %}
 
-<!-- BARRA VOLTAR -->
-<div class="barra-topo">
-  <a href="{% url 'index' %}" class="bt-voltar"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-voltar"/></svg> FluenteMente</a>
-  <div class="bt-titulo"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-letras"/></svg> Vocabulário</div>
-  <div class="bt-espaco"></div>
-</div>
+{% block titulo %}Jogo de Vocabulário{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/vocabulario.css' %}?v=17">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
 
+{% block conteudo %}
+<div class="jogo-pagina">
+{% include "partials/jogo_hero.html" with icone="i-letras" titulo="Jogo de Vocabulário" sub="CogniHome · FluenteMente · CNCA" %}
 <!-- CONFIG -->
 <div class="pg ativa" id="pg-cfg">
-  <div class="logo"><svg class="icon logo-ic" aria-hidden="true"><use href="#i-letras"/></svg> Jogo de Vocabulário</div>
-  <div class="logo-sub">CogniHome · FluenteMente · CNCA</div>
   <div class="card-cfg">
     <h3><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-config"/></svg> Configurar</h3>
     <div class="row2">
@@ -106,8 +94,10 @@
   <button class="btn-novo" onclick="iniciar()"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Jogar de Novo</button>
   <button class="btn-bk" onclick="voltar()"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Voltar</button>
 </div>
+</div>
 
+{% endblock %}
+
+{% block js %}
 <script src="{% static 'js/vocabulario.js' %}?v=6"></script>
-{% include "partials/tema_fim.html" %}
-</body>
-</html>
+{% endblock %}

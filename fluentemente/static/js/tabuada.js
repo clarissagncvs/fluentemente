@@ -205,6 +205,19 @@ function questoesFiltradas() {
   return qs;
 }
 
+// Gira as alternativas para a resposta certa não ficar sempre na primeira posição.
+function opsDaQuestao(q, i) {
+  var n = q.ops.length;
+  var d = (i + 1) % n;
+  return q.ops.slice(d).concat(q.ops.slice(0, d));
+}
+
+function okDaQuestao(q, i) {
+  var n = q.ops.length;
+  var d = (i + 1) % n;
+  return (q.ok - d + n) % n;
+}
+
 function renderQuestoes() {
   document.getElementById('resultado').style.display = 'none';
   var qs = questoesFiltradas();
@@ -225,7 +238,7 @@ function renderQuestoes() {
     if (q.texto) html += '<div class="q-texto">' + q.texto + '</div>';
     if (q.conta) html += '<div class="q-conta">' + q.conta + '</div>';
     html += '<div class="ops" id="ops-' + i + '">';
-    q.ops.forEach(function(op, j) {
+    opsDaQuestao(q, i).forEach(function(op, j) {
       html += '<div class="op" id="op-' + i + '-' + j + '" onclick="responder(' + i + ',' + j + ')">' + op + '</div>';
     });
     html += '</div>';
@@ -241,14 +254,15 @@ function responder(qIdx, opIdx) {
   var q = qs[qIdx];
   if (respostas[qIdx] !== undefined) return;
   respostas[qIdx] = opIdx;
-  var certa = opIdx === q.ok;
+  var ok = okDaQuestao(q, qIdx);
+  var certa = opIdx === ok;
   if (certa) certas++; else erradas++;
 
   // Marcar opções
   var ops = document.getElementById('ops-' + qIdx).querySelectorAll('.op');
   ops.forEach(function(op){ op.classList.add('bloqueada'); });
   document.getElementById('op-' + qIdx + '-' + opIdx).classList.add(certa ? 'certa' : 'errada');
-  if (!certa) document.getElementById('op-' + qIdx + '-' + q.ok).classList.add('revelada');
+  if (!certa) document.getElementById('op-' + qIdx + '-' + ok).classList.add('revelada');
 
   // Feedback
   var fb = document.getElementById('fb-' + qIdx);

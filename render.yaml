@@ -1,0 +1,29 @@
+# Publica o FluenteMente no Render (teste).
+# No painel do Render: New > Blueprint > escolha este repositório e o branch.
+services:
+  - type: web
+    name: fluentemente-demo
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: fluentemente
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "chmod +x render_start.sh && ./render_start.sh"
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      # Base de dados SQLite: o Render apaga-a em cada deploy, por isso os
+      # dados de demonstração são recarregados no arranque.
+      - key: DB_ENGINE
+        value: sqlite
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_PASSWORD
+        value: Fluente12345
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: admin@fluentemente.demo

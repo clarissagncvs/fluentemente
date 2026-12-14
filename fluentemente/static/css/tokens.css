@@ -18,7 +18,7 @@
   --color-brand-tertiary: #00677a;     /* teal/petróleo */
   --color-brand-text: #00677a;         /* marca como TEXTO (legível sobre o fundo do tema) */
   --color-brand-accent-text: #5d4f9a;  /* roxo como TEXTO */
-  --color-heading: #14615a;            /* títulos em verde-petróleo (identidade lúdica) */
+  --color-heading: #000000;            /* títulos em preto */
 
   /* Cores semânticas de superfície */
   --color-surface: #ffffff;            /* fundo de cartões, modais */
@@ -46,9 +46,9 @@
   --color-bg-inverse: #1e293b;         /* fundo invertido (tema escuro) */
 
   /* Cores de texto */
-  --color-text-primary: #1a1d21;       /* texto principal */
-  --color-text-secondary: #4a5568;     /* texto secundário */
-  --color-text-muted: #5a6578;         /* texto suave/desabilitado */
+  --color-text-primary: #000000;       /* texto principal */
+  --color-text-secondary: #000000;     /* texto secundário */
+  --color-text-muted: #000000;         /* texto suave/desabilitado */
   --color-text-inverse: #ffffff;       /* texto em fundos escuros */
   --color-text-link: #6b46c1;          /* links */
   --color-text-link-hover: #553c9a;    /* links hover */
@@ -232,7 +232,7 @@
   color-scheme: dark;
   --color-brand-text: #5eead4;
   --color-brand-accent-text: #c4b5fd;
-  --color-heading: #7dd3c7;
+  --color-heading: #ffffff;
   --color-surface: #1e293b;
   --color-surface-hover: #334155;
   --color-surface-active: #475569;
@@ -254,9 +254,9 @@
   --color-bg-tertiary: #334155;
   --color-bg-inverse: #f8fafc;
 
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-text-muted: #ffffff;
   --color-text-inverse: #0f172a;
   --color-text-link: #9a8bd0;
   --color-text-link-hover: #c4b5fd;

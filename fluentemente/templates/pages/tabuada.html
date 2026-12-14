@@ -1,32 +1,16 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-{% include "partials/favicon.html" %}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matemática | FluenteMente</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/tabuada.css' %}?v=3">
-{% include "partials/tema_head.html" %}
-</head>
-<body>
-{% include "partials/icones.html" %}
 
-<div class="header">
-  <a class="header-marca" href="{% url 'index' %}" aria-label="FluenteMente — página inicial">
-    <img src="{% static 'img/logo-fluentemente.png' %}" width="26" height="26" alt="">
-    <span>FluenteMente</span>
-  </a>
-  <span class="header-tit"><svg class="icon" aria-hidden="true"><use href="#i-matematica"/></svg> Matemática</span>
-  <span class="header-serie" id="header-serie">1º ano</span>
-</div>
+{% block titulo %}Matemática{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/tabuada.css' %}?v=7">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
 
-<div class="hero">
-  <span class="hero-ic" aria-hidden="true"><svg class="icon"><use href="#i-matematica"/></svg></span>
-  <h1>Matemática BNCC</h1>
-  <p>4 operações · Problemas · 1º ao 5º ano · Alinhado à BNCC</p>
-</div>
+{% block conteudo %}
+<div class="jogo-pagina">
+{% include "partials/jogo_hero.html" with icone="i-matematica" titulo="Matemática BNCC" sub="4 operações · Problemas · 1º ao 5º ano" %}
+<span id="header-serie" hidden>1º ano</span>
 
 <!-- ABAS SÉRIE -->
 <div class="series-tabs">
@@ -77,8 +61,10 @@
     <button class="btn btn-outline" onclick="reiniciar()"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Recomeçar</button>
   </div>
 </div>
+</div>
 
+{% endblock %}
+
+{% block js %}
 <script src="{% static 'js/tabuada.js' %}?v=2"></script>
-{% include "partials/tema_fim.html" %}
-</body>
-</html>
+{% endblock %}

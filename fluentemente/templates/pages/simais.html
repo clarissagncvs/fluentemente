@@ -1,40 +1,19 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-{% include "partials/favicon.html" %}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+{% block titulo %}SIMAIS Alfa RN{% endblock %}
+{% block css %}
 <link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SIMAIS Alfa">
-<meta name="theme-color" content="#1E3A5F">
-<title>SIMAIS Alfa RN | FluenteMente</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/simais.css' %}?v=5">
-{% include "partials/tema_head.html" %}
-</head>
-<body>
-{% include "partials/icones.html" %}
+<link rel="stylesheet" href="{% static 'css/simais.css' %}?v=7">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
 
-<div class="topo">
-  <a class="topo-marca" href="{% url 'index' %}" aria-label="FluenteMente — página inicial">
-    <img src="{% static 'img/logo-fluentemente.png' %}" width="24" height="24" alt="">
-    <span>FluenteMente</span>
-  </a>
-  <div class="topo-tit"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg> SIMAIS Alfa RN</div>
-  <span class="topo-badge">PRO-ALFA 2026</span>
-</div>
-
+{% block conteudo %}
+<div class="jogo-pagina">
+{% include "partials/jogo_hero.html" with icone="i-checklist" titulo="SIMAIS Alfa RN" sub="Matriz D01–D08 · PRO-ALFA RN · SEEC/RN 2026" %}
 <!-- ══ MENU ══ -->
 <div class="pg ativa" id="pg-menu">
 <div class="wrap">
-  <div class="hero">
-    <div class="hero-ic"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg></div>
-    <div class="hero-tit">SIMAIS Alfa RN</div>
-    <div class="hero-sub">Simulado alinhado à Matriz D01–D08 · PRO-ALFA RN · SEEC/RN 2026</div>
-  </div>
-
   <div class="tabs-menu">
     <button class="tab on" onclick="abaMenu('simulado',this)"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg> Simulado</button>
     <button class="tab" onclick="abaMenu('treino',this)"><svg class="icon" aria-hidden="true"><use href="#i-alvo"/></svg> Treino</button>
@@ -179,8 +158,10 @@
   </div>
   <div id="pdf-conteudo"></div>
 </div>
+</div>
 
+{% endblock %}
+
+{% block js %}
 <script src="{% static 'js/simais.js' %}?v=2"></script>
-{% include "partials/tema_fim.html" %}
-</body>
-</html>
+{% endblock %}

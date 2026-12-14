@@ -3,9 +3,10 @@
 
 {% block titulo %}{% block titulo_atividade %}Atividade{% endblock %}{% endblock %}
 {% block saudacao %}{% block saudacao_atividade %}Vamos aprender!{% endblock %}{% endblock %}
+{% block classe_layout %} layout-atividade{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/atividade.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/atividade.css' %}?v=6">
 {% block css_atividade %}{% endblock %}
 {% endblock %}
 
@@ -194,6 +195,7 @@
 {% endblock %}
 
 {% block js %}
+<script src="{% static 'js/app.js' %}?v=2"></script>
 <script src="{% static 'js/atividade.js' %}?v=2"></script>
 {% block js_atividade %}{% endblock %}
 {% endblock %}

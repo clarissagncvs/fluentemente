@@ -23,11 +23,11 @@ from .views import index, page
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", index, name="index"),
-    path("<str:template_name>/", page, name="page"),
     path("alunos/", include("apps.alunos.urls")),
     path("avaliacoes/", include("apps.avaliacoes.urls")),
     path("contas/", include("apps.contas.urls")),
     path("jogos/", include("apps.jogos.urls")),
     path("organizacoes/", include("apps.organizacoes.urls")),
     path("relatorios/", include("apps.relatorios.urls")),
+    path("<str:template_name>/", page, name="page"),
 ]

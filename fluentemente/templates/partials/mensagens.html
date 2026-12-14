@@ -1,0 +1,5 @@
+{% if messages %}
+<ul class="mensagens" role="status" aria-live="polite">
+  {% for mensagem in messages %}<li class="mensagem mensagem-{{ mensagem.tags }}">{{ mensagem }}</li>{% endfor %}
+</ul>
+{% endif %}

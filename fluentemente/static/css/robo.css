@@ -1,0 +1,275 @@
+/* ==========================================================================
+   FluenteMente — Robô Mascote (v3)
+   Montado por camadas (partials/robo.html + js/robo.js)
+   Todas as posições são porcentagens de um "palco" de 785 x 908 unidades.
+   Melhorias v3: animações mais naturais, easing orgânico, sincronização melhorada.
+   ========================================================================== */
+
+/* ---------- 1. Caixa do robô e balão ---------- */
+.robo {
+  --tam: 140px;
+  position: relative;
+  width: var(--tam);
+  aspect-ratio: 785 / 908;
+  pointer-events: none;
+  user-select: none;
+  /* Otimização: will-change apenas nas propriedades animadas */
+  will-change: transform;
+}
+
+.r-palco { position: absolute; inset: 0; animation: r-flutuar 4s ease-in-out infinite alternate; }
+.r-palco img { display: block; }
+.r-palco > *, .r-braco > *, .r-cabeca > *, .r-rosto > * { position: absolute; }
+
+.robo-balao {
+  position: absolute; z-index: 5;
+  bottom: 92%; right: 6%;
+  width: max-content; max-width: min(220px, 62vw);
+  padding: 7px 12px;
+  border: 2.5px solid var(--color-text-primary); border-radius: 16px;
+  background: var(--color-surface); color: var(--color-text-primary);
+  font: 700 .78rem/1.3 var(--font-family-base); text-align: center;
+  box-shadow: var(--shadow-lg);
+  transform-origin: 80% 100%;
+  animation: r-surgir .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.robo-balao[hidden] { display: none; }
+
+/* Rabinho do balão */
+.robo-balao::after {
+  content: ""; position: absolute; right: 22px; bottom: -8px;
+  width: 11px; height: 11px; background: var(--color-surface);
+  border-right: 2.5px solid var(--color-text-primary); border-bottom: 2.5px solid var(--color-text-primary);
+  transform: rotate(45deg);
+}
+
+/* ---------- 2. Camadas ---------- */
+.r-sombra {
+  left: 25%; bottom: 0; width: 50%; height: 4.5%;
+  border-radius: 50%; background: color-mix(in srgb, var(--color-shadow-robot) 14%, transparent);
+  animation: r-sombra 4s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.r-corpo { left: 26.62%; top: 58.37%; width: 47.01%; height: auto; }
+
+/* Braços: centro de rotação no ombro (a mão já faz parte da peça) */
+.r-braco {
+  inset: 0;
+  z-index: 2; /* braço levantado fica na frente da cabeça */
+  transform: rotate(var(--ang, 0deg));
+  transition: transform .55s cubic-bezier(0.3, 1.4, 0.5, 1);
+  will-change: transform;
+}
+.r-braco-esq { transform-origin: 31.38% 67.73%; }
+.r-braco-dir { transform-origin: 68.75% 67.84%; }
+.r-braco-esq .r-braco-img { left: 11%;    top: 61.78%; width: 23.06%; height: auto; }
+.r-braco-dir .r-braco-img { left: 66.20%; top: 61.90%; width: 22.93%; height: auto; }
+
+/* Braço do aceno: imagem avulsa, já desenhada levantada. */
+.r-braco-aceno {
+  left: -11%; top: 28.5%; width: 50%;
+  transform-origin: 85% 88%;
+  display: none;
+  z-index: 3;
+}
+.r-braco-aceno img { display: block; width: 100%; height: auto; }
+.robo.acenando .r-braco-aceno { display: block; animation: r-onda-aceno .6s ease-in-out infinite alternate; }
+.robo.acenando .r-braco-esq { opacity: 0; }
+@keyframes r-onda-aceno {
+  from { transform: rotate(-7deg); }
+  to   { transform: rotate(7deg); }
+}
+
+/* Cabeça + rosto balançam juntos */
+.r-cabeca {
+  inset: 0;
+  transform-origin: 50% 57.7%;
+  animation: r-cabecear 5s ease-in-out infinite alternate;
+  /* rotate soma com a animação: --incl é inclinação extra */
+  rotate: var(--incl, 0deg);
+  transition: rotate .5s cubic-bezier(0.3, 1.3, 0.5, 1);
+  will-change: transform, rotate;
+}
+
+/* Rosto desliza na tela do visor para "olhar" */
+.r-rosto {
+  left: 24.71%; top: 24.67%; width: 49.04%; height: 25.11%;
+  transform: translate(var(--ox, 0%), var(--oy, 0%)) scale(calc(1 - var(--ab, 0) * .05), calc(1 - var(--ab, 0) * .02));
+  transform-origin: 50% 50%;
+  transition: transform .3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.r-cabeca-img { left: 8.03%; top: 0; width: 83.57%; height: auto; }
+.r-olhos { left: 4%; top: 6%; width: 92%; height: 46%; display: flex; align-items: center; justify-content: center; }
+.r-olhos img { width: 100%; height: auto; transition: opacity .15s ease; }
+.r-boca { left: 22%; top: 63%; width: 56%; height: 30%; display: flex; align-items: center; justify-content: center; }
+.r-boca img { width: 100%; height: auto; transition: opacity .15s ease; }
+
+/* Aura de bolinhas flutuando */
+.r-aura { inset: 0; width: 100%; height: 100%; opacity: .8; animation: r-aura 6s ease-in-out infinite alternate; will-change: transform; }
+@keyframes r-aura { from { transform: translateY(1.5%); } to { transform: translateY(-2.5%); } }
+
+/* Respiração sutil (escala quase imperceptível) */
+.r-palco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: r-respirar 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes r-respirar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.005); }
+}
+
+/* Pose esconder olhos: braços por cima da cabeça */
+.robo.cobrindo .r-braco { z-index: 3; }
+
+/* Estados especiais para micro-expressões */
+.robo.pensando .r-braco-dir {
+  animation: r-pensando-braco 1.2s ease-in-out infinite;
+  transform-origin: 68.75% 67.84%;
+}
+
+@keyframes r-pensando-braco {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+.robo.confuso .r-cabeca {
+  animation: r-confuso-cabeca 0.8s ease-in-out infinite;
+}
+
+@keyframes r-confuso-cabeca {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -8deg; }
+  50% { rotate: 8deg; }
+  75% { rotate: -8deg; }
+}
+
+.robo.curioso .r-cabeca {
+  animation: r-curioso-inclinar 2s ease-in-out infinite alternate;
+}
+
+@keyframes r-curioso-inclinar {
+  from { rotate: 6deg; }
+  to { rotate: -6deg; }
+}
+
+.robo.atento .r-olhos {
+  animation: r-atento-brilho 3s ease-in-out infinite;
+}
+
+@keyframes r-atento-brilho {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ---------- 3. Símbolos ---------- */
+.r-simbolo { right: -4%; top: 0; z-index: 3; width: 20%; height: auto; animation: r-pop .4s cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform, opacity; }
+.r-simbolo[hidden] { display: none; }
+
+.r-zzz {
+  right: 4%; top: 2%; z-index: 3;
+  font: 700 1.5rem var(--font-family-display); color: var(--color-brand-primary);
+  animation: r-zzz 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.r-zzz[hidden] { display: none; }
+.r-zzz small { font-size: .75em; margin-left: 2px; opacity: .8; }
+
+/* ---------- 4. Animações ---------- */
+
+/* Flutuação mais suave e natural (ease-in-out mais longo) */
+@keyframes r-flutuar {
+  0%   { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-2%) rotate(0.3deg); }
+  50%  { transform: translateY(-3.5%) rotate(0deg); }
+  75%  { transform: translateY(-2%) rotate(-0.3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Sombra sincronizada com flutuação */
+@keyframes r-sombra {
+  0%   { transform: scaleX(1) scaleY(1); opacity: .14; }
+  50%  { transform: scaleX(.82) scaleY(.9); opacity: .08; }
+  100% { transform: scaleX(1) scaleY(1); opacity: .14; }
+}
+
+/* Cabecear mais orgânico - micro movimentos */
+@keyframes r-cabecear {
+  0%   { transform: rotate(-1.2deg); }
+  20%  { transform: rotate(-0.8deg); }
+  40%  { transform: rotate(0.5deg); }
+  60%  { transform: rotate(1.2deg); }
+  80%  { transform: rotate(0.5deg); }
+  100% { transform: rotate(-1.2deg); }
+}
+
+/* Entrada do balão */
+@keyframes r-surgir {
+  from { opacity: 0; transform: scale(.8) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Pop dos símbolos */
+@keyframes r-pop {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  50%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Zzz mais natural */
+@keyframes r-zzz {
+  0%   { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+  20%  { opacity: 1; transform: translate(2px, 0) scale(1); }
+  60%  { opacity: 1; transform: translate(6px, -6px) scale(1.1); }
+  100% { opacity: 0; transform: translate(12px, -16px) scale(0.9); }
+}
+
+/* Braço balançando (tchau) */
+@keyframes r-onda {
+  from { transform: rotate(calc(var(--ang) - 8deg)); }
+  to   { transform: rotate(calc(var(--ang) + 8deg)); }
+}
+.r-braco.onda { animation: r-onda .6s ease-in-out infinite alternate; }
+
+/* Pulinho de comemoração */
+.robo.pula .r-palco { animation: r-pulo .5s cubic-bezier(0.34, 1.56, 0.64, 1) 3; }
+@keyframes r-pulo {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-10%); }
+  50%  { transform: translateY(-12%); }
+  60%  { transform: translateY(-8%); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- 5. Acessibilidade: Redução de Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .r-palco, .r-aura, .r-sombra, .r-cabeca, .r-zzz, .r-braco.onda, .r-braco-aceno, .robo.pula .r-palco { animation: none !important; }
+  .r-braco, .r-cabeca, .r-rosto, .r-olhos img, .r-boca img { transition: none !important; }
+  .robo-balao { animation: none !important; }
+  .r-simbolo { animation: none !important; }
+}
+
+html[data-movimento="reduzido"] .r-palco,
+html[data-movimento="reduzido"] .r-aura,
+html[data-movimento="reduzido"] .r-sombra,
+html[data-movimento="reduzido"] .r-cabeca,
+html[data-movimento="reduzido"] .r-zzz,
+html[data-movimento="reduzido"] .r-braco.onda,
+html[data-movimento="reduzido"] .r-braco-aceno,
+html[data-movimento="reduzido"] .robo.pula .r-palco { animation: none !important; }
+html[data-movimento="reduzido"] .r-braco,
+html[data-movimento="reduzido"] .r-cabeca,
+html[data-movimento="reduzido"] .r-rosto,
+html[data-movimento="reduzido"] .r-olhos img,
+html[data-movimento="reduzido"] .r-boca img { transition: none !important; }
+
+html[data-robo="off"] .robo { display: none !important; }
+
+/* Atenção: não usar content-visibility aqui. Ele recorta o desenho na caixa
+   do robô e corta as antenas quando a cabeça se inclina. */

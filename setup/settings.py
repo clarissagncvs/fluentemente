@@ -12,7 +12,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
+from decouple import config
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
+
 
 load_dotenv()
 
@@ -23,13 +27,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-secret-key")
+try:
+    debug_value = int(os.environ.get("DJANGO_DEBUG", "0"))
+except ValueError as exc:
+    raise ImproperlyConfigured("DJANGO_DEBUG deve ser 0 ou 1.") from exc
+if debug_value not in (0, 1):
+    raise ImproperlyConfigured("DJANGO_DEBUG deve ser 0 ou 1.")
+DEBUG = bool(debug_value)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = int(os.environ.get("DJANGO_DEBUG", default=1))
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("Defina DJANGO_SECRET_KEY antes de iniciar fora do modo de desenvolvimento.")
+    SECRET_KEY = get_random_secret_key()
 
-ALLOWED_HOSTS = [host for host in str(os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")).split(",") if host]
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in str(os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")).split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -82,12 +98,37 @@ WSGI_APPLICATION = "setup.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DB_ENGINE = os.environ.get("DB_ENGINE", "sqlite").strip().lower()
+if DB_ENGINE == "postgresql":
+    required_db_settings = ("DB_NAME", "DB_USER", "DB_HOST", "DB_PORT")
+    missing_db_settings = [name for name in required_db_settings if not os.environ.get(name)]
+    if missing_db_settings:
+        raise ImproperlyConfigured(
+            "Defina estas variáveis no .env para usar PostgreSQL: " + ", ".join(missing_db_settings)
+        )
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ["DB_NAME"],
+            "USER": os.environ["DB_USER"],
+            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+            "HOST": os.environ["DB_HOST"],
+            "PORT": os.environ["DB_PORT"],
+        }
     }
-}
+elif DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
+else:
+    raise ImproperlyConfigured("DB_ENGINE deve ser 'sqlite' ou 'postgresql'.")
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "index"
+LOGOUT_REDIRECT_URL = "login"
 
 
 # Password validation
@@ -129,7 +170,12 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 SECURE_BROWSER_XSS_FILTER = True
-SECURE_CONTENT_TYPE_NOSNIFFEN = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
-CSRF_COOKIE_SECURE = False
-SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_SECONDS = 31_536_000 if not DEBUG else 0
+# Enable these only after confirming every subdomain is HTTPS-only.
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False

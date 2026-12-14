@@ -1,0 +1,128 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include "partials/favicon.html" %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef8f3">
+  <meta name="description" content="{% block descricao %}FluenteMente: atividades, jogos e avaliações para apoiar a aprendizagem das crianças.{% endblock %}">
+  <title>{% block titulo %}FluenteMente{% endblock %} | FluenteMente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+
+  {# Tema antes do CSS: evita o flash do tema claro #}
+  {% include "partials/tema_inicial.html" %}
+
+  <!-- Design System CSS (ordem importa: tokens → temas → componentes → específicos) -->
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=10">
+  <link rel="stylesheet" href="{% static 'css/temas.css' %}?v=9">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=26">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'css/robo.css' %}?v=30">
+  {% block css %}{% endblock %}
+
+  <!-- Acessibilidade (precisa carregar cedo para evitar flash) -->
+  <script src="{% static 'js/acessibilidade.js' %}?v=2"></script>
+  <link rel="stylesheet" href="{% static 'css/acessibilidade.css' %}?v=2">
+
+  <!-- Seletor de Tema (JS no head para evitar flash de tema) -->
+  <script src="{% static 'js/tema.js' %}?v=4" defer></script>
+</head>
+<body data-nome="{{ nome_exibicao }}" data-saudacao="{% block saudacao %}Oi! Posso ajudar?{% endblock %}"{% block atributos_corpo %}{% endblock %}{% block classe_corpo %}{% endblock %}>
+
+{% include "partials/icones.html" %}
+<a class="sr-only" href="#conteudo-principal">Ir para o conteúdo</a>
+
+<!-- ============================ TOPO ============================ -->
+<header class="topbar">
+  <div class="topbar-start">
+    {% block botao_menu_lateral %}
+    <button class="topbar-menu" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu de navegação">
+      <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    {% endblock %}
+    <a class="brand" href="{% url 'index' %}" aria-label="FluenteMente - página inicial">
+      <span class="brand-logo"><img src="{% static 'img/logo-fluentemente.png' %}" width="40" height="40" alt=""></span>
+      <span class="brand-name">Fluentemente</span>
+    </a>
+  </div>
+
+  <div class="topbar-actions">
+    {% if not user.is_authenticated %}
+      <a class="btn btn-secondary" href="{% url 'login' %}">Entrar</a>
+      <a class="btn btn-primary" href="{% url 'cadastro' %}">Registrar</a>
+    {% endif %}
+    {% block topo_busca %}{% endblock %}
+    {% include "partials/seletor_tema.html" %}
+  </div>
+</header>
+
+<!-- Overlay da sidebar no mobile -->
+{% block overlay_sidebar %}
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+{% endblock %}
+
+<div class="layout{% block classe_layout %}{% endblock %}" id="layout">
+
+  <!-- ======================= BARRA LATERAL ======================= -->
+  {% block sidebar %}
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal" tabindex="-1">
+    <!-- Header fixo da sidebar -->
+    <div class="sidebar-header">
+      {% block sidebar_header %}
+        <span class="sidebar-caption">Menu</span>
+      {% endblock %}
+      <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Fechar menu de navegação">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-fechar"/></svg>
+      </button>
+    </div>
+
+    <!-- Área rolável - navegação principal -->
+    <div class="sidebar-content" role="navigation" aria-label="Menu principal">
+      <nav class="side-nav">
+        {% block menu_topo %}{% endblock %}
+        {% include "partials/menu_principal.html" %}
+      </nav>
+    </div>
+
+    <!-- Footer fixo da sidebar - área do usuário -->
+    <div class="sidebar-footer">
+      {% if user.is_authenticated %}
+      <a class="side-user" href="{% url 'configuracoes' %}" title="Configurações da conta">
+        <span class="user-avatar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-usuario"/></svg></span>
+        <span>{{ nome_exibicao|truncatechars:16 }}</span>
+      </a>
+      {% else %}
+      <a class="side-user" href="{% url 'login' %}">
+        <span class="user-avatar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-usuario"/></svg></span>
+        <span>Entrar</span>
+      </a>
+      {% endif %}
+    </div>
+  </aside>
+  {% endblock %}
+
+  {% block controle_sidebar %}{% endblock %}
+
+  <!-- ======================== CONTEÚDO ======================== -->
+  <main class="main-container" id="conteudo-principal" role="main">
+    {% include "partials/mensagens.html" %}
+    {% block conteudo %}{% endblock %}
+    {% include "partials/footer.html" %}
+  </main>
+</div>
+
+<!-- Assistente: o robozinho fica no cantinho (o palco é decorativo; o balão é anunciado) -->
+<div class="assistente">
+  {% include "partials/robo.html" %}
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'js/robo.js' %}?v=20"></script>
+<script src="{% static 'js/layout.js' %}?v=6"></script>
+<script src="{% static 'js/robo-publico.js' %}?v=1"></script>
+{% block js %}<script src="{% static 'js/app.js' %}?v=2"></script>{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Confirmar exclusão{% endblock %}
+{% block saudacao %}Tem certeza? Essa ação não pode ser desfeita.{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Excluir "{{ objeto }}"?</h1>
+    <p>{{ aviso|default:"Esta ação não pode ser desfeita." }}</p>
+  </div>
+</div>
+<form class="panel" method="post">
+  {% csrf_token %}
+  <div class="form-actions" style="margin-top:0">
+    <button class="btn btn-danger" type="submit">Sim, excluir</button>
+    <a class="btn btn-ghost" href="{% url voltar.url_name voltar.pk %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

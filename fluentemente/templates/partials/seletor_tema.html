@@ -1,0 +1,41 @@
+{% load static %}
+{% comment %}
+  Seletor de Tema Visual — FluenteMente
+  Uso: {% include "partials/seletor_tema.html" %}
+  Requer: css/tokens.css, css/temas.css, css/components.css, js/tema.js
+  Os estilos ficam em components.css (seção 27) para não repetir <style> em cada página.
+{% endcomment %}
+<div class="theme-selector" id="theme-selector">
+  <button
+    class="theme-trigger"
+    id="theme-trigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="theme-menu"
+    aria-label="Alterar tema visual (atual: {{ tema_atual|default:'claro' }})"
+  >
+    <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-paleta"/></svg>
+  </button>
+
+  <div class="theme-dropdown" id="theme-menu" role="radiogroup" aria-label="Temas disponíveis" hidden>
+    <button type="button" class="theme-option" data-tema-opcao="claro" role="radio" aria-checked="{% if tema_atual == 'claro' or not tema_atual %}true{% else %}false{% endif %}" tabindex="{% if tema_atual == 'claro' or not tema_atual %}0{% else %}-1{% endif %}">
+      <span class="theme-preview theme-claro" aria-hidden="true"></span>
+      <span class="theme-label">Claro</span>
+    </button>
+    <button type="button" class="theme-option" data-tema-opcao="escuro" role="radio" aria-checked="{% if tema_atual == 'escuro' %}true{% else %}false{% endif %}" tabindex="{% if tema_atual == 'escuro' %}0{% else %}-1{% endif %}">
+      <span class="theme-preview theme-escuro" aria-hidden="true"></span>
+      <span class="theme-label">Escuro</span>
+      <svg class="icon theme-check" width="18" height="18" aria-hidden="true" {% if tema_atual != 'escuro' %}hidden{% endif %}><use href="#i-check"/></svg>
+    </button>
+    <button type="button" class="theme-option" data-tema-opcao="alto-contraste" role="radio" aria-checked="{% if tema_atual == 'alto-contraste' %}true{% else %}false{% endif %}" tabindex="{% if tema_atual == 'alto-contraste' %}0{% else %}-1{% endif %}">
+      <span class="theme-preview theme-alto-contraste" aria-hidden="true"></span>
+      <span class="theme-label">Alto contraste</span>
+      <svg class="icon theme-check" width="18" height="18" aria-hidden="true" {% if tema_atual != 'alto-contraste' %}hidden{% endif %}><use href="#i-check"/></svg>
+    </button>
+    <button type="button" class="theme-option" data-tema-opcao="suave" role="radio" aria-checked="{% if tema_atual == 'suave' %}true{% else %}false{% endif %}" tabindex="{% if tema_atual == 'suave' %}0{% else %}-1{% endif %}">
+      <span class="theme-preview theme-suave" aria-hidden="true"></span>
+      <span class="theme-label">Suave</span>
+      <svg class="icon theme-check" width="18" height="18" aria-hidden="true" {% if tema_atual != 'suave' %}hidden{% endif %}><use href="#i-check"/></svg>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Organizações{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Organizações</h1>
+    <p>Escolas e clínicas que usam o FluenteMente.</p>
+  </div>
+  {% if eh_admin %}<div class="page-actions"><a class="btn btn-primary" href="{% url 'organizacao_nova' %}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-mais"/></svg> Nova organização</a></div>{% endif %}
+</div>
+<div class="cards">{% for o in organizacoes %}<a class="module-card accent-blue" href="{% url 'organizacao_detalhe' o.pk %}"><span class="module-icon"><svg class="icon" aria-hidden="true"><use href="#i-predio"/></svg></span><span class="module-copy"><strong>{{ o.nome }}</strong><small>{{ o.cidade|default:"—" }}</small></span></a>
+{% empty %}<p class="vazio">Você ainda não faz parte de uma organização. Peça a um administrador para vincular a sua conta.</p>{% endfor %}</div>
+{% endblock %}

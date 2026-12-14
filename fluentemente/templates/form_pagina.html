@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block saudacao %}Preencha com calma. Estou aqui!{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <p class="breadcrumb"><a href="{% url voltar_url %}">← Voltar</a></p>
+    <h1>{{ titulo }}</h1>
+    {% if subtitulo %}<p>{{ subtitulo }}</p>{% endif %}
+  </div>
+</div>
+
+<form class="panel" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+  <ul class="errorlist" role="alert">{% for erro in form.non_field_errors %}<li>{{ erro }}</li>{% endfor %}</ul>
+  {% endif %}
+  <div class="form-grid">
+    {% for campo in form %}{% include "partials/campo.html" %}{% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ botao|default:"Salvar" }}</button>
+    <a class="btn btn-ghost" href="{% url voltar_url %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

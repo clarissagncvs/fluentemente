@@ -1,0 +1,468 @@
+/* ==========================================================================
+   FluenteMente — Tela de Login (estende o Design System)
+   Apenas sobrescreve/adiciona estilos específicos da página de login.
+   O cenário decorativo (sol, nuvens, grama, flores) fica APENAS aqui.
+   ========================================================================== */
+
+/* ---------- 1. Sobrescritas de variáveis para login ---------- */
+.layout.layout-sem-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.login-page {
+  /* O body já tem background do tokens.css via .login-page body */
+}
+
+/* Forçar cenário ativo apenas em páginas de login */
+.login-page .tema-cenario.login-active {
+  display: block;
+}
+
+/* Céu azul do material de referência (login e cadastro) */
+.login-page body {
+  background: linear-gradient(180deg, #cfe9f8 0%, #e2f4fb 55%, #eefaf4 100%);
+}
+[data-tema="escuro"].login-page body {
+  background: linear-gradient(180deg, #0b1c2a 0%, #0f172a 100%);
+}
+
+/* ---------- 2. Cenário Decorativo (apenas login) ---------- */
+.scene.tema-cenario.login-active {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene.tema-cenario.login-active .art {
+  position: absolute;
+  height: auto;
+  user-select: none;
+}
+
+.scene.tema-cenario.login-active .tc-sol {
+  top: -4%; right: 2%;
+  width: clamp(150px, 30vw, 320px);
+  transform-origin: 50% 50%;
+  /* balança para um lado e para o outro (sem girar sem parar) */
+  animation: sol-balanco 6s ease-in-out infinite alternate;
+}
+
+/* Lua provisória: substitui o sol no tema escuro até o modelo final chegar */
+.scene.tema-cenario.login-active .tc-lua {
+  top: -4%; right: 2%;
+  width: clamp(120px, 22vw, 240px);
+  display: none;
+  filter: drop-shadow(0 0 20px rgba(253, 230, 138, .3));
+  animation: flutuar 9s ease-in-out infinite;
+}
+[data-tema="escuro"] .scene.tema-cenario.login-active .tc-lua { display: block; }
+[data-tema="escuro"] .scene.tema-cenario.login-active .tc-sol { display: none; }
+
+.scene.tema-cenario.login-active .tc-nuvem {
+  opacity: .95;
+  animation: flutuar 10s ease-in-out infinite;
+}
+.scene.tema-cenario.login-active .tc-nuvem-1 { top: 2%; left: -6%; width: clamp(150px, 30vw, 330px); }
+.scene.tema-cenario.login-active .tc-nuvem-2 { top: 38%; right: -8%; width: clamp(130px, 26vw, 280px); animation-delay: -4s; }
+.scene.tema-cenario.login-active .tc-nuvem-3 { top: 64%; left: -8%; width: clamp(120px, 22vw, 240px); animation-delay: -7s; }
+
+.scene.tema-cenario.login-active .tc-grama {
+  position: absolute; left: 0; right: 0; bottom: -6px;
+  height: clamp(96px, 20vh, 190px);
+  /* O desenho da grama é transparente na base: um verde sólido por baixo fecha
+     o vão entre as repetições e deixa a faixa contínua. */
+  /* Duas cópias deslocadas: uma preenche os vãos transparentes da outra,
+     então o céu não aparece mais entre as moitas. */
+  background-image:
+    url("../img/login/grama.png"),
+    url("../img/login/grama.png"),
+    linear-gradient(180deg, rgba(92, 177, 101, 0) 0%, #5cb165 26%, #41964b 100%);
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  background-size: auto 100%, auto 100%, 100% 52%;
+  background-position: left bottom, 150px calc(100% - 8px), center bottom;
+}
+
+.scene.tema-cenario.login-active .tc-flor { bottom: clamp(26px, 5vh, 54px); }
+.scene.tema-cenario.login-active .tc-flor-1 { left: 5%; width: clamp(88px, 12vw, 160px); }
+.scene.tema-cenario.login-active .tc-flor-2 { right: 6%; width: clamp(58px, 8vw, 110px); }
+
+.scene.tema-cenario.login-active .tc-borboleta {
+  left: 12%; top: 54%; width: clamp(40px, 5.5vw, 70px);
+  animation: voar 7s ease-in-out infinite;
+}
+
+/* Borboleta azul extra (login.html original) */
+.scene.tema-cenario.login-active .butterfly-blue {
+  left: 12%; top: 20%; width: clamp(35px, 5vw, 60px);
+  animation: voar 8s ease-in-out infinite reverse;
+}
+
+/* ---------- 3. Palco / Stage ---------- */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 6vh, 56px);
+  padding: 28px 16px clamp(120px, 22vh, 190px);
+}
+
+.logo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .02em;
+  font-size: clamp(2.4rem, 6.4vw, 3.6rem);
+  line-height: 1;
+  text-align: center;
+  color: var(--color-brand-text);
+  text-shadow: 0 3px 0 var(--color-surface), 0 6px 14px color-mix(in srgb, var(--color-brand-tertiary) 20%, transparent);
+}
+
+/* Logo: robô com fundo transparente, solto ao lado do nome */
+.logo-selo {
+  width: clamp(58px, 13vw, 92px);
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.logo-selo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--color-shadow-card) 24%, transparent));
+}
+
+.logo a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+.logo a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+}
+
+/* ---------- 4. Card de Login ---------- */
+.login-wrap {
+  position: relative;
+  width: min(88vw, 380px);
+}
+
+.login-wrap.larga { width: min(92vw, 460px); }
+
+.login-card.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(22px, 4vh, 32px) clamp(20px, 6vw, 30px) clamp(20px, 4vh, 28px);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: blur(6px);
+  border: 3px solid color-mix(in srgb, var(--color-surface) 70%, transparent);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--color-shadow-card) 16%, transparent);
+}
+
+.card-head { text-align: center; margin-bottom: var(--space-1); }
+.card-head h2 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  color: var(--color-brand-text);
+}
+.card-head p {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+/* Formulário dentro do login */
+.login-form .field { gap: var(--space-2); }
+.login-form .field label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-1);
+}
+
+/* Input wrapper compatibilidade */
+.login-form .input-wrapper {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding-left: var(--space-4);
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-medium);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+.login-form .input-wrapper:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-focus);
+  color: var(--color-brand-primary);
+}
+.login-form .input-wrapper .icon {
+  position: static;
+  margin-right: var(--space-2);
+  flex-shrink: 0;
+}
+.login-form .input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base);
+  color: var(--color-text-primary);
+}
+.login-form .input-wrapper input::placeholder { color: var(--color-text-muted); }
+
+/* O campo interno é transparente: o foco aparece só na moldura do wrapper,
+   sem desenhar uma segunda borda/anél de foco por dentro do campo. */
+.login-form .input-wrapper input:focus,
+.login-form .input-wrapper input:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Botão ver senha */
+.login-form .input-with-action .btn-icon {
+  position: static;
+  transform: none;
+  width: 38px;
+  height: 38px;
+  margin-left: var(--space-2);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+.login-form .input-with-action .btn-icon:hover {
+  background: color-mix(in srgb, var(--color-brand-primary) 10%, transparent);
+  color: var(--color-brand-primary);
+}
+.login-form .input-with-action .btn-icon:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Alert de erro */
+.login-form .alert {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+.login-form .alert[hidden] { display: none; }
+.login-form .alert .icon { width: 18px; height: 18px; margin-top: 1px; }
+
+/* Botão entrar */
+.login-form .btn-primary.btn-lg.w-full {
+  height: 52px;
+  margin-top: var(--space-6);
+  font-size: var(--font-size-lg);
+  box-shadow: 0 4px 0 var(--color-brand-primary-dark);
+}
+.login-form .btn-primary.btn-lg.w-full:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-brand-primary-dark);
+}
+.login-form .btn-primary.btn-lg.w-full:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-brand-primary-dark);
+}
+
+/* Links */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-3);
+}
+
+/* Seletor de tema nas páginas públicas (canto inferior esquerdo) */
+.theme-selector-public {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-dropdown);
+}
+
+/* No rodapé a lista de temas abre para cima e para a direita */
+.theme-selector-public .theme-dropdown {
+  top: auto;
+  bottom: calc(100% + var(--space-2));
+  right: auto;
+  left: 0;
+}
+
+/* Cadastro: mais espaço antes do botão e sem o robô pequeno do canto */
+.login-card form > .btn { margin-top: var(--space-6); }
+.layout-sem-sidebar ~ .assistente { display: none; }
+
+@media (max-width: 420px) {
+  .links { font-size: var(--font-size-xs); }
+  .login-card.card { padding: clamp(24px, 4vh, 30px) var(--space-4) var(--space-5); }
+}
+.links a {
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.links a:hover { color: var(--color-brand-primary-dark); text-decoration: underline; }
+.links a:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+/* Borboleta roxa pousada no canto do cartão */
+.butterfly-purple {
+  position: absolute;
+  top: -44px;
+  right: 4%;
+  width: clamp(50px, 14vw, 68px);
+  z-index: 3;
+  animation: voar 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- 5. Robozinho no Login ---------- */
+.login-wrap .robo {
+  position: absolute;
+  right: -16px;
+  bottom: -158px;
+  --tam: 118px;
+  z-index: 3;
+}
+/* O braço especial do aceno fica só nas atividades; no login o robô mantém o braço normal. */
+.login-wrap .r-braco-aceno { display: none !important; }
+.login-wrap .robo.acenando .r-braco-esq { opacity: 1; }
+/* No celular o balão usa o posicionamento padrão (acima do robô, preso à viewport). */
+
+/* Mascote em imagem única (login e páginas públicas) */
+.login-wrap .robo-mascote {
+  position: absolute;
+  right: -10px;
+  bottom: -168px;
+  width: clamp(112px, 32vw, 140px);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 16px rgb(0 20 60 / .18));
+  animation: robo-mascote-flutuar 4.5s ease-in-out infinite alternate;
+}
+@keyframes robo-mascote-flutuar {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+/* ---------- 6. Animações do Cenário ---------- */
+@keyframes flutuar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+@keyframes voar    { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(8px, -8px) rotate(5deg); } }
+@keyframes sol-balanco { from { rotate: -10deg; } to { rotate: 10deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.tema-cenario .tc-sol,
+  .scene.tema-cenario .tc-lua,
+  .scene.tema-cenario .tc-nuvem,
+  .scene.tema-cenario .tc-borboleta,
+  .scene.tema-cenario .butterfly-blue,
+  .butterfly-purple { animation: none; }
+  .login-wrap .robo-mascote { animation: none; }
+}
+
+/* ---------- 7. Responsivo ---------- */
+/* Abaixo de 900px o robô fica embaixo do cartão: o balão vai para a esquerda dele,
+   evitando cobrir o formulário. O clamp do robo.js mantém tudo na tela. */
+@media (max-width: 899px) {
+  .login-wrap .robo-balao {
+    top: 6%;
+    bottom: auto;
+    left: auto;
+    right: 90%;
+    translate: 0 0;
+    transform-origin: 100% 30%;
+  }
+  .login-wrap .robo-balao::after {
+    left: auto;
+    right: -8px;
+    top: 16px;
+    bottom: auto;
+    margin: 0;
+    border: 0;
+    border-right: 2px solid var(--bubble-border);
+    border-bottom: 2px solid var(--bubble-border);
+    border-radius: 0 0 3px 0;
+    transform: rotate(-45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  /* impede que o robô ultrapasse a largura da tela em celulares estreitos */
+  .login-wrap .robo { right: -4px; }
+  .login-wrap .robo-mascote { right: -6px; bottom: -160px; }
+  .scene.tema-cenario.login-active .tc-sol { top: -1%; right: -4%; width: 104px; }
+  .scene.tema-cenario.login-active .tc-lua { top: -1%; right: -4%; width: 104px; }
+  .scene.tema-cenario.login-active .tc-nuvem-1 { top: 0; left: -10%; width: 96px; }
+  .scene.tema-cenario.login-active .tc-nuvem-3 { display: none; }
+  .scene.tema-cenario.login-active .tc-flor-2 { right: 34%; }
+  .butterfly-purple { top: -36px; width: clamp(40px, 12vw, 56px); }
+}
+
+@media (min-width: 900px) {
+  .login-wrap { width: 400px; }
+  .login-wrap .robo { right: -215px; bottom: -70px; --tam: 190px; }
+  .login-wrap .robo-mascote { right: -186px; bottom: -76px; width: 200px; }
+  /* O balão fica acima do robô (fora do cartão), com o clamp de viewport do robo.js */
+}
+
+@media (min-width: 1100px) {
+  .login-wrap.larga .robo { display: block; right: -230px; bottom: -40px; --tam: 190px; }
+  .login-wrap.larga .robo-mascote { right: -205px; bottom: -56px; width: 210px; }
+}
+
+/* ---------- 8. Select em campos (cadastro, recuperar senha) ---------- */
+.input-wrapper select {
+  flex: 1; min-width: 0; height: 100%;
+  border: 0; outline: 0; background: transparent;
+  font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base);
+  color: var(--color-text-primary);
+  appearance: none;
+  padding-right: calc(var(--space-4) + 1.5em);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235d747d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+}
+.input-wrapper select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237a6bb8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.field .help-text { font-size: var(--font-size-xs); color: var(--color-text-muted); padding-left: var(--space-1); }
+.field .error-text { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); color: var(--color-error); padding-left: var(--space-1); }
+.texto-card { font-size: var(--font-size-base); line-height: var(--line-height-relaxed); color: var(--color-text-secondary); text-align: center; }

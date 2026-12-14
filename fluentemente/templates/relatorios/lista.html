@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Relatórios{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Relatórios</h1>
+    <p>Acompanhamento da evolução dos alunos.</p>
+  </div>
+  {% if eh_profissional %}<div class="page-actions"><a class="btn btn-primary" href="{% url 'relatorio_novo' %}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-mais"/></svg> Novo relatório</a></div>{% endif %}
+</div>
+
+<form class="filtros panel" method="get"><div class="field"><label for="f-aluno">Aluno</label><div class="input-wrapper"><select id="f-aluno" name="aluno"><option value="">Todos os alunos</option>{% for a in alunos %}<option value="{{ a.pk }}"{% if aluno_id == a.pk|stringformat:"s" %} selected{% endif %}>{{ a.nome }}</option>{% endfor %}</select></div></div><button class="btn btn-primary" type="submit">Filtrar</button></form>
+
+<div class="table-wrapper"><table class="table"><thead><tr><th>Data</th><th>Título</th><th>Aluno</th><th>Tipo</th></tr></thead><tbody>
+{% for r in relatorios %}<tr><td>{{ r.criado_em|date:"d/m/Y" }}</td><td><a class="nome" href="{% url 'relatorio_detalhe' r.pk %}">{{ r.titulo }}</a></td><td>{{ r.aluno.nome }}</td><td><span class="tag {% if r.tipo == 'automatico' %}tag-brand{% else %}tag-default{% endif %}">{{ r.get_tipo_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="vazio">Nenhum relatório ainda. Gere um a partir do perfil do aluno.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

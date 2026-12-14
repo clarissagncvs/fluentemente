@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Avaliações{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Avaliações</h1>
+    <p>{% if media != None %}Nota média: <strong>{{ media|floatformat:1 }}</strong>{% else %}Nenhuma avaliação ainda.{% endif %}</p>
+  </div>
+  {% if eh_profissional %}<div class="page-actions"><a class="btn btn-primary" href="{% url 'avaliacao_nova' %}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-mais"/></svg> Nova avaliação</a></div>{% endif %}
+</div>
+
+<form class="filtros" method="get">
+  <div class="field"><label for="f-aluno">Aluno</label><select id="f-aluno" name="aluno"><option value="">Todos</option>{% for a in alunos %}<option value="{{ a.pk }}"{% if aluno_id == a.pk|stringformat:"s" %} selected{% endif %}>{{ a.nome }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="f-tipo">Área</label><select id="f-tipo" name="tipo"><option value="">Todas</option>{% for v, r in tipos %}<option value="{{ v }}"{% if v == tipo %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></div>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
+</form>
+
+<div class="table-wrapper"><table class="table"><thead><tr><th>Data</th><th>Aluno</th><th>Avaliação</th><th>Área</th><th>Nota</th><th>Nível</th></tr></thead><tbody>
+{% for av in avaliacoes %}<tr><td>{{ av.aplicada_em|date:"d/m/Y" }}</td><td>{{ av.aluno.nome }}</td><td><a class="nome" href="{% url 'avaliacao_detalhe' av.pk %}">{{ av.nome }}</a></td><td>{{ av.get_tipo_display }}</td><td>{{ av.nota }}</td><td><span class="tag tag-brand">{{ av.nivel }}</span></td></tr>
+{% empty %}<tr><td colspan="6" class="vazio">Nenhuma avaliação encontrada.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

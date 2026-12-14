@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Consciência Fonológica{% endblock %}
+{% block classe_corpo %} class="cf-page"{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/cf.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
+
+{% block conteudo %}
+<div class="jogo-pagina">
+<!-- MENU NÍVEIS -->
+<div class="pg on" id="pg-menu">
+  <div class="body">
+    {% include "partials/jogo_hero.html" with icone="i-sons" titulo="Consciência Fonológica" sub="Baseado no CONFIAS · 8 níveis" %}
+    <div class="card card-intro">
+      <div class="card-label">Baseado no CONFIAS · 8 níveis</div>
+      <div class="card-desc">Selecione o nível para iniciar a avaliação. Cada nível tem 5 questões com registro automático.</div>
+    </div>
+    <div id="lista-niveis"></div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button class="jbk" onclick="irMenu()" aria-label="Voltar ao menu">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-voltar"/></svg>
+    </button>
+    <div class="jinfo">
+      <div class="jnum">Questão <span id="j-num">1</span>/<span id="j-tot">5</span></div>
+      <div class="jplac" id="j-plac"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 0 · <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> 0</div>
+    </div>
+    <div id="j-nivel-nome">Nível 1</div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="j-prog" style="width:0%"></div></div>
+  <div class="body">
+    <div id="j-body"></div>
+    <div class="fb" id="j-fb"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="{% url 'index' %}" aria-label="Voltar ao menu principal" style="display:inline-flex;align-items:center;gap:4px"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Menu</a>
+    <div class="topo-tit">Resultado</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic" id="r-ic"><svg class="icon" aria-hidden="true"><use href="#i-trofeu"/></svg></div>
+      <div class="res-tit" id="r-tit">Parabéns!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n acertos" id="r-ac">0</div><div class="stat-l">Acertos</div></div>
+        <div class="stat"><div class="stat-n erros" id="r-er">0</div><div class="stat-l">Erros</div></div>
+        <div class="stat"><div class="stat-n porc" id="r-pc">0%</div><div class="stat-l">Aproveit.</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <div class="res-acoes">
+        <button class="btn btn-p" onclick="irMenu()"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Novo Nível</button>
+        <a class="btn btn-ghost" href="{% url 'index' %}"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Menu Principal</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/cf.js' %}?v=2"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}RAN — Nomeação Rápida{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/ran.css' %}?v=6">
+<link rel="stylesheet" href="{% static 'css/jogo-comum.css' %}?v=10">
+{% endblock %}
+
+{% block conteudo %}
+<div class="jogo-pagina">
+<!-- CONFIG -->
+<div class="pg on" id="pg-cfg">
+  <div class="body">
+    {% include "partials/jogo_hero.html" with icone="i-raio" titulo="RAN — Nomeação Rápida" sub="Idade, tema e repetições" %}
+    <div class="card">
+      <label>Idade / Ano</label>
+      <select id="cfg-idade">
+        <option value="6">6 anos / Pré-escola</option>
+        <option value="7" selected>7 anos / 1º ano</option>
+        <option value="8">8 anos / 2º ano</option>
+        <option value="9">9 anos / 3º ano</option>
+        <option value="10">10 anos / 4º ano</option>
+        <option value="11">11 anos / 5º ano</option>
+      </select>
+      <label>Tema</label>
+      <select id="cfg-tema">
+        <option value="cores">Cores</option>
+        <option value="animais">Animais</option>
+        <option value="numeros">Números</option>
+        <option value="letras">Letras</option>
+        <option value="dinos">Dinossauros</option>
+        <option value="herois">Super-Heróis</option>
+        <option value="frutas">Frutas</option>
+        <option value="natureza">Natureza</option>
+      </select>
+      <label>Repetições</label>
+      <select id="cfg-rep">
+        <option value="3">3 × (15 itens)</option>
+        <option value="4" selected>4 × (20 itens)</option>
+        <option value="6">6 × (30 itens)</option>
+      </select>
+      <button class="btn btn-g" onclick="iniciar()"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Iniciar!</button>
+    </div>
+    <div class="card">
+      <div class="card-titulo">Como funciona</div>
+      <div style="font-size:.82rem;color:var(--color-text-secondary);line-height:1.6">Toque em cada item na ordem, da esquerda para a direita. O cronômetro mede o tempo total. Ao final, veja a velocidade de nomeação (itens/minuto).</div>
+    </div>
+  </div>
+</div>
+
+<!-- JOGO -->
+<div class="pg" id="pg-jogo">
+  <div class="topo">
+    <button onclick="parar()" aria-label="Voltar" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50%;width:36px;height:36px;color:white;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg></button>
+    <div style="flex:1;text-align:center">
+      <div class="timer" style="padding:4px 0;font-size:1.5rem" id="j-timer">0.0s</div>
+    </div>
+    <button onclick="finalizar()" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:6px 12px;color:white;font-family:var(--font-family-base);font-size:.82rem;font-weight:700;cursor:pointer">Encerrar</button>
+  </div>
+  <div class="body">
+    <div class="timer-inst">Toque nos itens em ordem →</div>
+    <div class="grid" id="j-grid"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pg" id="pg-res">
+  <div class="topo">
+    <a href="{% url 'index' %}" style="display:inline-flex;align-items:center;gap:4px"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Menu</a>
+    <div class="topo-tit">Resultado RAN</div>
+    <div style="width:60px"></div>
+  </div>
+  <div class="body">
+    <div class="res">
+      <div class="res-ic"><svg class="icon" aria-hidden="true"><use href="#i-raio"/></svg></div>
+      <div class="res-tit">RAN Concluído!</div>
+      <div class="res-sub" id="r-sub"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n" id="r-tempo">0s</div><div class="stat-l">Tempo</div></div>
+        <div class="stat"><div class="stat-n" id="r-itens">0</div><div class="stat-l">Itens</div></div>
+        <div class="stat"><div class="stat-n" id="r-vel">0</div><div class="stat-l">It/min</div></div>
+      </div>
+      <div class="ia" id="r-ia"></div>
+      <button class="btn btn-g" onclick="pg('pg-cfg')" style="margin-bottom:8px"><svg class="icon" aria-hidden="true"><use href="#i-repetir"/></svg> Novo RAN</button>
+      <a class="btn btn-ghost" href="{% url 'index' %}" style="text-decoration:none"><svg class="icon" aria-hidden="true"><use href="#i-voltar"/></svg> Menu</a>
+    </div>
+  </div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/ran.js' %}?v=2"></script>
+{% endblock %}

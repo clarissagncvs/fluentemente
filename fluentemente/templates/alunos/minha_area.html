@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Minha área{% endblock %}
+{% block saudacao %}Oi, {{ nome_exibicao }}! Escolha uma atividade.{% endblock %}
+{% block conteudo %}
+<section class="hero card hero-compacto">
+  <div class="hero-text">
+    <p class="hero-tag">Minha área</p>
+    <h1>Vamos aprender, {{ nome_exibicao }}?</h1>
+    <p class="hero-desc">Você já fez <strong>{{ atividades_feitas }}</strong> de <strong>{{ total_atividades }}</strong> atividades. Cada uma que você faz deixa você mais forte!</p>
+    <div class="progress-bar progresso-hero"><span style="width:{% widthratio atividades_feitas total_atividades 100 %}%"></span></div>
+  </div>
+</section>
+{% if not aluno %}<p class="aviso-demo">Seu acesso ainda não está ligado a um aluno. Peça ajuda ao seu professor.</p>{% endif %}
+{% for g in grupos %}
+<section class="categoria-bloco"><h2>{{ g.rotulo }}</h2><div class="cards">
+  {% for a, n in g.atividades %}
+  <a class="module-card grande accent-{{ a.cor }}" href="{% url 'page' a.slug %}"><span class="module-icon"><svg class="icon" aria-hidden="true"><use href="#{{ a.icone }}"/></svg></span>
+    <span class="module-copy"><strong>{{ a.titulo }}</strong><small>{{ a.descricao }}</small></span>{% if n %}<span class="tag tag-success selo">{{ n }}x</span>{% endif %}</a>
+  {% endfor %}</div></section>
+{% endfor %}
+{% endblock %}

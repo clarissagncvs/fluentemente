@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo %}Não encontramos esta página{% endblock %}
+{% block saudacao %}Ops! Vamos voltar?{% endblock %}
+
+{% block conteudo %}
+<section class="panel" style="text-align:center;padding-block:var(--space-10)">
+  <p style="font:700 3.2rem var(--font-family-display);color:var(--color-brand-primary)">404</p>
+  <h1 class="section-title" style="font-size:var(--font-size-xl)">Não encontramos esta página</h1>
+  <p style="margin:var(--space-2) auto var(--space-4);max-width:46ch">O endereço pode estar errado ou o conteúdo foi removido.</p>
+  <a class="btn btn-primary" href="{% url 'index' %}">Voltar ao início</a>
+</section>
+{% endblock %}

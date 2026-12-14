@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}{% block titulo_atividade %}Atividade{% endblock %}{% endblock %}
+{% block saudacao %}{% block saudacao_atividade %}Vamos aprender!{% endblock %}{% endblock %}
+{% block classe_layout %} layout-atividade{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/atividade.css' %}?v=6">
+{% block css_atividade %}{% endblock %}
+{% endblock %}
+
+{% block topo_busca %}{% endblock %}
+
+{% block menu_topo %}
+<div class="side-group" role="group" aria-labelledby="sg-atividade">
+<span class="side-group-label" id="sg-atividade">Atividade</span>
+<a class="side-link" data-color="blue" href="{% url 'index' %}" title="Início"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-inicio"/></svg><span>Início</span></a>
+<a class="side-link active" data-color="purple" href="#menu" title="Atividade" aria-current="location"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-atividades"/></svg><span>Atividade</span></a>
+<a class="side-link" data-color="yellow" href="#config" title="Configurações"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-config"/></svg><span>Configurações</span></a>
+</div>
+{% endblock %}
+
+{% block conteudo %}
+<div class="atividade-wrap">
+  <!-- Cabeçalho da atividade -->
+  <header class="activity-header" id="menu" role="banner">
+    <div class="activity-header-left">
+      <div class="activity-title-wrap">
+        <span class="activity-badge">{% block activity_badge %}Atividade{% endblock %}</span>
+        <h1 class="page-title">{% block activity_title %}Título da Atividade{% endblock %}</h1>
+      </div>
+    </div>
+    <div class="activity-header-right">
+      <span class="xp-display" id="xp-display" aria-live="polite">
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-estrela"/></svg>
+        <span id="xp-value">+0 XP</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Tela de Menu/Configuração -->
+  <section class="screen active" id="screen-menu" role="region" aria-label="Menu da atividade" data-screen="menu">
+    <div class="main-container">
+      <div class="menu-content">
+        <div class="menu-header">
+          <div class="menu-icon-wrapper" aria-hidden="true">
+            <svg class="icon icon-2xl" aria-hidden="true"><use href="#i-atividades"/></svg>
+          </div>
+          <div>
+            <h2 class="menu-title">{% block menu_title %}Escolha um modo{% endblock %}</h2>
+            <p class="menu-desc">{% block menu_desc %}Selecione uma opção abaixo para começar.{% endblock %}</p>
+          </div>
+        </div>
+
+        <div class="menu-options" role="list" aria-label="Opções de modo">
+          {% block menu_options %}{% endblock %}
+        </div>
+
+        <!-- Configurações avançadas -->
+        <details class="config-details" id="config">
+          <summary class="config-summary">
+            <svg class="icon icon-md" aria-hidden="true"><use href="#i-config"/></svg>
+            Configurações avançadas
+          </summary>
+          <div class="config-content">
+            {% block config_fields %}{% endblock %}
+            <div class="config-actions">
+              <button type="button" class="btn btn-primary btn-lg w-full" id="btn-iniciar">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-seta"/></svg>
+                Começar
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tela de Jogo/Atividade -->
+  <section class="screen" id="screen-jogo" role="region" aria-label="Atividade em andamento" data-screen="jogo" hidden>
+    <header class="game-header" role="banner">
+      <button type="button" class="btn btn-icon btn-ghost" id="btn-voltar-menu" aria-label="Voltar ao menu">
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-voltar"/></svg>
+      </button>
+      <div class="game-info">
+        <div class="game-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da atividade">
+          <span class="game-counter" id="game-counter">Item <span id="j-num">1</span>/<span id="j-tot">10</span></span>
+          <div class="progress-bar progress-bar-game" id="game-progress-bar">
+            <span id="j-prog-fill" style="width: 0%"></span>
+          </div>
+        </div>
+        <div class="game-score" id="game-score" aria-live="polite">
+          <span class="score-item score-certo" id="score-certo" title="Corretos"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"/></svg><span>0</span></span>
+          <span class="score-item score-hesitou" id="score-hesitou" title="Hesitou"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-alerta"/></svg><span>0</span></span>
+          <span class="score-item score-errou" id="score-errou" title="Errou"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-x"/></svg><span>0</span></span>
+        </div>
+      </div>
+      <div class="game-xp" id="game-xp" aria-live="polite">+0 XP</div>
+    </header>
+
+    <!-- Barra de progresso clínico -->
+    <div class="clinical-progress" id="clinical-progress" aria-label="Progresso clínico por item" role="img"></div>
+
+    <main class="game-body" id="game-body" role="main">
+      {% block game_content %}{% endblock %}
+    </main>
+  </section>
+
+  <!-- Tela de Resultado -->
+  <section class="screen" id="screen-resultado" role="region" aria-label="Resultado da atividade" data-screen="resultado" hidden>
+    <div class="main-container">
+      <div class="result-content">
+        <header class="result-header">
+          <h2 class="result-title" id="result-title">Atividade concluída!</h2>
+          <p class="result-subtitle" id="result-subtitle"></p>
+        </header>
+
+        <!-- Stats cards -->
+        <div class="stats stats-resultado" role="list" aria-label="Estatísticas do resultado">
+          <div class="stat" role="listitem">
+            <strong id="r-certo">0</strong>
+            <span>Corretos</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong id="r-hesitou">0</strong>
+            <span>Hesitou</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong id="r-errou">0</strong>
+            <span>Errou</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong id="r-xp">+0</strong>
+            <span>XP ganho</span>
+          </div>
+        </div>
+
+        <!-- Registro por item -->
+        <section class="card" aria-labelledby="registro-title">
+          <div class="card-header">
+            <h3 class="card-title" id="registro-title">
+              <svg class="icon icon-md" aria-hidden="true"><use href="#i-checklist"/></svg>
+              Registro por Item
+            </h3>
+          </div>
+          <div class="card-body">
+            <div id="r-itens" class="registro-lista"></div>
+          </div>
+        </section>
+
+        <!-- Insight IA -->
+        <section id="r-ia" class="alert alert-info" hidden aria-live="polite"></section>
+
+        <!-- Ações finais -->
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary btn-lg w-full" id="btn-nova-atividade">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-mais"/></svg>
+            Nova avaliação
+          </button>
+          <button type="button" class="btn btn-ghost btn-lg w-full" id="btn-voltar-menu-final">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-voltar"/></svg>
+            Voltar ao menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Registro card flutuante (salvar no histórico) -->
+<aside class="registro-card" id="registro-card" role="complementary" aria-label="Salvar resultado no histórico" hidden>
+  <button type="button" class="registro-fechar" id="registro-fechar" aria-label="Fechar">
+    <svg class="icon icon-lg" aria-hidden="true"><use href="#i-fechar"/></svg>
+  </button>
+  <strong>{% block registro_titulo %}Salvar no histórico{% endblock %}</strong>
+  <p id="registro-resumo"></p>
+  <div class="field">
+    <label for="registro-aluno">Aluno</label>
+    <div class="input-wrapper">
+      <select id="registro-aluno" aria-required="true">
+        <option value="">Selecione um aluno…</option>
+      </select>
+    </div>
+  </div>
+  <div class="registro-status" id="registro-status" aria-live="polite"></div>
+  <div class="registro-actions">
+    <button type="button" class="btn btn-primary btn-lg w-full" id="btn-salvar-registro">
+      <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg>
+      Salvar
+    </button>
+  </div>
+</aside>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/app.js' %}?v=2"></script>
+<script src="{% static 'js/atividade.js' %}?v=2"></script>
+{% block js_atividade %}{% endblock %}
+{% endblock %}

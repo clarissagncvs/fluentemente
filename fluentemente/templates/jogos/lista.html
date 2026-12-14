@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Atividades{% endblock %}
+{% block saudacao %}Escolha uma atividade para começar!{% endblock %}
+{% block conteudo %}
+<div class="page-header">
+  <div>
+    <h1>Atividades</h1>
+    <p>Jogos e avaliações organizados por área.</p>
+  </div>
+  {% if not eh_estudante %}<div class="page-actions"><a class="btn btn-ghost" href="{% url 'jogos_historico' %}">Histórico de resultados</a></div>{% endif %}
+</div>
+<div class="opcoes filtro-categorias">
+  <a class="tag {% if not categoria %}tag-brand{% endif %}" href="{% url 'jogos_lista' %}">Todas</a>
+  {% for chave, rotulo in categorias %}<a class="tag {% if chave == categoria %}tag-brand{% endif %}" href="?categoria={{ chave }}">{{ rotulo }}</a>{% endfor %}
+</div>
+{% for g in grupos %}
+<section class="categoria-bloco"><h2>{{ g.rotulo }}</h2><div class="cards">
+  {% for a in g.atividades %}<a class="module-card accent-{{ a.cor }}" href="{% url 'page' a.slug %}"><span class="module-icon"><svg class="icon" aria-hidden="true"><use href="#{{ a.icone }}"/></svg></span><span class="module-copy"><strong>{{ a.titulo }}</strong><small>{{ a.descricao }}</small></span>{% if a.publico == 'profissional' %}<span class="tag tag-brand selo">Profissional</span>{% endif %}</a>{% endfor %}
+</div></section>
+{% empty %}<p class="vazio">Nenhuma atividade nesta área.</p>{% endfor %}
+{% endblock %}

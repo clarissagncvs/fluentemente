@@ -1,0 +1,318 @@
+/* ==========================================================
+   Layout comum das páginas de jogos e avaliações
+   ========================================================== */
+
+/* Fundo igual ao resto do site */
+body { background: var(--color-bg-primary); }
+
+/* Coluna central, igual às páginas de referência */
+.jogo-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+/* Telas do jogo: sem altura total nem cor própria */
+.jogo-pagina .pg {
+  min-height: 0;
+  background: transparent;
+}
+.jogo-pagina #pg-cfg,
+.jogo-pagina #pg-menu {
+  justify-content: flex-start;
+  padding: 0;
+  gap: 18px;
+  background: transparent;
+}
+.jogo-pagina .card-cfg { max-width: none; }
+
+/* Empilhamento interno das telas */
+.jogo-pagina .body,
+.jogo-pagina .jbody,
+.jogo-pagina .q-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Cabeçalho do jogo ---------- */
+.jogo-hero {
+  background: linear-gradient(135deg, #7a6bb8 0%, #5d4f9a 100%);
+  border-radius: 24px;
+  padding: 26px 22px;
+  text-align: center;
+  color: #fff;
+}
+.jogo-pagina .jogo-hero-ic,
+.jogo-hero-ic {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .16);
+  display: grid;
+  place-items: center;
+  color: #F5C860;
+}
+.jogo-hero-ic .icon { width: 30px; height: 30px; }
+.jogo-pagina .jogo-hero-tit,
+.jogo-hero-tit {
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #F5C860;
+  line-height: 1.25;
+}
+.jogo-pagina .jogo-hero-sub,
+.jogo-hero-sub {
+  margin-top: 6px;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .85);
+  line-height: 1.5;
+}
+
+/* ---------- Abas ---------- */
+.jogo-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+.jogo-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.jogo-tab.ativo,
+.jogo-tab.on,
+.jogo-tab.active {
+  background: linear-gradient(135deg, #7a6bb8 0%, #5d4f9a 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.jogo-tab .icon { width: 17px; height: 17px; }
+
+/* Abas que cada jogo já tinha: mesmo visual em todas as páginas */
+.jogo-pagina .tabs-menu,
+.jogo-pagina .anos-tabs,
+.jogo-pagina .series-tabs,
+.jogo-pagina .tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+.jogo-pagina .tabs-menu .tab,
+.jogo-pagina .anos-tabs .ano-tab,
+.jogo-pagina .series-tabs .serie-tab,
+.jogo-pagina .tabs .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.jogo-pagina .tabs-menu .tab.on,
+.jogo-pagina .tabs-menu .tab.ativo,
+.jogo-pagina .anos-tabs .ano-tab.ativo,
+.jogo-pagina .series-tabs .serie-tab.ativo,
+.jogo-pagina .tabs .tab-btn.active {
+  background: linear-gradient(135deg, #7a6bb8 0%, #5d4f9a 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.jogo-pagina .tab .icon,
+.jogo-pagina .tab-btn .icon { width: 17px; height: 17px; }
+
+/* Abas da Fluência: quebram linha quando não cabem */
+.jogo-pagina .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jogo-pagina .tabs .tab-btn { flex: 0 1 auto; }
+
+/* Abas pequenas (categorias) */
+.jogo-pagina .cats-tabs { padding: 0; }
+.jogo-pagina .cat-tab.ativo {
+  background: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.jogo-pagina .card,
+.jogo-pagina .card-cfg,
+.jogo-pagina .placar,
+.jogo-pagina .info-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(93, 79, 154, .06);
+}
+.jogo-pagina .card > h3,
+.jogo-pagina .card-titulo,
+.jogo-pagina .card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 14px;
+}
+
+/* ---------- Formulários ---------- */
+.jogo-pagina label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.jogo-pagina .card label ~ label { margin-top: 14px; }
+.jogo-pagina select,
+.jogo-pagina input[type="text"],
+.jogo-pagina input[type="date"],
+.jogo-pagina input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 0;
+  padding: 12px 44px 12px 20px;
+  border: 1.5px solid var(--color-border-medium);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: .9rem;
+}
+.jogo-pagina .card label + select,
+.jogo-pagina .card label + input,
+.jogo-pagina .card-cfg label + select,
+.jogo-pagina .card-cfg label + input { margin-bottom: 14px; }
+
+/* ---------- Botões de iniciar ---------- */
+.jogo-pagina .btn-start,
+.jogo-pagina .btn-g,
+.jogo-pagina .btn-y,
+.jogo-pagina .btn-p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7a6bb8 0%, #5d4f9a 100%);
+  color: #fff;
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(93, 79, 154, .22);
+}
+.jogo-pagina .card .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ---------- Página de atividade (Leitura de Palavras) ---------- */
+.atividade-wrap {
+  max-width: 660px;
+  margin: 0 auto;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+.atividade-wrap .activity-header {
+  position: static;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 18px;
+  padding: 26px 22px;
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #7a6bb8 0%, #5d4f9a 100%);
+  box-shadow: none;
+  text-align: center;
+}
+.atividade-wrap .activity-header-left { flex-direction: column; align-items: center; gap: 8px; }
+.atividade-wrap .activity-badge {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.atividade-wrap .page-title {
+  color: #F5C860;
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  text-align: center;
+}
+.atividade-wrap .xp-display { color: #fff; background: rgba(255, 255, 255, .16); }
+
+/* ---------- Linha de ações (exportar) ---------- */
+.jogo-acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.jogo-acoes .hbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .jogo-hero { padding: 22px 16px; }
+  .jogo-hero-tit { font-size: 1.3rem; }
+  .jogo-tabs { gap: 6px; }
+  .jogo-tab,
+  .jogo-pagina .tabs-menu .tab,
+  .jogo-pagina .anos-tabs .ano-tab,
+  .jogo-pagina .series-tabs .serie-tab,
+  .jogo-pagina .tabs .tab-btn { font-size: .74rem; padding: 10px 4px; }
+}
